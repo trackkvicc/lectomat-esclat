@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LECTOMAT ESCLAT</title>
+<meta name="claude:search" content="Prototip d'aplicació web educativa per millorar la comprensió lectora i les matemàtiques bàsiques d'adolescents. L'alumnat tria el seu avatar, entra a les carpetes Lectura, Mates i Pont i resol problemes de compres al supermercat marcant dades, amb teclat numèric o monedes i bitllets, pistes i un xatbot. El professorat veu un panell de grup amb alertes, fitxes individuals amb gràfic d'evolució i una pauta d'observació. Estil càlid, botons grans, alt contrast i lectura en veu alta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#18120e);--ink:light-dark(#231a14,#f7eee6);--card:light-dark(#fff,#241b15);--soft:light-dark(#fbeee2,#2e231b);--line:light-dark(#e6d2bf,#4a3a2e);--mut:light-dark(#66554a,#cdbaaa);--co:#c2412a;--te:light-dark(#0b6670,#5cc6cf);--mlec:#0d6e78;--mmat:#c2412a;--mpon:#3d5a80;--sun:#ffc93c;--q:light-dark(#cfe0ff,#28406b);--ok:light-dark(#1d6a40,#7ddca5);--okb:light-dark(#e2f3e8,#173726);--ko:light-dark(#8f3110,#ffb98f);--kob:light-dark(#fdebdc,#3b2416);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-fs="2"]{--fs:20px}:root[data-fs="3"]{--fs:24px}
+:root[data-con="1"]{color-scheme:dark;--bg:#000;--ink:#fff;--card:#000;--soft:#000;--line:#fff;--mut:#fff;--co:#000;--te:#ff0;--mlec:#000;--mmat:#000;--mpon:#000;--sun:#ff0;--q:#004;--ok:#8f8;--okb:#000;--ko:#ffd36b;--kob:#000}
+:root[data-con="1"] .card,:root[data-con="1"] button,:root[data-con="1"] .folder,:root[data-con="1"] input,:root[data-con="1"] textarea,:root[data-con="1"] select{border:2px solid #fff!important}
+:root[data-con="1"] .chunk.d{background:#ff0;color:#000}:root[data-con="1"] .chunk.q{background:#0ff;color:#000}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{font-size:var(--fs);scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 'Atkinson Hyperlegible',Verdana,system-ui,sans-serif;overflow-x:clip;letter-spacing:.01em}
+h1,h2,h3{font-family:Lexend,'Atkinson Hyperlegible',sans-serif;line-height:1.15;margin:.2em 0 .4em}
+h1{font-size:clamp(1.7rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.1rem}
+p{margin:.4em 0 .8em;max-width:68ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:.45em .9em}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 7px #000}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:0;background:var(--sun);color:#000;padding:.6em 1em;z-index:99}.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+/* capçalera */
+.top{background:var(--co);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:10px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Lexend,sans-serif;font-size:1.15rem;margin-right:auto}
+.brand svg{width:38px;height:38px}
+.brand b{font-weight:700}
+.seg{display:flex;background:rgba(0,0,0,.22);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:#fff;font-weight:700;padding:.35em .9em}
+.seg button[aria-selected=true]{background:#fff;color:#7d2512}
+:root[data-con="1"] .seg button[aria-selected=true]{background:#ff0;color:#000}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:10px}
+.tl{font-size:.8rem;opacity:.95;margin:0 2px 0 6px}
+.tb{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);color:#fff;padding:.2em .7em;min-width:44px;display:inline-flex;align-items:center;gap:6px;font-size:.88rem}
+.tb[aria-pressed=true]{background:#fff;color:#7d2512;border-color:#fff}
+:root[data-con="1"] .tb[aria-pressed=true]{background:#ff0;color:#000}
+.tb.fs1{font-size:.8rem}.tb.fs2{font-size:1rem}.tb.fs3{font-size:1.2rem}
+.tb svg{width:18px;height:18px}
+main{padding-top:22px;padding-bottom:110px;min-height:70vh;outline:none}
+footer{border-top:2px solid var(--line);padding:18px 0 90px;color:var(--mut);font-size:.85rem}
+/* peces */
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.mut{color:var(--mut)}
+.small{font-size:.86rem}
+.big{min-height:56px;font-size:1.08rem;font-weight:700;padding:.5em 1.3em;border-radius:14px}
+.pri{background:var(--co);color:#fff;border-color:var(--co)}
+.pri2{background:var(--mlec);color:#fff;border-color:var(--mlec)}
+.ghostb{background:transparent}
+.link{border:0;background:none;color:var(--te);text-decoration:underline;padding:.2em .3em;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:.15em .7em;font-size:.82rem;font-weight:700;background:var(--soft);border:1.5px solid var(--line)}
+.chip.al{background:var(--kob);color:var(--ko);border-color:currentColor}
+.chip.okc{background:var(--okb);color:var(--ok);border-color:currentColor}
+.ico{width:1.3em;height:1.3em;vertical-align:-.25em}
+.spk{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.spk svg{width:22px;height:22px}
+/* login alumnat */
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-family:Lexend,sans-serif;font-weight:700;flex:none;position:relative;overflow:hidden}
+.av::after{content:"";position:absolute;inset:auto -20% -45% -20%;height:70%;background:rgba(255,255,255,.18);border-radius:50%}
+.avb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px;font-weight:700;font-size:1.05rem}
+.avb:hover{border-color:var(--co)}
+/* carpetes */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin:12px 0 26px}
+.folder{position:relative;border:0;border-radius:6px 22px 22px 22px;color:#fff;text-align:left;padding:26px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:230px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.folder::before{content:"";position:absolute;top:-14px;left:0;width:44%;height:18px;border-radius:12px 12px 0 0;background:inherit}
+.folder:hover{transform:translateY(-2px)}
+.folder svg{width:76px;height:76px}
+.folder .fn{font-family:Lexend,sans-serif;font-size:1.7rem;font-weight:700;line-height:1}
+.folder .fd{opacity:.95}
+.f-lec{background:var(--mlec)}.f-mat{background:var(--mmat)}.f-pon{background:var(--mpon)}
+.pbar{height:14px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--sun);border-radius:9px}
+.pbar.dk{background:var(--soft);border:1.5px solid var(--line)}
+.pbar.dk i{background:var(--co)}
+:root[data-con="1"] .pbar i{background:#ff0}
+.plab{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700}
+.acts{display:grid;gap:12px}
+.actc{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.actc .ai{display:flex;gap:14px;align-items:center}
+.actc svg{width:56px;height:56px;flex:none}
+.lock{opacity:.6}
+/* activitat */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px;padding:0;list-style:none}
+.steps li{flex:1 1 120px;border-radius:10px;padding:.35em .7em;background:var(--soft);border:2px solid var(--line);font-size:.86rem;font-weight:700;color:var(--mut)}
+.steps li.on{background:var(--sun);color:#3a2a00;border-color:var(--sun)}
+.steps li.done{color:var(--ok)}
+.opts{display:grid;gap:12px;margin-top:10px}
+.opt{text-align:left;font-size:1.1rem;padding:.7em 1em;min-height:58px;border-radius:14px;font-weight:700}
+.opt.sel-ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.sel-ko{background:var(--kob);border-color:var(--ko);color:var(--ko)}
+.choose{display:flex;gap:12px;flex-wrap:wrap}
+.choose button{min-width:110px;min-height:64px;font-weight:700;border-radius:14px}
+.choose button[aria-pressed=true]{background:var(--sun);color:#3a2a00;border-color:#b98500}
+.pics{display:flex;flex-wrap:wrap;gap:12px 22px;margin:4px 0 14px}
+.pic{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pic .ps{display:flex;flex-wrap:wrap;justify-content:center;max-width:180px}
+.pic svg{width:52px;height:52px}
+.pic b{background:var(--sun);color:#3a2a00;border-radius:8px;padding:0 .5em;font-size:.95rem}
+.stmt{font-size:1.25rem;line-height:2.15}
+.chunk{display:inline;border:2px dashed transparent;background:transparent;border-radius:8px;padding:.05em .25em;min-height:0;line-height:1.5;font-size:inherit;text-align:left}
+.chunk:hover{border-color:var(--line)}
+.chunk.hn{border-bottom:3px dotted var(--co)}
+.chunk.d{background:var(--sun);color:#2b1f00;border-color:#b98500;border-style:solid}
+.chunk.q{background:var(--q);border-color:#3d6bd6;border-style:solid}
+.mode{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.mode button{font-weight:700;border-radius:14px}
+.mode .md[aria-pressed=true]{background:var(--sun);color:#2b1f00;border-color:#b98500}
+.mode .mq[aria-pressed=true]{background:var(--q);border-color:#3d6bd6}
+.es{border-left:5px solid var(--te);background:var(--soft);padding:.4em .8em;border-radius:6px;font-size:.95rem;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{flex:1 1 140px}
+.tabs button{flex:1;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.disp{font-family:Lexend,sans-serif;font-size:2rem;text-align:right;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:.2em .6em;min-height:64px;margin-bottom:10px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp button{font-size:1.4rem;font-weight:700;min-height:58px}
+.coins{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.piece{touch-action:none;user-select:none;-webkit-user-select:none;display:inline-grid;place-items:center;font-weight:700;padding:0;border:0;color:#2b1f00}
+.coin{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a6,#e0b43a 60%,#b78a17);box-shadow:inset 0 0 0 3px #b78a17;font-size:.86rem}
+.coin.cu{background:radial-gradient(circle at 35% 30%,#f5c3a0,#c7713f 60%,#9c4f22);box-shadow:inset 0 0 0 3px #9c4f22;color:#2a1000}
+.coin.bi{background:radial-gradient(circle,#ffe18a 0 52%,#c9ccd2 53%);box-shadow:inset 0 0 0 3px #8c9096}
+.bill{width:96px;height:54px;border-radius:7px;font-size:1rem;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.b5{background:#c9d3cc}.b10{background:#f0b4a8}.b20{background:#a9c3ea}
+.ghost{position:fixed;pointer-events:none;z-index:90;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+.tray{min-height:120px;border:3px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:var(--soft)}
+.tray.over{border-color:var(--co);background:var(--kob)}
+.tray .piece{transform:scale(.85)}
+.total{font-family:Lexend,sans-serif;font-size:1.4rem;margin:8px 0}
+.fb{border-radius:16px;padding:14px 16px;margin-top:14px;border:2px solid}
+.fb.ok{background:var(--okb);color:var(--ink);border-color:var(--ok)}
+.fb.ko{background:var(--kob);color:var(--ink);border-color:var(--ko)}
+.fb.inf{background:var(--soft);border-color:var(--line)}
+.fb h3{margin-top:0}
+.fb.ok h3{color:var(--ok)}.fb.ko h3{color:var(--ko)}
+.hints{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.hints li{background:var(--soft);border-left:5px solid var(--sun);border-radius:8px;padding:.4em .8em}
+.lvl{display:inline-flex;gap:4px;align-items:center}
+.lvl i{width:12px;height:22px;border-radius:4px;background:var(--line);display:inline-block}
+.lvl i.on{background:var(--co)}
+:root[data-con="1"] .lvl i.on{background:#ff0}
+.score{font-family:Lexend,sans-serif;font-size:clamp(3rem,10vw,5rem);line-height:1;color:var(--co)}
+:root[data-con="1"] .score{color:#ff0}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.92rem}
+.br .bt{height:22px;background:var(--soft);border-radius:6px;overflow:hidden;border:1.5px solid var(--line)}
+.br .bt i{display:block;height:100%;background:var(--mut)}
+.br.now .bt i{background:var(--co)}
+.br.now{font-weight:700}
+/* xat */
+.chatbtn{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--mpon);color:#fff;border:0;border-radius:999px;padding:.6em 1.2em .6em .9em;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);min-height:56px}
+.chatbtn svg{width:28px;height:28px}
+.chat{position:fixed;right:16px;bottom:84px;z-index:41;width:min(420px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden}
+.chat header{background:var(--mpon);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.chat header b{margin-right:auto;font-family:Lexend,sans-serif}
+.chat header button{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:.5em .8em;border-radius:14px;line-height:1.45}
+.m.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:var(--mpon);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.qr button{font-size:.85rem;border-radius:999px;padding:.2em .8em}
+.chat form{display:flex;gap:6px;padding:10px;border-top:2px solid var(--line)}
+.chat input{flex:1;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:.5em .7em;background:var(--bg)}
+/* professorat */
+table{width:100%;border-collapse:collapse}
+th,td{padding:.55em .6em;border-bottom:1.5px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--mut)}
+tbody tr:hover{background:var(--soft)}
+.lv{display:inline-block;min-width:2.2em;text-align:center;border-radius:8px;padding:0 .4em;font-weight:700;color:#fff}
+.lv1{background:#8a5a00}.lv2{background:#0d6e78}.lv3{background:#3d5a80}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:12px 0 18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-family:Lexend,sans-serif;font-size:1.9rem;line-height:1.1}
+.kpi.al b{color:var(--ko)}
+.obs td:not(:first-child){text-align:center}
+.obs input{width:24px;height:24px;accent-color:var(--co)}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:.6em;background:var(--bg);font-size:16px}
+select,input[type=password],input[type=text]{border:2px solid var(--line);border-radius:12px;padding:.45em .6em;background:var(--bg);min-height:44px;font-size:16px}
+.chart{width:100%;height:230px;display:block}
+.guide ol{padding-left:1.3em}.guide li{margin:.35em 0}
+.shot{border:2px solid var(--line);border-radius:12px;background:var(--soft);padding:10px;font-size:.85rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.shot span{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:.1em .5em}
+pre{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:.85rem}
+.modal{position:fixed;inset:0;background:rgba(20,10,5,.55);z-index:80;display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--card);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:22px;border:2px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6em 1.1em;border-radius:12px;z-index:95;font-weight:700;max-width:90vw}
+.side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}.folder{min-height:180px}.stmt{font-size:1.12rem}.br{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pop{animation:pop .35s ease}@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#app">Salta al contingut</a>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#fff"/><path d="M14 46V18M14 46h14" stroke="#c2412a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M36 40l6-22 6 22M38 33h8" stroke="#0d6e78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="47" r="4" fill="#ffc93c"/></svg><span><b>LECTOMAT</b> ESCLAT</span></div>
+    <div class="seg" role="tablist" aria-label="Canvia de vista">
+      <button role="tab" id="vStu" data-a="view" data-v="stu" aria-selected="true">Vista alumnat</button>
+      <button role="tab" id="vTea" data-a="view" data-v="tea" aria-selected="false">Vista professorat</button>
+    </div>
+  </div>
+  <div class="wrap tools" id="tools" role="toolbar" aria-label="Ajustos d'accessibilitat"></div>
+</header>
+<main id="app" class="wrap" tabindex="-1"><p>Carregant LECTOMAT ESCLAT…</p></main>
+<footer><div class="wrap">LECTOMAT ESCLAT · Prototip per a la UEC de la Fundació Esclat (Bellvitge). Dades de demostració: no s'envia cap dada fora d'aquest navegador.</div></footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<button id="chatBtn" class="chatbtn" data-a="chat" hidden aria-haspopup="dialog"></button>
+<aside id="chat" class="chat" hidden role="dialog" aria-labelledby="chatT"></aside>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div class="box" id="modalBox"></div></div>
+
+<script>
+{
+/* ═════════ UTILITATS ═════════ */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='lectomat-esclat-v1';
+const today=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const back=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return dstr(d)};
+const daysAgo=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round((new Date(today.getFullYear(),today.getMonth(),today.getDate())-new Date(y,m-1,d))/864e5)};
+const ddmm=s=>{const [y,m,d]=s.split('-');return `${d}/${m}`};
+const c100=v=>Math.round(v*100);
+const num=v=>(c100(v)%100===0?String(Math.round(v)):(v).toFixed(2)).replace('.',',');
+const eur=v=>num(v)+' €';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let set={fs:1,lang:'ca',voice:false,con:false};
+const L=(ca,es)=>(set.lang==='es'&&es)?es:ca;
+const LV=n=>[ '',L('Bàsic','Básico'),L('Mitjà','Medio'),L('Avançat','Avanzado')][n];
+const MOD={lec:['Lectura','Lectura'],mat:['Mates','Mates'],pon:['Pont','Puente']};
+const MODD={lec:['Llegir i entendre textos','Leer y entender textos'],mat:['Números, diners i mesures','Números, dinero y medidas'],pon:['Llegir bé per calcular bé','Leer bien para calcular bien']};
+const mn=m=>L(...MOD[m]);
+
+/* ═════════ PICTOGRAMES (SVG propis) ═════════ */
+const ICO={
+pa:'<ellipse cx="32" cy="38" rx="26" ry="15" fill="#d9984a"/><path d="M17 33q5-7 9 0M29 30q5-7 9 0M41 33q5-7 9 0" stroke="#9a5a22" stroke-width="3" fill="none" stroke-linecap="round"/>',
+llet:'<path d="M20 22h24v34H20z" fill="#fff" stroke="#2b5c9a" stroke-width="3"/><path d="M20 22l5-10h14l5 10z" fill="#dbe7f6" stroke="#2b5c9a" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="33" width="24" height="11" fill="#2b5c9a"/>',
+poma:'<circle cx="32" cy="38" r="18" fill="#d63a2f"/><path d="M32 21q1-8 7-11" stroke="#6b4a2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 18q8-6 13 0q-7 5-13 0z" fill="#3f9a4a"/>',
+suc:'<path d="M18 16h28l-4 42H22z" fill="#ffb12b" stroke="#a8620a" stroke-width="3" stroke-linejoin="round"/><path d="M36 16l6-10" stroke="#a8620a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="7" fill="#fff3d6"/>',
+iogurt:'<path d="M16 22h32l-5 34H21z" fill="#fff" stroke="#8a5bb8" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="15" width="36" height="8" rx="2" fill="#8a5bb8"/><circle cx="32" cy="40" r="6" fill="#e3d4f3"/>',
+formatge:'<path d="M8 46L50 18l6 6v22z" fill="#ffd34d" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="38" r="4" fill="#e6b422"/><circle cx="46" cy="32" r="3" fill="#e6b422"/><circle cx="22" cy="42" r="2.5" fill="#e6b422"/>',
+oli:'<path d="M27 6h10v8l6 8v34H21V22l6-8z" fill="#c9d65a" stroke="#6b7a12" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="32" width="16" height="12" fill="#fff"/>',
+llauna:'<rect x="18" y="12" width="28" height="42" rx="5" fill="#d63a2f" stroke="#7a1c14" stroke-width="3"/><rect x="18" y="26" width="28" height="12" fill="#fff"/>',
+bitllet:'<rect x="6" y="18" width="52" height="28" rx="4" fill="#cfe3d2" stroke="#2f6f3e" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="none" stroke="#2f6f3e" stroke-width="3"/>',
+rellotge:'<circle cx="32" cy="32" r="22" fill="#fff" stroke="#3d5a80" stroke-width="4"/><path d="M32 18v14l9 6" stroke="#3d5a80" stroke-width="4" fill="none" stroke-linecap="round"/>',
+noia:'<circle cx="32" cy="21" r="11" fill="#b5651d"/><path d="M12 58q2-20 20-20t20 20z" fill="#0d6e78"/>',
+botiga:'<path d="M8 26h48v30H8z" fill="#fff" stroke="#c2412a" stroke-width="3"/><path d="M6 26l6-14h40l6 14z" fill="#c2412a"/><rect x="26" y="38" width="12" height="18" fill="#ffc93c"/>',
+cistell:'<path d="M8 26h48l-6 28H14z" fill="#ffc93c" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M20 26l8-16M44 26l-8-16" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/><path d="M22 34v12M32 34v12M42 34v12" stroke="#8a5a00" stroke-width="3"/>',
+llibre:'<path d="M6 14q13-4 26 4v36q-13-8-26-4z" fill="#fff"/><path d="M58 14q-13-4-26 4v36q13-8 26-4z" fill="#ffe7a3"/><path d="M12 24q8-2 15 2M12 32q8-2 15 2M37 26q7-4 15-2M37 34q7-4 15-2" stroke="#0d6e78" stroke-width="2.5" fill="none"/>',
+calc:'<rect x="12" y="6" width="40" height="52" rx="7" fill="#fff"/><rect x="18" y="12" width="28" height="11" rx="2" fill="#ffc93c"/><g fill="#c2412a"><circle cx="23" cy="32" r="3.5"/><circle cx="32" cy="32" r="3.5"/><circle cx="41" cy="32" r="3.5"/><circle cx="23" cy="41" r="3.5"/><circle cx="32" cy="41" r="3.5"/><circle cx="41" cy="41" r="3.5"/><circle cx="23" cy="50" r="3.5"/><circle cx="32" cy="50" r="3.5"/><circle cx="41" cy="50" r="3.5"/></g>',
+pont:'<path d="M4 46h56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M8 46q24-36 48 0" stroke="#ffc93c" stroke-width="5" fill="none"/><path d="M18 46V31M32 46V24M46 46V31" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M4 54q8-4 16 0t16 0t16 0t8 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>',
+spk:'<path d="M6 24h10l14-12v40L16 40H6z" fill="currentColor"/><path d="M38 22q8 10 0 20M44 16q14 16 0 32" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>',
+chat:'<path d="M8 12h48v30H28l-12 10V42H8z" fill="currentColor"/><circle cx="22" cy="27" r="3.5" fill="#3d5a80"/><circle cx="32" cy="27" r="3.5" fill="#3d5a80"/><circle cx="42" cy="27" r="3.5" fill="#3d5a80"/>',
+bulb:'<path d="M32 6a18 18 0 0 0-10 33v7h20v-7A18 18 0 0 0 32 6z" fill="#ffc93c" stroke="#8a5a00" stroke-width="3"/><path d="M24 52h16M27 58h10" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/>',
+con:'<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 8a24 24 0 0 1 0 48z" fill="currentColor"/>',
+ok:'<circle cx="32" cy="32" r="26" fill="#1d6a40"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ko:'<circle cx="32" cy="32" r="26" fill="#c2412a"/><path d="M32 18v18" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="46" r="4" fill="#fff"/>'
+};
+const ic=(n,cls='ico')=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICO[n]||''}</svg>`;
+
+/* ═════════ CONTINGUT: PROBLEMES «I TU, COM COMPRES?» ═════════
+   Sintaxi: [d:dada] [q:pregunta] [x:número que no cal]. La resta del text també es pot marcar (i seria un error). */
+const PR=[
+ {id:'b1',lv:1,tags:['mult'],ca:'Compres [d:2 pans]. Cada pa costa [d:1 €]. [q:Quant pagues?]',es:'Compras 2 panes. Cada pan cuesta 1 €. ¿Cuánto pagas?',ico:[['pa',2,'1 €']],ans:2,
+  hints:[['Mira quantes coses compres.','Mira cuántas cosas compras.'],['Cada pa val 1 €. Tens 2 pans.','Cada pan vale 1 €. Tienes 2 panes.'],['Suma: 1 € + 1 €.','Suma: 1 € + 1 €.']],
+  errs:{1:['Has comptat només un pa. Recorda: en compres 2.','Solo has contado un pan. Recuerda: compras 2.']},sol:['2 pans × 1 € = 2 €','2 panes × 1 € = 2 €']},
+ {id:'b2',lv:1,tags:['resta'],ca:'Tens [d:5 €]. Compres una llet que costa [d:2 €]. [q:Quant et queda?]',es:'Tienes 5 €. Compras una leche que cuesta 2 €. ¿Cuánto te queda?',ico:[['bitllet',1,'5 €'],['llet',1,'2 €']],ans:3,
+  hints:[['Quan pagues, els teus diners pugen o baixen?','Cuando pagas, tu dinero ¿sube o baja?'],['Tenies 5 € i en gastes 2 €. Cal treure.','Tenías 5 € y gastas 2 €. Hay que quitar.'],['Resta: 5 − 2.','Resta: 5 − 2.']],
+  errs:{7:['Has sumat. Si pagues, els diners baixen: cal restar.','Has sumado. Si pagas, el dinero baja: hay que restar.']},sol:['5 € − 2 € = 3 €','5 € − 2 € = 3 €']},
+ {id:'b3',lv:1,tags:['suma'],ca:'Compres una poma que costa [d:1 €] i un suc que costa [d:2 €]. [q:Quant pagues en total?]',es:'Compras una manzana que cuesta 1 € y un zumo que cuesta 2 €. ¿Cuánto pagas en total?',ico:[['poma',1,'1 €'],['suc',1,'2 €']],ans:3,
+  hints:[['«En total» vol dir tot junt.','«En total» quiere decir todo junto.'],['Has de pagar la poma i també el suc.','Tienes que pagar la manzana y también el zumo.'],['Suma: 1 € + 2 €.','Suma: 1 € + 2 €.']],
+  errs:{1:['Només has pagat la poma. Falta el suc.','Solo has pagado la manzana. Falta el zumo.'],2:['Només has pagat el suc. Falta la poma.','Solo has pagado el zumo. Falta la manzana.']},sol:['1 € + 2 € = 3 €','1 € + 2 € = 3 €']},
+ {id:'m1',lv:2,tags:['mult','dec'],ca:'Compres [d:3 iogurts]. Cada iogurt costa [d:0,50 €]. [q:Quant pagues?]',es:'Compras 3 yogures. Cada yogur cuesta 0,50 €. ¿Cuánto pagas?',ico:[['iogurt',3,'0,50 €']],ans:1.5,
+  hints:[['Tens moltes unitats amb el mateix preu.','Tienes muchas unidades con el mismo precio.'],['Pots sumar 0,50 tres vegades o multiplicar.','Puedes sumar 0,50 tres veces o multiplicar.'],['0,50 + 0,50 = 1 €. I encara en falta un.','0,50 + 0,50 = 1 €. Y aún falta uno.']],
+  errs:{3.5:['Has sumat 3 + 0,50. Cal multiplicar: 3 × 0,50.','Has sumado 3 + 0,50. Hay que multiplicar: 3 × 0,50.'],0.5:['Aquest és el preu d\'un sol iogurt. En compres 3.','Este es el precio de un solo yogur. Compras 3.'],1:['Has comptat 2 iogurts. En són 3.','Has contado 2 yogures. Son 3.']},sol:['3 × 0,50 € = 1,50 €','3 × 0,50 € = 1,50 €']},
+ {id:'m2',lv:2,tags:['suma','dec'],ca:'[x:A les 10 h] vas a la botiga. Compres pa per [d:1,20 €] i formatge per [d:3,50 €]. [q:Quant pagues?]',es:'A las 10 h vas a la tienda. Compras pan por 1,20 € y queso por 3,50 €. ¿Cuánto pagas?',ico:[['rellotge',1,'10 h'],['pa',1,'1,20 €'],['formatge',1,'3,50 €']],ans:4.7,
+  hints:[['L\'hora és una dada que no ens cal per calcular.','La hora es un dato que no necesitamos para calcular.'],['Has de pagar el pa i el formatge: suma.','Tienes que pagar el pan y el queso: suma.'],['Primer els cèntims: 20 + 50. Després els euros: 1 + 3.','Primero los céntimos: 20 + 50. Después los euros: 1 + 3.']],
+  errs:{2.3:['Has restat. «Quant pagues» vol dir sumar tot.','Has restado. «Cuánto pagas» quiere decir sumarlo todo.'],14.7:['Has sumat l\'hora (10). L\'hora no és un preu.','Has sumado la hora (10). La hora no es un precio.'],4.2:['Revisa els cèntims: 20 + 50 = 70.','Revisa los céntimos: 20 + 50 = 70.']},sol:['1,20 € + 3,50 € = 4,70 €','1,20 € + 3,50 € = 4,70 €']},
+ {id:'m3',lv:2,tags:['canvi','dec'],ca:'La compra costa [d:6,40 €]. Pagues amb un bitllet de [d:10 €]. [q:Quant canvi et tornen?]',es:'La compra cuesta 6,40 €. Pagas con un billete de 10 €. ¿Cuánto cambio te devuelven?',ico:[['cistell',1,'6,40 €'],['bitllet',1,'10 €']],ans:3.6,
+  hints:[['El canvi és el que sobra quan pagues de més.','El cambio es lo que sobra cuando pagas de más.'],['Al bitllet de 10 € li treus el preu de la compra.','Al billete de 10 € le quitas el precio de la compra.'],['10,00 − 6,40. De 6,40 a 7 hi ha 0,60. De 7 a 10, 3.','10,00 − 6,40. De 6,40 a 7 hay 0,60. De 7 a 10, 3.']],
+  errs:{16.4:['Has sumat. El canvi és el que sobra: 10 − 6,40.','Has sumado. El cambio es lo que sobra: 10 − 6,40.'],4.6:['Gairebé! Revisa els cèntims: 10,00 − 6,40.','¡Casi! Revisa los céntimos: 10,00 − 6,40.'],4.4:['Gairebé! Revisa: de 6,40 a 7 hi ha 0,60.','¡Casi! Revisa: de 6,40 a 7 hay 0,60.']},sol:['10,00 € − 6,40 € = 3,60 €','10,00 € − 6,40 € = 3,60 €']},
+ {id:'a1',lv:3,tags:['mult','suma','dec'],ca:'Compres [d:2 kg de pomes] a [d:1,80 € el kg] i una ampolla d\'oli de [d:4,25 €]. [q:Quant pagues en total?]',es:'Compras 2 kg de manzanas a 1,80 € el kg y una botella de aceite de 4,25 €. ¿Cuánto pagas en total?',ico:[['poma',2,'1,80 €/kg'],['oli',1,'4,25 €']],ans:7.85,
+  hints:[['Primer calcula les pomes. Després afegeix l\'oli.','Primero calcula las manzanas. Después añade el aceite.'],['Pomes: 2 × 1,80.','Manzanas: 2 × 1,80.']],
+  errs:{6.05:['Has comptat només 1 kg de pomes. En són 2.','Solo has contado 1 kg de manzanas. Son 2.'],3.6:['Això són les pomes. Falta afegir l\'oli.','Esto son las manzanas. Falta añadir el aceite.'],8.05:['Has fet 2 + 1,80 + 4,25. Les pomes es multipliquen: 2 × 1,80.','Has hecho 2 + 1,80 + 4,25. Las manzanas se multiplican: 2 × 1,80.']},sol:['2 × 1,80 € = 3,60 € · 3,60 € + 4,25 € = 7,85 €','2 × 1,80 € = 3,60 € · 3,60 € + 4,25 € = 7,85 €']},
+ {id:'a2',lv:3,tags:['canvi','dec'],ca:'La Nora té [x:16 anys]. La seva compra costa [d:13,65 €] i paga amb un bitllet de [d:20 €]. [q:Quant canvi li tornen?]',es:'Nora tiene 16 años. Su compra cuesta 13,65 € y paga con un billete de 20 €. ¿Cuánto cambio le devuelven?',ico:[['noia',1,'16'],['cistell',1,'13,65 €'],['bitllet',1,'20 €']],ans:6.35,
+  hints:[['L\'edat no és un preu: no ens cal.','La edad no es un precio: no la necesitamos.'],['20,00 − 13,65. Ves pas a pas: de 13,65 a 14, i de 14 a 20.','20,00 − 13,65. Ve paso a paso: de 13,65 a 14, y de 14 a 20.']],
+  errs:{33.65:['Has sumat. El canvi és el que sobra: 20 − 13,65.','Has sumado. El cambio es lo que sobra: 20 − 13,65.'],7.35:['Gairebé! Revisa: de 13,65 a 14 hi ha 0,35, i de 14 a 20 hi ha 6.','¡Casi! Revisa: de 13,65 a 14 hay 0,35, y de 14 a 20 hay 6.'],3.65:['Has restat l\'edat (16). L\'edat no és diners.','Has restado la edad (16). La edad no es dinero.']},sol:['20,00 € − 13,65 € = 6,35 €','20,00 € − 13,65 € = 6,35 €']},
+ {id:'a3',lv:3,tags:['oferta','canvi','dec'],ca:'Hi ha una oferta: [d:3 llaunes per 2,40 €]. Compres [d:6 llaunes] i pagues amb [d:5 €]. [q:Quant canvi et tornen?]',es:'Hay una oferta: 3 latas por 2,40 €. Compras 6 latas y pagas con 5 €. ¿Cuánto cambio te devuelven?',ico:[['llauna',6,'3 = 2,40 €'],['bitllet',1,'5 €']],ans:0.2,
+  hints:[['Quantes ofertes de 3 llaunes caben a 6 llaunes?','¿Cuántas ofertas de 3 latas caben en 6 latas?'],['Són 2 ofertes: 2 × 2,40. Després, el canvi de 5 €.','Son 2 ofertas: 2 × 2,40. Después, el cambio de 5 €.']],
+  errs:{4.8:['Això és el que pagues per les 6 llaunes. Ara falta el canvi: 5 − 4,80.','Esto es lo que pagas por las 6 latas. Ahora falta el cambio: 5 − 4,80.'],2.6:['Has fet 5 − 2,40, però compres 6 llaunes: són 2 ofertes.','Has hecho 5 − 2,40, pero compras 6 latas: son 2 ofertas.']},sol:['6 : 3 = 2 ofertes · 2 × 2,40 € = 4,80 € · 5 € − 4,80 € = 0,20 €','6 : 3 = 2 ofertas · 2 × 2,40 € = 4,80 € · 5 € − 4,80 € = 0,20 €']}
+];
+const TAG={mult:['Multiplicar preu × unitats','Multiplicar precio × unidades'],resta:['Restar: quant queda','Restar: cuánto queda'],suma:['Sumar preus','Sumar precios'],dec:['Calcular amb cèntims (decimals)','Calcular con céntimos (decimales)'],canvi:['Calcular el canvi','Calcular el cambio'],oferta:['Problemes de dos passos (ofertes)','Problemas de dos pasos (ofertas)'],marca:['Identificar dades i pregunta','Identificar datos y pregunta'],lect:['Trobar informació en un text','Encontrar información en un texto'],voc:['Vocabulari','Vocabulario']};
+const TIP={mult:['Quan moltes coses valen igual, multiplica: unitats × preu.','Cuando muchas cosas valen igual, multiplica: unidades × precio.'],resta:['Si gastes, els diners baixen: resta.','Si gastas, el dinero baja: resta.'],suma:['«En total» vol dir sumar-ho tot.','«En total» quiere decir sumarlo todo.'],dec:['Posa les comes una sota l\'altra i comença pels cèntims.','Pon las comas una debajo de otra y empieza por los céntimos.'],canvi:['Canvi = el que pagues − el que costa. Pots comptar endavant: de 6,40 a 7, i de 7 a 10.','Cambio = lo que pagas − lo que cuesta. Puedes contar hacia delante: de 6,40 a 7, y de 7 a 10.'],oferta:['Fes-ho en dos passos i escriu el resultat del primer pas.','Hazlo en dos pasos y apunta el resultado del primer paso.'],marca:['Abans de calcular, busca els números i la frase amb «?».','Antes de calcular, busca los números y la frase con «?».']};
+
+/* Diagnòstic (Part 1) i activitat de Lectura */
+const DIAG=[
+ {q:['La botiga obre a les 9 h i tanca a les 14 h. A quina hora tanca?','La tienda abre a las 9 h y cierra a las 14 h. ¿A qué hora cierra?'],o:['A les 9 h','A les 14 h','A les 12 h'],a:1,ico:'botiga'},
+ {q:['Tens 5 €. Gastes 2 €. Quant et queda?','Tienes 5 €. Gastas 2 €. ¿Cuánto te queda?'],o:['3 €','7 €','2 €'],a:0,ico:'bitllet'},
+ {q:['Un llibre costa 4,50 € i un bolígraf 1,20 €. Quant costen junts?','Un libro cuesta 4,50 € y un bolígrafo 1,20 €. ¿Cuánto cuestan juntos?'],o:['5,70 €','3,30 €','5,50 €'],a:0,ico:'cistell'}
+];
+const LEC={
+ text:'SÚPER BELLVITGE. Obrim de dilluns a dissabte, de 9 a 21 h. El diumenge està tancat. Aquesta setmana, la fruita està a meitat de preu.',
+ es:'SÚPER BELLVITGE. Abrimos de lunes a sábado, de 9 a 21 h. El domingo está cerrado. Esta semana, la fruta está a mitad de precio.',
+ qs:[
+  {q:['Quin dia està tancat el súper?','¿Qué día está cerrado el súper?'],o:['Dilluns','Dissabte','Diumenge'],a:2,tag:'lect',why:['El text diu: «El diumenge està tancat».','El texto dice: «El domingo está cerrado».']},
+  {q:['A quina hora obre?','¿A qué hora abre?'],o:['A les 9 h','A les 21 h','A les 12 h'],a:0,tag:'lect',why:['«De 9 a 21 h»: obre a les 9 i tanca a les 21.','«De 9 a 21 h»: abre a las 9 y cierra a las 21.']},
+  {q:['Què vol dir «a meitat de preu»?','¿Qué quiere decir «a mitad de precio»?'],o:['Que costa el doble','Que costa la meitat','Que és gratis'],a:1,tag:'voc',why:['Meitat = la part que és la mitat. Si costava 2 €, ara costa 1 €.','Mitad = dividir en dos. Si costaba 2 €, ahora cuesta 1 €.']},
+  {q:['Quina és la idea principal del cartell?','¿Cuál es la idea principal del cartel?'],o:['L\'horari del súper i una oferta','Com es cuina la fruita','On és Bellvitge'],a:0,tag:'lect',why:['El cartell explica quan obre i què està d\'oferta.','El cartel explica cuándo abre y qué está de oferta.']}
+ ]};
+
+/* ═════════ DADES DE DEMOSTRACIÓ + PUNT DE CONNEXIÓ AMB EL BACKEND ═════════ */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ACTN={lec:['El cartell del súper','Notícia breu del barri','Vocabulari: la cuina','Instruccions d\'un taller'],mat:['Sumes i restes amb euros','I tu, com compres?','Mesures: metres i centímetres','Hores i minuts'],pon:['Llegim un tiquet','I tu, com compres?','Horaris del bus','Receptes i quantitats']};
+const GAPS=['Calcular el canvi','Calcular amb cèntims (decimals)','Identificar dades i pregunta','Multiplicar preu × unitats','Trobar informació en un text','Vocabulari'];
+const TOPICS=['quina operació faig','què és el canvi','no entén l\'enunciat','sumar decimals','demana la resposta'];
+function seed(){
+ const r=rng(11);
+ const names=['Aya','Bilal','Carla','Dani','Erik','Fàtima','Iker','Jana','Kevin','Lúa','Marc','Nora','Omar','Paula','Rayan','Sara','Tomás','Unai','Vera','Yasmin'];
+ const cols=['#c2412a','#0d6e78','#3d5a80','#8a5a00','#a23b72','#2f6f3e','#5b4bb7','#9c3d10'];
+ const students=names.map((n,i)=>{
+  const g='ABCD'[i%4];const b=1+Math.floor(r()*3);
+  const lv={lec:clamp(b+(r()<.35?-1:0),1,3),mat:clamp(b,1,3),pon:clamp(b-(r()<.5?1:0),1,3)};
+  const lastD=Math.floor(r()*5);const n0=4+Math.floor(r()*4);let sc=3+r()*4;const hist=[];
+  for(let k=0;k<n0;k++){const mod=['lec','mat','pon'][Math.floor(r()*3)];sc=clamp(sc+(r()*2.6-.9),1.5,9.8);
+   hist.push({act:ACTN[mod][Math.floor(r()*4)],mod,date:back(lastD+(n0-1-k)*6+Math.floor(r()*2)),score:+sc.toFixed(1),hints:Math.floor(r()*5),errors:Math.floor(r()*5),attempts:3+Math.floor(r()*4),time:360+Math.floor(r()*700),chat:Math.floor(r()*3),lv:lv[mod],probs:3})}
+  const chat=[];for(let k=0;k<Math.floor(r()*4);k++)chat.push({topic:TOPICS[Math.floor(r()*TOPICS.length)],date:back(lastD+k*4)});
+  const gaps=GAPS.filter(()=>r()<.25);
+  return {id:'s'+i,alias:n,group:g,color:cols[i%cols.length],lv,man:{lec:0,mat:0,pon:0},prog:{lec:10+Math.floor(r()*70),mat:10+Math.floor(r()*70),pon:5+Math.floor(r()*60)},hist,chat,gaps,errRow:0,manip:false,obs:null,set:null}});
+ // casos per veure les alertes al prototip
+ const f=(a)=>students.find(s=>s.alias===a);
+ f('Bilal').hist.slice(-3).forEach(h=>h.hints=7);
+ f('Dani').errRow=4;f('Dani').gaps=['Calcular el canvi','Calcular amb cèntims (decimals)'];
+ f('Iker').hist.forEach(h=>h.date=back(daysAgo(h.date)+11));
+ f('Erik').hist.forEach(h=>h.date=back(daysAgo(h.date)+9));
+ f('Jana').hist.slice(-2).forEach(h=>{h.hints=6;h.chat=4});
+ return {v:1,teachers:[{id:'t1',name:'Marta',role:'Tutora UEC-A i UEC-B',groups:['A','B']},{id:'t2',name:'Jordi',role:'Tutor UEC-C i UEC-D',groups:['C','D']}],
+  groups:{A:'UEC-A · Matí',B:'UEC-B · Matí',C:'UEC-C · Tarda',D:'UEC-D · Tarda'},students};
+}
+/* ─────────────────────────────────────────────────────────────
+   API: TOT passa per aquí. Al prototip es desa a localStorage del navegador.
+   PRODUCCIÓ → substituir el cos de cada funció per crides HTTPS al backend del centre:
+     GET  /api/docent/grups                    (només els grups del docent autenticat)
+     GET  /api/alumnes/:id                     (rol docent o el mateix alumne)
+     POST /api/sessions        {alumneId, activitat, resultats}
+     POST /api/xat/log         {alumneId, tema}  (tema, mai el text complet si no cal)
+     PUT  /api/alumnes/:id/observacio | /nivell | /material
+   ───────────────────────────────────────────────────────────── */
+const API={
+ load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1)return o}}catch(e){}return null},
+ save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},
+ logSession(s,sess){s.hist.push(sess);s.last=sess.date;this.save()},
+ logChat(s,topic){s.chat.push({topic,date:dstr(today)});this.save()},
+ saveTeacher(){this.save()},
+ reset(){try{localStorage.removeItem(KEY)}catch(e){}S=seed();this.save()}
+};
+let S=API.load()||seed();
+
+/* ═════════ ESTAT DE LA INTERFÍCIE ═════════ */
+const ui={view:'stu',sid:null,tid:null,grp:'A',tgrp:'all',ttab:'grup',fid:null,re:null,chatOpen:false,msgs:[]};
+let act=null,dragging=false;
+const stu=()=>S.students.find(s=>s.id===ui.sid);
+const app=$('#app');
+function show(html,re,after){app.innerHTML=html;ui.re=re;if(after)after();}
+function go(fn){fn();window.scrollTo(0,0);app.focus({preventScroll:true});}
+function live(t){$('#live').textContent='';setTimeout(()=>$('#live').textContent=t,30)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);live(t);setTimeout(()=>d.remove(),2600)}
+
+/* ═════════ AJUSTOS D'ACCESSIBILITAT ═════════ */
+function tools(){
+ $('#tools').innerHTML=`<span class="tl">${L('Lletra','Letra')}</span>${[1,2,3].map(n=>`<button class="tb fs${n}" data-a="fs" data-v="${n}" aria-pressed="${set.fs==n}" aria-label="${L('Mida de lletra','Tamaño de letra')} ${['','petita','mitjana','gran'][n]}">A</button>`).join('')}
+ <span class="tl">${L('Instruccions','Instrucciones')}</span><button class="tb" data-a="lang" data-v="ca" aria-pressed="${set.lang==='ca'}" aria-label="Instruccions en català">CA</button><button class="tb" data-a="lang" data-v="es" aria-pressed="${set.lang==='es'}" aria-label="Instrucciones en castellano">ES</button>
+ <button class="tb" data-a="voice" aria-pressed="${set.voice}">${ic('spk')} ${L('Veu alta','Voz alta')}</button>
+ <button class="tb" data-a="con" aria-pressed="${set.con}">${ic('con')} ${L('Alt contrast','Alto contraste')}</button>
+ <button class="tb" data-a="priv">${L('Privacitat','Privacidad')}</button>`;
+ $('#vStu').textContent=L('Vista alumnat','Vista alumnado');$('#vTea').textContent=L('Vista professorat','Vista profesorado');
+ $('#chatBtn').innerHTML=`${ic('chat')} ${L('Ajuda (xat)','Ayuda (chat)')}`;
+}
+function applySet(rerender=true){
+ const r=document.documentElement;r.dataset.fs=set.fs;r.dataset.con=set.con?'1':'0';r.lang=set.lang;
+ const s=stu();if(s&&ui.view==='stu'){s.set={...set};API.save()}
+ tools();if(rerender&&ui.re)ui.re();if(ui.chatOpen)renderChat();
+}
+
+/* ═════════ LECTURA EN VEU ALTA (Web Speech API, al navegador, sense servidor) ═════════ */
+let voices=[];const hasTTS='speechSynthesis' in window;
+function loadV(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if(hasTTS){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
+function say(txt,lang){
+ if(!hasTTS){toast(L('Aquest navegador no pot llegir en veu alta.','Este navegador no puede leer en voz alta.'));return}
+ try{speechSynthesis.cancel();const lg=lang||(set.lang==='es'?'es':'ca');const u=new SpeechSynthesisUtterance(txt);
+  const v=voices.find(v=>v.lang.toLowerCase().startsWith(lg))||voices.find(v=>v.lang.toLowerCase().startsWith('es'));
+  if(v)u.voice=v;u.lang=lg==='ca'?'ca-ES':'es-ES';u.rate=.88;speechSynthesis.speak(u)}catch(e){}
+}
+document.addEventListener('click',e=>{
+ if(!set.voice||ui.view!=='stu')return;
+ const el=e.target.closest('[data-say],h1,h2,h3,p,li,label,.opt,.chunk,.fb,.m');
+ if(!el||el.closest('#tools'))return;
+ say(el.dataset.say||el.textContent.trim().replace(/\s+/g,' '),el.dataset.lang);
+},true);
+const spkBtn=(txt,lang,label)=>`<button class="spk" data-a="say" data-v="${esc(txt)}" data-l="${lang||''}">${ic('spk')} ${label||L('Escolta','Escucha')}</button>`;
+
+/* ═════════ AVÍS DE PRIVACITAT ═════════ */
+function modal(html){$('#modalBox').innerHTML=html;$('#modal').hidden=false;const f=$('#modalBox button');if(f)f.focus()}
+function closeModal(){$('#modal').hidden=true}
+function privacy(){
+ modal(`<h2 id="mT">${L('Les teves dades','Tus datos')}</h2>
+ <p>${L('Aquí només fem servir el teu <b>nom de pila o un àlies</b>. No et demanem cap dada personal.','Aquí solo usamos tu <b>nombre o un alias</b>. No te pedimos ningún dato personal.')}</p>
+ <p>${L('Els teus resultats els veus <b>tu</b> i el teu <b>professorat</b>. Ningú més.','Tus resultados los ves <b>tú</b> y tu <b>profesorado</b>. Nadie más.')}</p>
+ <p>${L('Fan servir els resultats per ajudar-te millor, mai per posar-te nota en públic.','Usan los resultados para ayudarte mejor, nunca para ponerte nota en público.')}</p>
+ <p class="small mut">${L('Prototip: tot es desa només en aquest navegador. No s\'envia res a cap servidor.','Prototipo: todo se guarda solo en este navegador. No se envía nada a ningún servidor.')}</p>
+ <button class="big pri" data-a="privok">${L('D\'acord','De acuerdo')}</button>`);
+}
+
+/* ═════════ VISTA ALUMNAT ═════════ */
+const av=(s,size=64)=>`<span class="av" style="width:${size}px;height:${size}px;background:${s.color};font-size:${size*.42}px" aria-hidden="true">${esc(s.alias[0])}</span>`;
+function renderLogin(){
+ const list=S.students.filter(s=>s.group===ui.grp);
+ show(`<div class="hero"><h1>${L('Hola! Qui ets?','¡Hola! ¿Quién eres?')}</h1><p>${L('Tria el teu grup i toca el teu nom.','Elige tu grupo y toca tu nombre.')}</p></div>
+ <div class="choose" role="group" aria-label="${L('Grup','Grupo')}" style="margin-bottom:16px">${'ABCD'.split('').map(g=>`<button data-a="grp" data-v="${g}" aria-pressed="${ui.grp===g}">${esc(S.groups[g])}</button>`).join('')}</div>
+ <div class="avs">${list.map(s=>`<button class="avb" data-a="login" data-v="${s.id}">${av(s,72)}<span>${esc(s.alias)}</span></button>`).join('')}</div>
+ <p class="small mut" style="margin-top:18px">${L('Dades de demostració: 20 alumnes inventats (la UEC en té 54).','Datos de demostración: 20 alumnos inventados (la UEC tiene 54).')}</p>`,renderLogin);
+}
+const lastOf=(s,m)=>[...s.hist].reverse().find(h=>!m||h.mod===m);
+function renderHome(){
+ const s=stu();const lh=lastOf(s);
+ const sug=lh?(lh.score>=7.5?L(`Vas molt bé! Prova el mòdul ${mn('pon')} per fer un pas més.`,`¡Vas muy bien! Prueba el módulo ${mn('pon')} para dar un paso más.`):lh.score>=5?L('Bona feina. Avui: «I tu, com compres?» per practicar diners.','Buen trabajo. Hoy: «I tu, com compres?» para practicar dinero.'):L('Avui anem a poc a poc: comença per Lectura i fes servir les pistes.','Hoy vamos poco a poco: empieza por Lectura y usa las pistas.')):L('Comença per on vulguis.','Empieza por donde quieras.');
+ show(`<div class="row" style="justify-content:space-between"><div class="row">${av(s,64)}<div><h1 style="margin:0">${L('Hola','Hola')}, ${esc(s.alias)}!</h1><p class="mut" style="margin:0">${L('Ves al teu ritme. Aquí no hi ha temps límit.','Ve a tu ritmo. Aquí no hay tiempo límite.')}</p></div></div><button class="link" data-a="logout">${L('No soc jo','No soy yo')}</button></div>
+ <div class="folders">${['lec','mat','pon'].map(m=>`<button class="folder f-${m}" data-a="mod" data-v="${m}" aria-label="${mn(m)}. ${L(...MODD[m])}. ${L('Progrés','Progreso')} ${s.prog[m]}%">${ic({lec:'llibre',mat:'calc',pon:'pont'}[m],'')}<span class="fn">${mn(m)}</span><span class="fd">${L(...MODD[m])}</span><span style="margin-top:auto"><span class="plab"><span>${L('Nivell','Nivel')} ${LV(s.lv[m])}</span><span>${s.prog[m]}%</span></span><span class="pbar"><i style="width:${s.prog[m]}%"></i></span></span></button>`).join('')}</div>
+ <div class="grid g2"><div class="card">${ic('bulb')} <b>${L('Proposta per avui','Propuesta para hoy')}</b><p>${sug}</p></div>
+ <div class="card"><b>${L('La teva última activitat','Tu última actividad')}</b>${lh?`<p>${esc(lh.act)} · ${mn(lh.mod)} · ${ddmm(lh.date)}</p><p class="mut small">${L('Cada intent compta. El que importa és avançar.','Cada intento cuenta. Lo que importa es avanzar.')}</p>`:`<p>${L('Encara cap. Som-hi!','Todavía ninguna. ¡Vamos!')}</p>`}</div></div>`,renderHome);
+}
+function renderModule(m){
+ const s=stu();
+ const items=m==='lec'?[{t:'El cartell del súper',d:L('Llegeix un cartell i respon 4 preguntes.','Lee un cartel y responde 4 preguntas.'),a:'startLec',ico:'botiga'},{t:'Notícia breu del barri',lock:1,ico:'llibre'},{t:'Vocabulari: la cuina',lock:1,ico:'llibre'}]
+  :[{t:'I tu, com compres?',d:L('Llegim i resolem problemes amb diners. 3 parts.','Leemos y resolvemos problemas con dinero. 3 partes.'),a:'startBuy',ico:'cistell'},{t:m==='mat'?'Mesures: metres i centímetres':'Llegim un tiquet',lock:1,ico:m==='mat'?'calc':'botiga'},{t:m==='mat'?'Hores i minuts':'Horaris del bus',lock:1,ico:'rellotge'}];
+ const prev=s.hist.filter(h=>h.mod===m).slice(-5);
+ show(`<button class="link" data-a="home">← ${L('Les meves carpetes','Mis carpetas')}</button>
+ <h1>${mn(m)}</h1><p>${L(...MODD[m])}. ${L('El teu nivell','Tu nivel')}: <b>${LV(s.lv[m])}</b> <span class="lvl" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=s.lv[m]?'on':''}"></i>`).join('')}</span></p>
+ <div class="acts">${items.map(it=>`<div class="card actc ${it.lock?'lock':''}"><div class="ai">${ic(it.ico,'')}<div><h3 style="margin:0">${esc(it.t)}</h3><p class="mut small" style="margin:0">${it.lock?L('Aviat','Pronto'):it.d}</p></div></div>${it.lock?`<button disabled>${L('Aviat','Pronto')}</button>`:`<button class="big pri" data-a="${it.a}" data-v="${m}">${L('Comença','Empieza')}</button>`}</div>`).join('')}</div>
+ ${prev.length?`<h2 style="margin-top:26px">${L('Les teves últimes activitats','Tus últimas actividades')}</h2><div class="bars">${prev.map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}</div>`:''}`,()=>renderModule(m));
+}
+
+/* ═════════ ACTIVITAT «I TU, COM COMPRES?» ═════════ */
+function parseSeg(str){
+ const out=[];const re=/\[(d|q|x):([^\]]+)\]/g;let m,last=0;
+ const push=(t,k)=>{if(!t)return;const lead=(t.match(/^[\s.,;:]*/)||[''])[0],trail=k?'':(t.match(/[\s.,;:]*$/)||[''])[0];const core=t.slice(lead.length,t.length-trail.length);
+  if(!core){out.push({t});return}if(lead)out.push({t:lead});out.push({t:core,k:k||'p',c:1});if(trail)out.push({t:trail})};
+ while((m=re.exec(str))){push(str.slice(last,m.index));push(m[2],m[1]);last=re.lastIndex}
+ push(str.slice(last));return out;
+}
+const P=id=>PR.find(p=>p.id===id);
+function newAct(mod,list){return{mod,kind:'buy',step:list?'prob':'config',diag:{i:0,ok:0,ans:null},lv:1,used:[],list:list||null,idx:0,res:[],t0:Date.now(),chat:0,saved:false,repeat:!!list,lvMsg:''}}
+function startBuy(mod){act=newAct(mod);go(renderAct)}
+function steps(n){const t=[L('Part 1 · Prepara\'t','Parte 1 · Prepárate'),L('Part 2 · Resol','Parte 2 · Resuelve'),L('Part 3 · Revisa','Parte 3 · Revisa')];return `<ol class="steps" aria-label="${L('Parts de l\'activitat','Partes de la actividad')}">${t.map((x,i)=>`<li class="${i+1===n?'on':i+1<n?'done':''}" ${i+1===n?'aria-current="step"':''}>${i+1<n?'✓ ':''}${x}</li>`).join('')}</ol>`}
+function actHead(n){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0;font-size:1.6rem">I tu, com compres?</h1><button class="link" data-a="exit">${L('Surt','Salir')}</button></div><p class="mut" style="margin:.2em 0">${L('Llegim i resolem problemes amb diners','Leemos y resolvemos problemas con dinero')}</p>${steps(n)}`}
+function renderAct(){
+ if(!act)return renderHome();
+ const st=act.step;
+ if(st==='config')return show(`${actHead(1)}<div class="card pop"><h2>${L('Abans de començar, tria com t\'agrada més','Antes de empezar, elige cómo te gusta más')}</h2>
+  <h3>${L('Mida de la lletra','Tamaño de la letra')}</h3><div class="choose" role="group">${[1,2,3].map(n=>`<button data-a="fs" data-v="${n}" aria-pressed="${set.fs==n}" style="font-size:${[0,1,1.25,1.5][n]}rem">A · ${['',L('Petita','Pequeña'),L('Mitjana','Mediana'),L('Gran','Grande')][n]}</button>`).join('')}</div>
+  <h3 style="margin-top:18px">${L('Idioma de les instruccions','Idioma de las instrucciones')}</h3><div class="choose" role="group"><button data-a="lang" data-v="ca" aria-pressed="${set.lang==='ca'}">Català</button><button data-a="lang" data-v="es" aria-pressed="${set.lang==='es'}">Castellano</button></div>
+  <p class="mut" style="margin-top:14px">${L('Els problemes estan en català. Si tries castellà, veuràs una ajuda traduïda a sota.','Los problemas están en catalán. Si eliges castellano, verás una ayuda traducida debajo.')}</p>
+  <p>${L('Ara faràs 3 preguntes curtes. No compten per a la nota: serveixen per saber per on començar.','Ahora harás 3 preguntas cortas. No cuentan para la nota: sirven para saber por dónde empezar.')}</p>
+  <button class="big pri" data-a="diagGo">${L('Continua','Continúa')} →</button></div>`,renderAct);
+ if(st==='diag'){const d=DIAG[act.diag.i];const an=act.diag.ans;
+  return show(`${actHead(1)}<div class="card pop"><p class="mut small">${L('Pregunta','Pregunta')} ${act.diag.i+1} ${L('de','de')} 3</p>
+  <div class="row">${ic(d.ico,'ico')}<h2 style="margin:0" data-lang="ca">${d.q[0]}</h2></div>${set.lang==='es'?`<p class="es" data-lang="es">${d.q[1]}</p>`:''}
+  <div class="row" style="margin-top:6px">${spkBtn(d.q[0],'ca')}${set.lang==='es'?spkBtn(d.q[1],'es','Escucha en castellano'):''}</div>
+  <div class="opts">${d.o.map((o,i)=>`<button class="opt ${an!==null?(i===d.a?'sel-ok':i===an?'sel-ko':''):''}" data-a="diagAns" data-v="${i}" ${an!==null?'disabled':''}>${o}</button>`).join('')}</div>
+  ${an!==null?`<div class="fb ${an===d.a?'ok':'inf'}" id="fb"><b>${an===d.a?L('Molt bé!','¡Muy bien!'):L('Cap problema. Ja ho treballarem.','No pasa nada. Ya lo trabajaremos.')}</b></div><p style="margin-top:12px"><button class="big pri" data-a="diagNext">${L('Següent','Siguiente')} →</button></p>`:''}</div>`,renderAct,()=>{if(an!==null)$('[data-a=diagNext]').focus()});}
+ if(st==='diagEnd'){const s=stu();const man=s.man[act.mod];
+  return show(`${actHead(1)}<div class="card pop"><h2>${L('Ja ho tenim!','¡Ya lo tenemos!')}</h2><p>${L('Has encertat','Has acertado')} <b>${act.diag.ok} ${L('de','de')} 3</b>.</p>
+  <p style="font-size:1.2rem">${L('Començaràs al nivell','Empezarás en el nivel')} <b>${LV(act.lv)}</b> <span class="lvl" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=act.lv?'on':''}"></i>`).join('')}</span></p>
+  ${man?`<p class="mut">${L('El teu professorat ha triat aquest nivell per a tu.','Tu profesorado ha elegido este nivel para ti.')}</p>`:''}
+  <p>${L('Si encertes, el nivell puja. Si et costa, baixa una mica i t\'ajudem més. Totes dues coses estan bé.','Si aciertas, el nivel sube. Si te cuesta, baja un poco y te ayudamos más. Las dos cosas están bien.')}</p>
+  <button class="big pri" data-a="probGo">${L('Comença els problemes','Empieza los problemas')} →</button></div>`,renderAct);}
+ if(st==='prob')return renderProb();
+ if(st==='res')return renderRes();
+}
+function pick(){
+ if(act.repeat)return act.list[act.idx];
+ for(const d of [0,-1,1,-2,2]){const c=PR.find(q=>q.lv===act.lv+d&&!act.used.includes(q.id));if(c)return c.id}
+}
+function loadProb(){
+ const id=pick();act.used.push(id);
+ act.p={id,segs:parseSeg(P(id).ca),marks:{},mode:'d',phase:'mark',markTries:0,markErr:0,hints:0,tries:0,wrong:[],inp:'',tray:[],am:'kb',fb:null,done:false,ok:false,t0:Date.now()};
+}
+const nProbs=()=>act.repeat?act.list.length:3;
+function renderProb(){
+ const a=act.p,p=P(a.id);const lvNow=act.repeat?p.lv:act.lv;
+ const maxH=p.hints.length;
+ const stmt=a.segs.map((g,i)=>g.c?`<button class="chunk ${a.marks[i]||''} ${p.lv===1&&g.k==='d'&&a.phase==='mark'?'hn':''}" data-a="mark" data-v="${i}" aria-pressed="${!!a.marks[i]}" ${a.phase!=='mark'?'disabled style="opacity:1;cursor:default"':''} aria-label="${esc(g.t)}${a.marks[i]==='d'?', '+L('marcat com a dada','marcado como dato'):a.marks[i]==='q'?', '+L('marcat com a pregunta','marcado como pregunta'):''}">${esc(g.t)}</button>`:esc(g.t)).join('');
+ const plain=a.segs.map(g=>g.t).join('');
+ const pics=`<div class="pics" aria-hidden="true">${p.ico.map(([n,c,lab])=>`<div class="pic"><div class="ps">${Array.from({length:c},()=>ic(n,'')).join('')}</div><b>${esc(lab)}</b></div>`).join('')}</div>`;
+ let right='';
+ if(a.phase==='mark'){
+  right=`<h2>${L('Pas 1: marca abans de calcular','Paso 1: marca antes de calcular')}</h2>
+  <p>${L('Toca les <b>dades</b> que necessites (en groc) i la <b>pregunta</b> (en blau).','Toca los <b>datos</b> que necesitas (en amarillo) y la <b>pregunta</b> (en azul).')}</p>
+  <div class="mode" role="group" aria-label="${L('Què vols marcar','Qué quieres marcar')}"><button class="md" data-a="mmode" data-v="d" aria-pressed="${a.mode==='d'}">${L('Marco DADES','Marco DATOS')}</button><button class="mq" data-a="mmode" data-v="q" aria-pressed="${a.mode==='q'}">${L('Marco la PREGUNTA','Marco la PREGUNTA')}</button></div>
+  ${p.lv===1?`<p class="small mut">${L('Ajuda: les dades tenen una ratlla de punts.','Ayuda: los datos tienen una raya de puntos.')}</p>`:''}
+  <button class="big pri" data-a="markCheck">${L('Ja ho tinc marcat','Ya lo tengo marcado')}</button>`;
+ }else{
+  right=`<h2>${L('Pas 2: calcula i respon','Paso 2: calcula y responde')}</h2>
+  <div class="tabs" role="tablist"><button role="tab" data-a="am" data-v="kb" aria-selected="${a.am==='kb'}">${L('Teclat','Teclado')}</button><button role="tab" data-a="am" data-v="mo" aria-selected="${a.am==='mo'}">${L('Monedes i bitllets','Monedas y billetes')}</button></div>
+  ${a.am==='kb'?`<div class="disp" id="disp" aria-live="polite" aria-label="${L('La teva resposta','Tu respuesta')}">${esc(a.inp||'')}<span class="mut"> €</span></div>
+  <div class="kp">${['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-a="key" data-v="${k}" aria-label="${k==='⌫'?L('Esborra','Borra'):k===','?L('coma','coma'):k}" ${a.done?'disabled':''}>${k}</button>`).join('')}</div>`
+  :`<p class="small">${L('Arrossega (o toca) les monedes i els bitllets fins a la safata. Per treure\'n un, toca\'l a la safata.','Arrastra (o toca) las monedas y billetes hasta la bandeja. Para quitar uno, tócalo en la bandeja.')}</p>
+  <div class="coins">${COINS.map(c=>piece(c,'coin',a.done)).join('')}</div>
+  <div class="tray" id="tray" aria-label="${L('Safata','Bandeja')}"></div><div class="total" id="tot" aria-live="polite"></div>`}
+  <div class="row" style="margin-top:12px">${a.done?`<button class="big pri" data-a="nextProb">${act.idx+1<nProbs()?L('Següent problema','Siguiente problema'):L('Veure resultats','Ver resultados')} →</button>`:`<button class="big pri" data-a="answer">${L('Comprova','Comprueba')}</button>
+  <button data-a="hint" ${a.hints>=maxH?'disabled':''}>${ic('bulb')} ${L('Pista','Pista')} (${a.hints}/${maxH})</button>`}
+  <button data-a="chat">${ic('chat')} ${L('Pregunta al xat','Pregunta al chat')}</button></div>`;
+ }
+ const hints=a.hints?`<ul class="hints" aria-label="${L('Pistes','Pistas')}">${p.hints.slice(0,a.hints).map((h,i)=>`<li><b>${L('Pista','Pista')} ${i+1}:</b> ${L(...h)}</li>`).join('')}</ul>`:'';
+ const fb=a.fb?`<div class="fb ${a.fb.c}" id="fb" tabindex="-1">${a.fb.h}</div>`:'';
+ show(`${actHead(2)}
+ <div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${L('Problema','Problema')} ${act.idx+1} ${L('de','de')} ${nProbs()}</b><span>${L('Nivell','Nivel')} <b>${LV(lvNow)}</b> <span class="lvl" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=lvNow?'on':''}"></i>`).join('')}</span></span></div>
+ ${act.lvMsg&&act.idx>0&&!a.tries&&a.phase==='mark'?`<p class="chip okc" style="margin-bottom:10px">${act.lvMsg}</p>`:''}
+ <div class="side"><div class="card pop">${pics}<p class="stmt" lang="ca">${stmt}</p>
+ <div class="row">${spkBtn(plain,'ca',L('Escolta el problema','Escucha el problema'))}${set.lang==='es'?spkBtn(p.es,'es','Escúchalo en castellano'):''}</div>
+ ${set.lang==='es'?`<p class="es" lang="es"><b>En castellano:</b> ${esc(p.es)}</p>`:''}${hints}</div>
+ <div class="card">${right}${fb}</div></div>`,renderAct,()=>{if(a.am==='mo'&&a.phase==='solve'){updTray();bindDrag()}});
+}
+const COINS=[{v:.05,k:'cu'},{v:.1},{v:.2},{v:.5},{v:1,k:'bi'},{v:2,k:'bi'},{v:5,b:1},{v:10,b:1},{v:20,b:1}];
+const clab=v=>v<1?Math.round(v*100)+' c':v+' €';
+function piece(c,_,dis){return `<button class="piece ${c.b?'bill b'+c.v:'coin '+(c.k||'')}" data-a="coin" data-v="${c.v}" aria-label="${L('Afegeix','Añade')} ${clab(c.v)}" ${dis?'disabled':''}>${clab(c.v)}</button>`}
+function trayTotal(){return act.p.tray.reduce((s,v)=>s+c100(v),0)/100}
+function updTray(){const t=$('#tray');if(!t)return;const a=act.p;
+ t.innerHTML=a.tray.length?a.tray.map((v,i)=>{const c=COINS.find(x=>x.v===v);return `<button class="piece ${c.b?'bill b'+c.v:'coin '+(c.k||'')}" data-a="uncoin" data-v="${i}" aria-label="${L('Treu','Quita')} ${clab(v)}" ${a.done?'disabled':''}>${clab(v)}</button>`}).join(''):`<span class="mut">${L('Deixa-les aquí','Déjalas aquí')}</span>`;
+ $('#tot').textContent=L('A la safata: ','En la bandeja: ')+eur(trayTotal());}
+function bindDrag(){
+ const tray=$('#tray');if(!tray)return;
+ const inT=(x,y)=>{const r=tray.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom};
+ $$('.coins .piece').forEach(pc=>pc.addEventListener('pointerdown',e=>{
+  if(e.button>0||pc.disabled)return;const sx=e.clientX,sy=e.clientY;let g=null;
+  const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){g=pc.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);dragging=true}
+   if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';tray.classList.toggle('over',inT(ev.clientX,ev.clientY))}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   if(g){g.remove();tray.classList.remove('over');if(ev.type==='pointerup'&&inT(ev.clientX,ev.clientY))addCoin(+pc.dataset.v);setTimeout(()=>dragging=false,0)}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ }));
+}
+function addCoin(v){act.p.tray.push(v);updTray()}
+function markCheck(){
+ const a=act.p,p=P(a.id);a.markTries++;
+ let msg=null;
+ for(const [i,g] of a.segs.entries()){if(!g.c)continue;const m=a.marks[i];
+  if(g.k==='d'&&m==='q'){msg=L(`«${g.t}» és una dada, no la pregunta.`,`«${g.t}» es un dato, no la pregunta.`);break}
+  if(g.k==='q'&&m==='d'){msg=L(`«${g.t}» és la pregunta. Marca-la en blau.`,`«${g.t}» es la pregunta. Márcala en azul.`);break}
+  if(g.k==='x'&&m){msg=L(`«${g.t}» és un número, però no ens cal per calcular. Compte!`,`«${g.t}» es un número, pero no lo necesitamos para calcular. ¡Ojo!`);break}
+  if(g.k==='p'&&m){msg=L(`«${g.t}» no és una dada per calcular. Treu la marca.`,`«${g.t}» no es un dato para calcular. Quita la marca.`);break}}
+ if(!msg&&a.segs.some((g,i)=>g.k==='d'&&a.marks[i]!=='d'))msg=L('Et falta marcar alguna dada. Busca els números amb €, kg o unitats.','Te falta marcar algún dato. Busca los números con €, kg o unidades.');
+ if(!msg&&a.segs.some((g,i)=>g.k==='q'&&a.marks[i]!=='q'))msg=L('Et falta la pregunta. Sovint acaba amb «?».','Te falta la pregunta. Suele acabar con «?».');
+ if(!msg){a.phase='solve';a.fb={c:'ok',h:`<h3>${L('Molt bé!','¡Muy bien!')}</h3><p>${L('Ja saps què tens i què et demanen. Ara, a calcular.','Ya sabes qué tienes y qué te piden. Ahora, a calcular.')}</p>`};}
+ else{a.markErr++;
+  if(a.markTries>=2){a.segs.forEach((g,i)=>{a.marks[i]=g.k==='d'?'d':g.k==='q'?'q':undefined});a.phase='solve';
+   a.fb={c:'inf',h:`<h3>${L('T\'ho ensenyo','Te lo enseño')}</h3><p>${msg}</p><p>${L('Mira el text: en groc tens les dades i en blau, la pregunta. La pròxima vegada ho faràs tu!','Mira el texto: en amarillo tienes los datos y en azul, la pregunta. ¡La próxima vez lo harás tú!')}</p>`};}
+  else a.fb={c:'ko',h:`<h3>${L('Gairebé!','¡Casi!')}</h3><p>${msg}</p><p>${L('Ho tornem a provar?','¿Lo volvemos a intentar?')}</p>`};}
+ renderProb();focusFb();
+}
+function focusFb(){const f=$('#fb');if(f){f.focus({preventScroll:false});live(f.textContent)}}
+function answer(){
+ const a=act.p,p=P(a.id);
+ const v=a.am==='kb'?(a.inp?parseFloat(a.inp.replace(',','.')):NaN):(a.tray.length?trayTotal():NaN);
+ if(isNaN(v)){a.fb={c:'inf',h:`<p>${a.am==='kb'?L('Escriu un número amb el teclat.','Escribe un número con el teclado.'):L('Posa monedes o bitllets a la safata.','Pon monedas o billetes en la bandeja.')}</p>`};renderProb();focusFb();return}
+ a.tries++;
+ if(c100(v)===c100(p.ans)){a.ok=true;a.done=true;
+  a.fb={c:'ok',h:`<h3>${ic('ok')} ${L('Correcte!','¡Correcto!')} ${eur(p.ans)}</h3><p>${L(...p.sol)}</p><p>${a.tries===1&&!a.hints?L('A la primera i sense pistes. Genial!','A la primera y sin pistas. ¡Genial!'):L('Ho has aconseguit. La constància funciona!','Lo has conseguido. ¡La constancia funciona!')}</p>`};
+ }else{a.wrong.push(v);
+  const k=Object.keys(p.errs).find(x=>c100(+x)===c100(v));
+  const why=k?L(...p.errs[k]):v>p.ans?(p.tags.includes('canvi')?L('És massa gran. El canvi sempre és més petit que el bitllet. Has restat?','Es demasiado grande. El cambio siempre es menor que el billete. ¿Has restado?'):L('És una mica massa gran. Revisa l\'operació.','Es un poco demasiado grande. Revisa la operación.')):L('És massa petit. Has fet servir totes les dades?','Es demasiado pequeño. ¿Has usado todos los datos?');
+  if(a.tries>=3){a.done=true;a.fb={c:'inf',h:`<h3>${L('Mirem-ho junts','Mirémoslo juntos')}</h3><p>${why}</p><p><b>${L('Solució pas a pas','Solución paso a paso')}:</b> ${L(...p.sol)}</p><p>${L('Cada error ens ensenya alguna cosa. Al final podràs repetir aquest problema.','Cada error nos enseña algo. Al final podrás repetir este problema.')}</p>`};}
+  else a.fb={c:'ko',h:`<h3>${ic('ko')} ${L('Encara no','Todavía no')} (${eur(v)})</h3><p>${why}</p><p>${L('Ho tornem a provar? També pots demanar una pista.','¿Lo volvemos a intentar? También puedes pedir una pista.')}</p>`};
+ }
+ renderProb();focusFb();
+}
+function nextProb(){
+ const a=act.p,p=P(a.id);
+ const pts=a.ok?Math.max(2,10-3*(a.tries-1)-2*a.hints):0;
+ act.res.push({id:a.id,lv:p.lv,ok:a.ok,tries:a.tries,hints:a.hints,wrong:a.wrong,markErr:a.markErr,pts,time:Math.round((Date.now()-a.t0)/1000)});
+ if(!act.repeat){const old=act.lv;
+  if(a.ok&&a.tries===1&&a.hints<=1)act.lv=Math.min(3,act.lv+1);else if(!a.ok||a.tries>=3)act.lv=Math.max(1,act.lv-1);
+  act.lvMsg=act.lv>old?L('Pugem de nivell! Ara les pistes t\'ajudaran menys.','¡Subimos de nivel! Ahora las pistas te ayudarán menos.'):act.lv<old?L('Baixem un esglaó per agafar força. Tindràs més ajuda.','Bajamos un escalón para coger fuerza. Tendrás más ayuda.'):'';}
+ act.idx++;
+ if(act.idx>=nProbs()){act.step='res';saveSession()}else loadProb();
+ go(renderAct);
+}
+function saveSession(){
+ if(act.saved)return;act.saved=true;const s=stu();const R=act.res;
+ const tot=R.reduce((x,r)=>x+r.pts,0),score=+(tot/(R.length*10)*10).toFixed(1);act.score=score;
+ let row=0,maxRow=s.errRow||0;R.forEach(r=>{const e=r.tries-(r.ok?1:0);row=e>=2?row+e:0;maxRow=Math.max(row,r.ok&&r.tries===1?0:maxRow)});
+ const failedTags=[...new Set(R.filter(r=>!r.ok||r.tries>1).flatMap(r=>P(r.id).tags))];
+ if(R.some(r=>r.markErr))failedTags.push('marca');act.gapTags=failedTags;
+ failedTags.forEach(t=>{const g=TAG[t][0];if(!s.gaps.includes(g))s.gaps.push(g)});
+ if(!act.repeat&&!s.man[act.mod])s.lv[act.mod]=act.lv;
+ s.prog[act.mod]=Math.min(100,s.prog[act.mod]+Math.round(score*1.2));
+ s.errRow=R.every(r=>!r.ok)?R.reduce((x,r)=>x+r.tries,0):(R[R.length-1].ok?0:maxRow);
+ act.prev=s.hist.filter(h=>h.mod===act.mod).slice(-4);
+ API.logSession(s,{act:'I tu, com compres?'+(act.repeat?' (repàs)':''),mod:act.mod,date:dstr(today),score,hints:R.reduce((x,r)=>x+r.hints,0),errors:R.reduce((x,r)=>x+r.tries-(r.ok?1:0),0),attempts:R.reduce((x,r)=>x+r.tries,0),time:Math.round((Date.now()-act.t0)/1000),chat:act.chat,lv:act.lv,probs:R.length,detail:R});
+}
+function renderRes(){
+ const s=stu(),R=act.res,sc=act.score;
+ const msg=sc>=8?L('Fantàstic! Ho has fet molt bé.','¡Fantástico! Lo has hecho muy bien.'):sc>=5?L('Bona feina! Vas pel bon camí.','¡Buen trabajo! Vas por buen camino.'):L('Has acabat l\'activitat, i això ja és un pas. Cada error ens ensenya alguna cosa.','Has acabado la actividad, y eso ya es un paso. Cada error nos enseña algo.');
+ const failed=R.filter(r=>!r.ok||r.tries>1);
+ const tips=(act.gapTags||[]).filter(t=>TIP[t]).slice(0,3);
+ const next=sc>=8?(act.lv>=3?L(`Següent: prova el mòdul ${mn('pon')} — «Llegim un tiquet» (aviat).`,`Siguiente: prueba el módulo ${mn('pon')} — «Llegim un tiquet» (pronto).`):L(`Següent: torna-hi al nivell ${LV(Math.min(3,act.lv))}. Estàs a punt de pujar!`,`Siguiente: vuelve al nivel ${LV(Math.min(3,act.lv))}. ¡Estás a punto de subir!`)):sc>=5?L('Següent: repeteix els problemes fallats i després torna a fer l\'activitat.','Siguiente: repite los problemas fallados y después vuelve a hacer la actividad.'):L('Següent: practica a classe amb monedes de veritat i torna-hi al nivell bàsic.','Siguiente: practica en clase con monedas de verdad y vuelve al nivel básico.');
+ const prev=act.prev||[];
+ show(`${actHead(3)}
+ <div class="grid g2"><div class="card pop"><p class="mut" style="margin:0">${L('La teva puntuació','Tu puntuación')}</p><div class="score">${num(sc)}<span style="font-size:.4em" class="mut"> / 10</span></div><p style="font-size:1.15rem"><b>${msg}</b></p>
+ <p class="small mut">${R.filter(r=>r.ok).length} ${L('de','de')} ${R.length} ${L('resolts','resueltos')} · ${R.reduce((x,r)=>x+r.hints,0)} ${L('pistes','pistas')} · ${L('nivell final','nivel final')}: ${LV(act.lv)}</p>
+ <div class="row">${failed.length?`<button class="big pri" data-a="repeat">${L('Repeteix els que t\'han costat','Repite los que te han costado')} (${failed.length})</button>`:''}<button class="big" data-a="chat">${ic('chat')} ${L('Tinc un dubte','Tengo una duda')}</button></div></div>
+ <div class="card"><h2>${L('Compara amb les anteriors','Compara con las anteriores')}</h2><p class="small mut">${mn(act.mod)} · ${L('mateix bloc','mismo bloque')}</p>
+ <div class="bars">${prev.map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}<div class="br now"><span>${L('Avui','Hoy')}</span><span class="bt"><i style="width:${sc*10}%"></i></span><b>${num(sc)}</b></div></div>
+ ${prev.length?`<p style="margin-top:10px">${sc>prev[prev.length-1].score?L('Has millorat respecte a l\'última vegada!','¡Has mejorado respecto a la última vez!'):L('Cada dia és diferent. El que compta és seguir.','Cada día es diferente. Lo que cuenta es seguir.')}</p>`:''}</div></div>
+ <div class="card" style="margin-top:16px"><h2>${L('Revisa els teus problemes','Revisa tus problemas')}</h2>
+ <div class="acts">${R.map((r,i)=>{const p=P(r.id);return `<div style="border-bottom:1.5px solid var(--line);padding-bottom:10px"><div style="display:flex;gap:8px;align-items:flex-start">${ic(r.ok&&r.tries===1?'ok':'ko')}<b>${i+1}. ${esc(p.segs?'' :'')}${esc(p.ca.replace(/\[(?:d|q|x):([^\]]+)\]/g,'$1'))}</b></div>
+ <p class="small" style="margin:.3em 0 0 2em">${r.wrong.length?L('Les teves respostes: ','Tus respuestas: ')+r.wrong.map(eur).join(', ')+' · ':''}${L('Solució','Solución')}: <b>${L(...p.sol)}</b>${r.hints?` · ${r.hints} ${r.hints===1?L('pista','pista'):L('pistes','pistas')}`:''}</p></div>`}).join('')}</div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h2>${L('Consells per a la pròxima','Consejos para la próxima')}</h2>${tips.length?`<ul>${tips.map(t=>`<li>${L(...TIP[t])}</li>`).join('')}</ul>`:`<p>${L('Continua així: llegeix, marca i calcula.','Sigue así: lee, marca y calcula.')}</p>`}</div>
+ <div class="card"><h2>${L('Què et proposem','Qué te proponemos')}</h2><p>${next}</p><div class="row"><button class="big pri2" data-a="startBuy" data-v="${act.mod}">${L('Torna a fer l\'activitat','Vuelve a hacer la actividad')}</button><button class="big" data-a="home">${L('Les meves carpetes','Mis carpetas')}</button></div></div></div>`,renderAct);
+}
+
+/* ═════════ ACTIVITAT DE LECTURA (curta) ═════════ */
+function startLec(){act={kind:'lec',mod:'lec',i:0,ans:null,tries:0,res:[],t0:Date.now(),chat:0};go(renderLec)}
+function renderLec(){
+ const s=stu();
+ if(act.i>=LEC.qs.length){
+  const ok=act.res.filter(r=>r.ok).length,sc=+(act.res.reduce((x,r)=>x+(r.ok?(r.tries===1?10:6):0),0)/LEC.qs.length/10*10).toFixed(1);
+  if(!act.saved){act.saved=true;const prev=s.hist.filter(h=>h.mod==='lec').slice(-4);act.prev=prev;s.prog.lec=Math.min(100,s.prog.lec+Math.round(sc));
+   act.res.filter(r=>!r.ok||r.tries>1).forEach(r=>{const g=TAG[r.tag][0];if(!s.gaps.includes(g))s.gaps.push(g)});
+   API.logSession(s,{act:'El cartell del súper',mod:'lec',date:dstr(today),score:sc,hints:0,errors:act.res.reduce((x,r)=>x+r.tries-(r.ok?1:0),0),attempts:act.res.reduce((x,r)=>x+r.tries,0),time:Math.round((Date.now()-act.t0)/1000),chat:act.chat,lv:s.lv.lec,probs:LEC.qs.length});act.score=sc}
+  return show(`<button class="link" data-a="mod" data-v="lec">← Lectura</button><div class="card pop"><h1>${L('Has acabat!','¡Has terminado!')}</h1><div class="score">${num(act.score)}<span style="font-size:.4em" class="mut"> / 10</span></div><p>${ok} ${L('de','de')} ${LEC.qs.length} ${L('respostes correctes','respuestas correctas')}.</p>
+  <div class="bars">${act.prev.map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}<div class="br now"><span>${L('Avui','Hoy')}</span><span class="bt"><i style="width:${act.score*10}%"></i></span><b>${num(act.score)}</b></div></div>
+  <p style="margin-top:12px">${act.score>=7?L('Ara prova el mòdul Pont: llegir bé t\'ajuda a calcular bé.','Ahora prueba el módulo Puente: leer bien te ayuda a calcular bien.'):L('Consell: llegeix el text dues vegades i busca les paraules de la pregunta.','Consejo: lee el texto dos veces y busca las palabras de la pregunta.')}</p>
+  <div class="row"><button class="big pri" data-a="startLec">${L('Torna-hi','Otra vez')}</button><button class="big" data-a="mod" data-v="pon">${L('Anar a Pont','Ir a Puente')}</button></div></div>`,renderLec);
+ }
+ const q=LEC.qs[act.i],an=act.ans;
+ show(`<div class="row" style="justify-content:space-between"><h1 style="margin:0;font-size:1.6rem">El cartell del súper</h1><button class="link" data-a="mod" data-v="lec">${L('Surt','Salir')}</button></div>
+ <p class="mut">${L('Pregunta','Pregunta')} ${act.i+1} ${L('de','de')} ${LEC.qs.length}</p>
+ <div class="side"><div class="card pop" style="border-color:var(--mlec)"><div class="row">${ic('botiga','')}<p class="stmt" lang="ca" style="margin:0;flex:1 1 240px">${esc(LEC.text)}</p></div>${spkBtn(LEC.text,'ca',L('Escolta el cartell','Escucha el cartel'))}${set.lang==='es'?`<p class="es" lang="es"><b>En castellano:</b> ${esc(LEC.es)}</p>`:''}</div>
+ <div class="card"><h2 lang="ca">${q.q[0]}</h2>${set.lang==='es'?`<p class="es">${q.q[1]}</p>`:''}
+ <div class="opts">${q.o.map((o,i)=>`<button class="opt ${an===i?(i===q.a?'sel-ok':'sel-ko'):''}" data-a="lecAns" data-v="${i}" ${an===q.a?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${an!==null?`<div class="fb ${an===q.a?'ok':'ko'}" id="fb" tabindex="-1"><h3>${an===q.a?L('Molt bé!','¡Muy bien!'):L('Ho tornem a provar?','¿Lo volvemos a intentar?')}</h3><p>${an===q.a||act.tries>=2?L(...q.why):L('Torna a llegir el cartell. La resposta hi és.','Vuelve a leer el cartel. La respuesta está ahí.')}</p></div>${an===q.a||act.tries>=2?`<p style="margin-top:12px"><button class="big pri" data-a="lecNext">${L('Següent','Siguiente')} →</button></p>`:''}`:''}
+ <p style="margin-top:12px"><button data-a="chat">${ic('chat')} ${L('Pregunta al xat','Pregunta al chat')}</button></p></div></div>`,renderLec);
+}
+
+/* ═════════ XATBOT DE SUPORT ═════════
+   Prototip: respostes guiades per regles (no dona mai la solució).
+   PRODUCCIÓ: substituir botReply() per askAI(), que crida un PROXY del centre (mai la clau al navegador). */
+const SYSTEM_PROMPT=`Ets «Esclat», l'ajudant d'una app educativa per a adolescents de 14-16 anys d'una UEC.
+- Respon en ${'${idioma}'} (català o castellà), amb frases molt curtes i paraules senzilles.
+- MAI donis la resposta final d'un problema. Guia amb preguntes i un sol pas cada vegada.
+- To positiu i respectuós; mai humiliant. Normalitza l'error ("Cada error ens ensenya alguna cosa").
+- Parla només de l'activitat (lectura, mates, diners). Si surt un altre tema, torna amablement a l'activitat.
+- No demanis ni guardis dades personals. Si l'alumne expressa malestar o risc, respon amb calma i recomana parlar amb el seu tutor/a; marca la conversa per al professorat.
+Context de l'activitat: {problema_actual}, nivell {nivell}, pistes usades {pistes}.`;
+async function askAI(history){
+ /* PRODUCCIÓ (exemple):
+ const r=await fetch('/api/xat',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({system:SYSTEM_PROMPT,context:{problema:act?.p?.id,nivell:act?.lv,idioma:set.lang},messages:history})});
+ return (await r.json()).text;   // el servidor del centre crida el model d'IA (allotjat a la UE) i filtra la sortida */
+ return null;
+}
+function botReply(txt){
+ const s=txt.toLowerCase(),p=act&&act.kind==='buy'&&act.p?P(act.p.id):null,tags=p?p.tags:[];
+ if(/resposta|soluci|digues|dime|resultat|resultado|quant (és|dona)|cuánto (es|da)/.test(s))return['demana la resposta',L('No et puc dir la resposta, però la trobarem junts. Quines dades has marcat en groc?','No te puedo decir la respuesta, pero la encontraremos juntos. ¿Qué datos has marcado en amarillo?')];
+ if(/trist|no puc|no sé fer|no valgo|soc tonto|soy tonto|ho odio|lo odio|no serveixo|no sirvo/.test(s))return['emocions',L('Equivocar-se és normal. A tothom li passa. Fem un pas petit: llegeix només la pregunta. Si et trobes malament, parla-ho amb el teu tutor o tutora.','Equivocarse es normal. A todo el mundo le pasa. Demos un paso pequeño: lee solo la pregunta. Si te sientes mal, háblalo con tu tutor o tutora.')];
+ if(/canvi|cambio|tornen|devuelv/.test(s))return['què és el canvi',L('El canvi són els diners que et tornen. Exemple: pagues amb 5 € i val 3 €. Et tornen 2 €. Ara prova-ho amb els teus números.','El cambio es el dinero que te devuelven. Ejemplo: pagas con 5 € y cuesta 3 €. Te devuelven 2 €. Ahora pruébalo con tus números.')];
+ if(/coma|decimal|cèntim|céntim/.test(s))return['sumar decimals',L('Truc: posa les comes una sota l\'altra. Primer suma els cèntims, després els euros. Exemple: 1,20 + 3,50 → 20+50 = 70 cèntims, 1+3 = 4 euros.','Truco: pon las comas una debajo de otra. Primero suma los céntimos, después los euros. Ejemplo: 1,20 + 3,50 → 20+50 = 70 céntimos, 1+3 = 4 euros.')];
+ if(/operaci|sumo|resto|multipl|divid|què faig|que faig|qué hago|que hago/.test(s)){
+  const r=tags.includes('oferta')?L('Aquest problema té dos passos. Primer: quantes ofertes compres? Després: quant canvi?','Este problema tiene dos pasos. Primero: ¿cuántas ofertas compras? Después: ¿cuánto cambio?'):tags.includes('canvi')?L('Pregunta\'t: pagues més del que val? Llavors et sobren diners. Quina operació et diu «el que sobra»?','Pregúntate: ¿pagas más de lo que vale? Entonces te sobra dinero. ¿Qué operación te dice «lo que sobra»?'):tags.includes('mult')?L('Tens diverses coses amb el mateix preu. Quina operació és com una suma repetida?','Tienes varias cosas con el mismo precio. ¿Qué operación es como una suma repetida?'):tags.includes('resta')?L('Tenies diners i en gastes. En tens més o menys després?','Tenías dinero y gastas. ¿Tienes más o menos después?'):tags.includes('suma')?L('Vols saber quant costa tot junt. Quina operació ajunta quantitats?','Quieres saber cuánto cuesta todo junto. ¿Qué operación junta cantidades?'):L('Primer digue\'m: què et pregunta el problema?','Primero dime: ¿qué te pregunta el problema?');
+  return['quina operació faig',r];}
+ if(/no entenc|no ho entenc|no entiendo|enunciat|enunciado|llegir|leer|paraula|palabra/.test(s))return['no entén l\'enunciat',L('Anem a poc a poc. 1) Toca «Escolta el problema». 2) Què compres? 3) Quina frase té «?»? Aquesta és la pregunta.','Vamos poco a poco. 1) Toca «Escucha el problema». 2) ¿Qué compras? 3) ¿Qué frase tiene «?»? Esa es la pregunta.')];
+ if(/moneda|bitllet|billete|arrossega|arrastra|teclat|teclado/.test(s))return['eines',L('Pots escriure amb el teclat o posar monedes a la safata. Per treure una moneda, toca-la a la safata.','Puedes escribir con el teclado o poner monedas en la bandeja. Para quitar una moneda, tócala en la bandeja.')];
+ if(/pista/.test(s))return['pistes',L('Tens el botó «Pista». Cada pista t\'ajuda una mica més. Fer-les servir està bé!','Tienes el botón «Pista». Cada pista te ayuda un poco más. ¡Usarlas está bien!')];
+ if(/^(hola|bon dia|bona tarda|ei|hey|buenas)/.test(s))return['salutació',L('Hola! Soc l\'Esclat. Què no t\'ha quedat clar?','¡Hola! Soy Esclat. ¿Qué no te ha quedado claro?')];
+ return['altres',L('Bona pregunta. Pensa: quines dades tens? Què et demanen? Si vols, toca una de les opcions de sota.','Buena pregunta. Piensa: ¿qué datos tienes? ¿Qué te piden? Si quieres, toca una de las opciones de abajo.')];
+}
+const QUICK=()=>[L('No entenc l\'enunciat','No entiendo el enunciado'),L('Quina operació faig?','¿Qué operación hago?'),L('Què és el canvi?','¿Qué es el cambio?'),L('Com sumo amb comes?','¿Cómo sumo con comas?')];
+function renderChat(){
+ const c=$('#chat');
+ if(!ui.msgs.length)ui.msgs.push({b:1,t:L('Hola! Soc l\'Esclat, el teu ajudant. No et dic la resposta, però t\'ajudo a pensar-la. Què necessites?','¡Hola! Soy Esclat, tu ayudante. No te digo la respuesta, pero te ayudo a pensarla. ¿Qué necesitas?')});
+ c.innerHTML=`<header><b id="chatT">Esclat · ${L('xat d\'ajuda','chat de ayuda')}</b><button data-a="chatClose" aria-label="${L('Tanca el xat','Cierra el chat')}">✕</button></header>
+ <div class="msgs" id="msgs" aria-live="polite">${ui.msgs.map(m=>`<div class="m ${m.b?'bot':'me'}">${esc(m.t)}</div>`).join('')}</div>
+ <div class="qr">${QUICK().map(q=>`<button data-a="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <form id="chatF"><label class="sr" for="chatIn">${L('Escriu el teu dubte','Escribe tu duda')}</label><input id="chatIn" autocomplete="off" placeholder="${L('Escriu el teu dubte…','Escribe tu duda…')}"><button class="pri" type="submit">${L('Envia','Envía')}</button></form>
+ <p class="small mut" style="margin:0 10px 8px">${L('Prototip: respostes guiades. El professorat veu el tema de les consultes.','Prototipo: respuestas guiadas. El profesorado ve el tema de las consultas.')}</p>`;
+ const m=$('#msgs');m.scrollTop=m.scrollHeight;
+ $('#chatF').addEventListener('submit',e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(v)sendChat(v)});
+}
+async function sendChat(t){
+ ui.msgs.push({t});const ai=await askAI(ui.msgs);
+ const [topic,r]=ai?['IA',ai]:botReply(t);ui.msgs.push({b:1,t:r});
+ const s=stu();if(s)API.logChat(s,topic);if(act)act.chat=(act.chat||0)+1;
+ renderChat();$('#chatIn').focus();if(set.voice)say(r);
+}
+function openChat(){ui.chatOpen=true;const c=$('#chat');c.hidden=false;renderChat();$('#chatIn').focus()}
+function closeChat(){ui.chatOpen=false;$('#chat').hidden=true;$('#chatBtn').focus()}
+
+/* ═════════ VISTA PROFESSORAT ═════════ */
+const teacher=()=>S.teachers.find(t=>t.id===ui.tid);
+function alerts(s){
+ const a=[];const last=s.hist.length?Math.min(...s.hist.map(h=>daysAgo(h.date))):99;
+ const r3=s.hist.slice(-3);const hp=r3.reduce((x,h)=>x+h.hints,0)/Math.max(1,r3.reduce((x,h)=>x+(h.probs||3),0));
+ if(hp>1.4)a.push('Moltes pistes utilitzades');
+ if(s.errRow>=3)a.push('Molts errors seguits');
+ if(last>=7)a.push(`Inactiu (${last} dies)`);
+ if(s.chat.some(c=>c.topic==='emocions'))a.push('Revisar xat: malestar');
+ return a;
+}
+const lvb=n=>`<span class="lv lv${n}" title="${['','Bàsic','Mitjà','Avançat'][n]}">${['','B','M','A'][n]}</span>`;
+function renderTLogin(){
+ show(`<h1>Accés del professorat</h1><p>Aquest accés és diferent del de l'alumnat. Cada docent només veu els seus grups.</p>
+ <div class="card" style="max-width:520px"><form id="tf"><p><b>Qui ets?</b></p><div class="choose" role="radiogroup">${S.teachers.map((t,i)=>`<label class="card" style="padding:10px 14px;display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="t" value="${t.id}" ${i===0?'checked':''} style="width:22px;height:22px"> <span><b>${esc(t.name)}</b><br><span class="small mut">${esc(t.role)}</span></span></label>`).join('')}</div>
+ <p style="margin-top:14px"><label for="pin"><b>PIN</b></label><br><input type="password" id="pin" inputmode="numeric" autocomplete="off" value="" style="width:10em"> <span class="small mut">Demostració: 1234</span></p>
+ <p id="perr" class="small" style="color:var(--ko)" role="alert"></p><button class="big pri" type="submit">Entra</button></form>
+ <p class="small mut" style="margin-top:12px">En producció: inici de sessió amb el compte del centre (SSO) i rols al servidor, no un PIN al navegador.</p></div>`,renderTLogin,()=>{
+  $('#tf').addEventListener('submit',e=>{e.preventDefault();if($('#pin').value.trim()!=='1234'){$('#perr').textContent='PIN incorrecte. Al prototip és 1234.';return}
+   ui.tid=e.target.t.value;ui.tgrp='all';ui.ttab='grup';ui.fid=null;go(renderTeacher)})});
+}
+function tTabs(){return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" role="tablist" style="margin:0;max-width:440px;flex:1">${[['grup','Panell de grup'],['guia','Guia d\'ús']].map(([k,t])=>`<button role="tab" data-a="ttab" data-v="${k}" aria-selected="${ui.ttab===k&&!ui.fid}">${t}</button>`).join('')}</div><span class="small">${esc(teacher().name)} · <button class="link" data-a="tlogout">Tanca la sessió</button></span></div>`}
+function renderTeacher(){
+ if(!ui.tid)return renderTLogin();
+ if(ui.fid)return renderFitxa();
+ if(ui.ttab==='guia')return renderGuide();
+ const t=teacher();const gs=t.groups;const list=S.students.filter(s=>gs.includes(s.group)&&(ui.tgrp==='all'||s.group===ui.tgrp));
+ const withA=list.filter(s=>alerts(s).length).length;
+ const rec=list.flatMap(s=>s.hist.filter(h=>daysAgo(h.date)<=14));const avg=rec.length?rec.reduce((x,h)=>x+h.score,0)/rec.length:0;
+ const chats=list.reduce((x,s)=>x+s.chat.filter(c=>daysAgo(c.date)<=7).length,0);
+ const lastD=s=>s.hist.length?Math.min(...s.hist.map(h=>daysAgo(h.date))):null;
+ show(`${tTabs()}<h1>${withA} alumnes necessiten una mirada avui</h1><p class="mut">Grups de ${esc(t.name)}: ${gs.map(g=>esc(S.groups[g])).join(' i ')}. Els altres grups són d'altres docents i no els veus.</p>
+ <div class="choose" role="group" aria-label="Filtra per grup">${[['all','Tots els meus grups'],...gs.map(g=>[g,S.groups[g]])].map(([k,n])=>`<button data-a="tgrp" data-v="${k}" aria-pressed="${ui.tgrp===k}">${esc(n)}</button>`).join('')}</div>
+ <div class="kpis"><div class="kpi"><span class="small mut">Alumnes</span><b>${list.length}</b></div><div class="kpi al"><span class="small mut">Amb alertes</span><b>${withA}</b></div><div class="kpi"><span class="small mut">Nota mitjana (14 dies)</span><b>${num(+avg.toFixed(1))}</b></div><div class="kpi"><span class="small mut">Consultes al xat (7 dies)</span><b>${chats}</b></div></div>
+ <div class="card" style="padding:8px 12px"><table class="stack"><thead><tr><th>Alumne</th><th>Lectura</th><th>Mates</th><th>Pont</th><th>Progrés</th><th>Alertes</th><th>Última activitat</th></tr></thead>
+ <tbody>${list.sort((a,b)=>alerts(b).length-alerts(a).length).map(s=>{const al=alerts(s);const pr=Math.round((s.prog.lec+s.prog.mat+s.prog.pon)/3);const ld=lastD(s);
+  return `<tr><td><button class="link" style="display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:inherit;font-weight:700" data-a="fitxa" data-v="${s.id}">${av(s,34)} ${esc(s.alias)} <span class="small mut">${s.group}</span></button></td><td>${lvb(s.lv.lec)}${s.man.lec?' ✎':''}</td><td>${lvb(s.lv.mat)}${s.man.mat?' ✎':''}</td><td>${lvb(s.lv.pon)}${s.man.pon?' ✎':''}</td>
+  <td><span class="pbar dk" style="display:inline-block;width:80px;vertical-align:middle"><i style="width:${pr}%"></i></span> ${pr}%</td><td>${al.length?al.map(x=>`<span class="chip al">${esc(x)}</span>`).join(' '):'<span class="chip okc">Cap</span>'}${s.manip?' <span class="chip">Material manipulatiu</span>':''}</td><td>${ld===null?'—':ld===0?'Avui':`Fa ${ld} dies`}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="small mut">B = bàsic · M = mitjà · A = avançat · ✎ = nivell fixat pel docent. Toca un nom per obrir la fitxa.</p>`,renderTeacher);
+}
+const OBS=['Identifica les dades i la pregunta','Tria l\'operació adequada','Calcula amb euros i cèntims','Comprèn textos breus (idea principal)','Fa servir els suports amb autonomia','Persevera i revisa els errors'];
+function renderFitxa(){
+ const s=S.students.find(x=>x.id===ui.fid);const H=s.hist;const al=alerts(s);
+ const avg=H.length?H.reduce((x,h)=>x+h.score,0)/H.length:0;const att=H.length?H.reduce((x,h)=>x+h.attempts,0)/H.length:0;
+ const hints=H.reduce((x,h)=>x+h.hints,0),errs=H.reduce((x,h)=>x+h.errors,0),tm=H.length?H.reduce((x,h)=>x+h.time,0)/H.length:0;
+ const topics={};s.chat.forEach(c=>topics[c.topic]=(topics[c.topic]||0)+1);
+ const o=s.obs||{it:{},com:''};
+ show(`${tTabs()}<button class="link" data-a="tback">← Panell de grup</button>
+ <div class="row" style="margin:6px 0 4px">${av(s,64)}<div><h1 style="margin:0">${esc(s.alias)}</h1><p class="mut" style="margin:0">${esc(S.groups[s.group])} · ${H.length} activitats registrades</p></div></div>
+ <p>${al.length?al.map(x=>`<span class="chip al">${esc(x)}</span>`).join(' '):'<span class="chip okc">Sense alertes</span>'}</p>
+ <div class="kpis"><div class="kpi"><span class="small mut">Encert mitjà</span><b>${Math.round(avg*10)}%</b></div><div class="kpi"><span class="small mut">Intents per activitat</span><b>${num(+att.toFixed(1))}</b></div><div class="kpi"><span class="small mut">Errors totals</span><b>${errs}</b></div><div class="kpi ${al.includes('Moltes pistes utilitzades')?'al':''}"><span class="small mut">Pistes usades</span><b>${hints}</b></div><div class="kpi"><span class="small mut">Consultes al xat</span><b>${s.chat.length}</b></div><div class="kpi"><span class="small mut">Temps mitjà</span><b>${Math.round(tm/60)} min</b></div></div>
+ <div class="side"><div class="card"><h2>Evolució de la nota</h2><svg id="chart" class="chart" role="img" aria-label="Gràfic d'evolució de les notes de ${esc(s.alias)}"></svg>
+ <p class="small"><span style="color:var(--mlec)">●</span> Lectura &nbsp; <span style="color:var(--mmat)">●</span> Mates &nbsp; <span style="color:var(--mpon)">●</span> Pont</p></div>
+ <div class="card"><h2>Llacunes detectades</h2>${s.gaps.length?`<ul>${s.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'<p>Cap de moment.</p>'}
+ <h3>Temes del xat</h3>${Object.keys(topics).length?`<p>${Object.entries(topics).map(([k,v])=>`<span class="chip">${esc(k)} · ${v}</span>`).join(' ')}</p>`:'<p class="mut">Sense consultes.</p>'}
+ <p class="small mut">Orientatiu: complementa-ho amb l'observació a l'aula i la tutoria.</p></div></div>
+ <div class="card" style="margin-top:16px;padding:8px 12px"><h2 style="margin:8px 0">Registre d'activitats</h2><div class="scroll"><table style="min-width:640px;font-size:.9rem"><thead><tr><th>Data</th><th>Activitat</th><th>Mòdul</th><th>Nota</th><th>Intents</th><th>Errors</th><th>Pistes</th><th>Xat</th><th>Temps</th></tr></thead><tbody>
+ ${[...H].reverse().map(h=>`<tr><td>${ddmm(h.date)}</td><td>${esc(h.act)}</td><td>${['lec','mat','pon'].includes(h.mod)?MOD[h.mod][0]:''}</td><td><b>${num(h.score)}</b></td><td>${h.attempts}</td><td>${h.errors}</td><td>${h.hints}</td><td>${h.chat}</td><td>${Math.round(h.time/60)} min</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Ajust manual</h2><p class="small mut">«Automàtic» deixa que l'app ajusti el nivell segons els encerts.</p>
+ ${['lec','mat','pon'].map(m=>`<p><label for="lv-${m}"><b>${MOD[m][0]}</b></label><br><select id="lv-${m}" data-m="${m}">${['Automàtic','Bàsic','Mitjà','Avançat'].map((n,i)=>`<option value="${i}" ${s.man[m]===i?'selected':''}>${n}${i===0?` (ara ${['','bàsic','mitjà','avançat'][s.lv[m]]})`:''}</option>`).join('')}</select></p>`).join('')}
+ <p><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="manip" ${s.manip?'checked':''} style="width:24px;height:24px"> Recomano material manipulatiu (monedes i bitllets físics)</label></p></div>
+ <div class="card"><h2>Pauta d'observació</h2><div class="scroll"><table class="obs"><thead><tr><th>Indicador</th><th>Assolit</th><th>En procés</th><th>Pendent de reforçar</th></tr></thead><tbody>
+ ${OBS.map((t,i)=>`<tr><td>${esc(t)}</td>${['a','p','r'].map(v=>`<td><input type="radio" name="o${i}" value="${v}" ${o.it[i]===v?'checked':''} aria-label="${esc(t)}: ${{a:'Assolit',p:'En procés',r:'Pendent de reforçar'}[v]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p><label for="ocom"><b>Comentaris</b></label><textarea id="ocom">${esc(o.com)}</textarea></p>
+ <div class="row"><button class="big pri" data-a="obsSave">Desa</button><span class="small mut">${o.date?`Desat el ${ddmm(o.date)} per ${esc(o.by)}`:''}</span></div></div></div>`,renderFitxa,()=>{
+  const ch=$('#chart');const draw=()=>drawChart(ch,H);draw();if(window.chartRO)window.chartRO.disconnect();window.chartRO=new ResizeObserver(draw);window.chartRO.observe(ch);
+ });
+}
+function drawChart(svg,H){
+ if(!svg||!svg.isConnected)return;const w=svg.clientWidth||600,h=230,pl=34,pr=14,pt=14,pb=30;
+ const x=i=>pl+(w-pl-pr)*(H.length>1?i/(H.length-1):.5),y=v=>pt+(h-pt-pb)*(1-v/10);
+ const col={lec:'#0d6e78',mat:'#c2412a',pon:'#3d5a80'};
+ let g=[0,5,10].map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${v}</text>`).join('');
+ g+=`<line x1="${pl}" x2="${w-pr}" y1="${y(5)}" y2="${y(5)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/>`;
+ g+=`<polyline fill="none" stroke="currentColor" stroke-width="2.5" opacity=".55" points="${H.map((d,i)=>`${x(i)},${y(d.score)}`).join(' ')}"/>`;
+ g+=H.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.score)}" r="7" fill="${col[d.mod]}" stroke="#fff" stroke-width="2"><title>${ddmm(d.date)} · ${esc(d.act)}: ${num(d.score)}</title></circle>`).join('');
+ const step=Math.max(1,Math.ceil(H.length/Math.max(1,Math.floor((w-pl)/60))));
+ g+=H.map((d,i)=>i%step===0||i===H.length-1?`<text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">${ddmm(d.date)}</text>`:'').join('');
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
+}
+function renderGuide(){
+ const embed=`<iframe src="https://EL-TEU-DOMINI/lectomat-esclat/"\n        title="LECTOMAT ESCLAT"\n        width="100%" height="820"\n        style="border:0;border-radius:12px;max-width:1200px"\n        allow="autoplay"\n        loading="lazy"></iframe>`;
+ show(`${tTabs()}<div class="guide"><h1>Guia d'ús en 5 minuts</h1><p>Per consultar els resultats quan vulguis, sense haver de coincidir amb ningú de l'equip.</p>
+ <div class="grid g2">
+ <div class="card"><h2>1. Com treballa l'alumne</h2><ol><li>Tria el seu nom (sense dades personals).</li><li>Entra a una carpeta: <b>Lectura</b>, <b>Mates</b> o <b>Pont</b>.</li><li>A «I tu, com compres?»: tria lletra i idioma i fa 3 preguntes que fixen el nivell.</li><li>A cada problema, <b>primer marca</b> dades (groc) i pregunta (blau). Després respon amb teclat o monedes.</li><li>Té fins a 3 pistes i el xat. El nivell puja o baixa sol.</li><li>Al final veu la nota, revisa errors i pot repetir els fallats.</li></ol>
+ <div class="shot" aria-hidden="true"><span>Lletra A A A</span><span>CA / ES</span><span>Veu alta</span><span>Alt contrast</span></div><p class="small mut">Els ajustos són sempre a la barra de dalt.</p></div>
+ <div class="card"><h2>2. Llegir el panell de grup</h2><ol><li>A dalt, quants alumnes tenen alertes. La llista s'ordena per alertes.</li><li><span class="chip al">Moltes pistes utilitzades</span> més d'1,4 pistes per problema a les 3 últimes activitats.</li><li><span class="chip al">Molts errors seguits</span> 3 o més respostes fallades seguides.</li><li><span class="chip al">Inactiu</span> 7 dies o més sense entrar.</li><li>Toca un nom per obrir la fitxa.</li></ol></div>
+ <div class="card"><h2>3. La fitxa de l'alumne</h2><ol><li>Gràfic d'evolució: cada punt és una activitat (color = mòdul).</li><li>Encerts, intents, pistes, xat i temps: és el <b>procés</b>, no només la nota.</li><li>Llacunes: temes on falla sovint.</li><li>Omple la <b>pauta d'observació</b> (Assolit / En procés / Pendent de reforçar) i desa.</li></ol></div>
+ <div class="card"><h2>4. Decidir tu</h2><ol><li>Pots fixar el nivell de cada mòdul. L'alumne ho veurà en començar.</li><li>Marca «material manipulatiu» si cal treballar amb monedes de veritat a l'aula.</li><li>L'app proposa; la decisió pedagògica és teva.</li></ol></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Seguretat i confidencialitat</h2><div class="grid g2"><div><h3>En aquest prototip</h3><ul><li>Només àlies o nom de pila. Cap dada sensible.</li><li>Tot es desa al navegador (localStorage). No s'envia res a cap servidor.</li><li>El xat funciona amb regles locals: no hi ha cap IA externa connectada.</li><li>Cada docent només veu els seus grups (Marta: A i B; Jordi: C i D).</li></ul><button data-a="reset">Restableix les dades de demostració</button></div>
+ <div><h3>Què caldria en producció</h3><ul><li><b>RGPD i LOPDGDD</b>: consentiment informat de les famílies (menors de 14-16 anys), registre d'activitats de tractament i avaluació d'impacte (AIPD).</li><li><b>Allotjament a la UE</b> (servidor del Departament o proveïdor amb contracte d'encarregat de tractament).</li><li><b>Xifratge</b> HTTPS/TLS en trànsit i xifratge de la base de dades en repòs.</li><li><b>Rols al servidor</b>: alumne (només les seves dades), docent (els seus grups), coordinació. Inici de sessió amb el compte del centre (SSO).</li><li><b>IA</b>: proxy del centre amb el prompt de sistema segur, sense guardar converses senceres, filtre de continguts i avís al tutor si hi ha malestar.</li><li>Conservació limitada (curs escolar) i dret d'accés, rectificació i supressió.</li></ul></div></div></div>
+ <div class="card" style="margin-top:16px"><h2>Incrustar l'app en una web (iframe)</h2><p>Penja <code>index.html</code> a qualsevol allotjament estàtic (per exemple GitHub Pages o el servidor del centre) i enganxa aquest codi:</p><pre id="emb">${esc(embed)}</pre><button data-a="copyEmb">Copia el codi</button>
+ <h3 style="margin-top:16px">On es connecta el backend</h3><p>Al codi, l'objecte <code>API</code> concentra totes les lectures i escriptures (sessions, xat, observacions). Només cal canviar el cos d'aquelles funcions per crides al servidor. El xat té <code>askAI()</code> i <code>SYSTEM_PROMPT</code> preparats.</p></div></div>`,renderTeacher);
+}
+
+/* ═════════ ACCIONS (delegació d'esdeveniments) ═════════ */
+const A={
+ view:v=>{ui.view=v;$('#vStu').setAttribute('aria-selected',v==='stu');$('#vTea').setAttribute('aria-selected',v==='tea');try{speechSynthesis.cancel()}catch(e){}
+  closeChatSilently();$('#chatBtn').hidden=!(v==='stu'&&ui.sid);
+  if(v==='stu'){const s=stu();if(s&&s.set)set={...set,...s.set};applySet(false);go(ui.sid?(act?(act.kind==='lec'?renderLec:renderAct):renderHome):renderLogin)}
+  else{set.lang='ca';applySet(false);go(renderTeacher)}},
+ fs:v=>{set.fs=+v;applySet()},lang:v=>{set.lang=v;applySet()},voice:()=>{set.voice=!set.voice;applySet(false);toast(set.voice?L('Veu alta activada: toca un text per escoltar-lo.','Voz alta activada: toca un texto para escucharlo.'):L('Veu alta desactivada.','Voz alta desactivada.'))},
+ con:()=>{set.con=!set.con;applySet(false)},priv:privacy,privok:()=>{try{localStorage.setItem(KEY+'-priv','1')}catch(e){}closeModal()},
+ say:(v,b)=>say(v,b.dataset.l||undefined),
+ grp:v=>{ui.grp=v;renderLogin()},
+ login:v=>{ui.sid=v;const s=stu();set=s.set?{...set,...s.set}:{...set};applySet(false);ui.msgs=[];$('#chatBtn').hidden=false;act=null;go(renderHome)},
+ logout:()=>{ui.sid=null;act=null;closeChatSilently();$('#chatBtn').hidden=true;go(renderLogin)},
+ home:()=>{act=null;go(renderHome)},mod:v=>{act=null;go(()=>renderModule(v))},
+ startBuy:v=>startBuy(v),startLec:()=>startLec(),
+ exit:()=>{const m=act.mod;act=null;go(()=>renderModule(m))},
+ diagGo:()=>{act.step='diag';go(renderAct)},
+ diagAns:v=>{act.diag.ans=+v;if(+v===DIAG[act.diag.i].a)act.diag.ok++;renderAct()},
+ diagNext:()=>{act.diag.i++;act.diag.ans=null;if(act.diag.i>=DIAG.length){const s=stu();act.lv=s.man[act.mod]||(act.diag.ok<=1?1:act.diag.ok===2?2:3);act.step='diagEnd'}go(renderAct)},
+ probGo:()=>{act.step='prob';loadProb();go(renderAct)},
+ mmode:v=>{act.p.mode=v;renderProb()},
+ mark:v=>{const a=act.p;a.marks[v]=a.marks[v]===a.mode?undefined:a.mode;a.fb=null;renderProb();const b=$(`.chunk[data-v="${v}"]`);if(b)b.focus()},
+ markCheck,answer,nextProb,
+ am:v=>{act.p.am=v;act.p.fb=null;renderProb()},
+ key:v=>{const a=act.p;if(v==='⌫')a.inp=a.inp.slice(0,-1);else if(v===','){if(!a.inp.includes(','))a.inp=(a.inp||'0')+','}else if(a.inp.length<7&&!(a.inp.includes(',')&&a.inp.split(',')[1].length>=2))a.inp+=v;const d=$('#disp');if(d)d.innerHTML=`${esc(a.inp)}<span class="mut"> €</span>`},
+ coin:v=>{if(dragging)return;addCoin(+v)},uncoin:v=>{act.p.tray.splice(+v,1);updTray();const t=$('#tray .piece');if(t)t.focus();else $('#tot').focus?.()},
+ hint:()=>{const a=act.p;a.hints++;renderProb();const h=$$('.hints li');if(h.length){live(h[h.length-1].textContent);if(set.voice)say(h[h.length-1].textContent)}},
+ repeat:()=>{const ids=act.res.filter(r=>!r.ok||r.tries>1).map(r=>r.id);const m=act.mod;act=newAct(m,ids);act.step='prob';loadProb();go(renderAct)},
+ lecAns:v=>{if(act.ans===LEC.qs[act.i].a)return;act.ans=+v;act.tries++;renderLec();focusFb()},
+ lecNext:()=>{const q=LEC.qs[act.i];act.res.push({ok:act.ans===q.a,tries:act.tries,tag:q.tag});act.i++;act.ans=null;act.tries=0;go(renderLec)},
+ chat:()=>ui.chatOpen?closeChat():openChat(),chatClose:closeChat,quick:v=>sendChat(v),
+ ttab:v=>{ui.ttab=v;ui.fid=null;go(renderTeacher)},tgrp:v=>{ui.tgrp=v;renderTeacher()},
+ fitxa:v=>{ui.fid=v;go(renderTeacher)},tback:()=>{ui.fid=null;go(renderTeacher)},
+ tlogout:()=>{ui.tid=null;ui.fid=null;go(renderTLogin)},
+ obsSave:()=>{const s=S.students.find(x=>x.id===ui.fid);const it={};OBS.forEach((_,i)=>{const r=document.querySelector(`input[name=o${i}]:checked`);if(r)it[i]=r.value});
+  s.obs={it,com:$('#ocom').value,date:dstr(today),by:teacher().name};
+  ['lec','mat','pon'].forEach(m=>{s.man[m]=+$('#lv-'+m).value;if(s.man[m])s.lv[m]=s.man[m]});s.manip=$('#manip').checked;API.saveTeacher();renderFitxa();toast('Desat. Ho veurà qualsevol docent dels seus grups.')},
+ reset:()=>{API.reset();ui.sid=null;act=null;toast('Dades de demostració restablertes.');renderTeacher()},
+ copyEmb:()=>{const t=$('#emb').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Codi copiat.'),()=>toast('Selecciona el codi i copia\'l a mà.'))}catch(e){toast('Selecciona el codi i copia\'l a mà.')}}
+};
+function closeChatSilently(){ui.chatOpen=false;$('#chat').hidden=true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.v,b,e)}});
+document.addEventListener('change',e=>{if(e.target.matches('[id^=lv-],#manip'))live('Recorda prémer Desa.')});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(ui.chatOpen)closeChat()}
+ if(ui.view!=='stu'||!act||act.kind!=='buy'||act.step!=='prob'||!act.p||act.p.phase!=='solve'||act.p.am!=='kb'||act.p.done)return;
+ if(e.target.matches('input,textarea'))return;
+ if(/^[0-9]$/.test(e.key)){A.key(e.key);e.preventDefault()}else if(e.key===','||e.key==='.'){A.key(',');e.preventDefault()}else if(e.key==='Backspace'){A.key('⌫');e.preventDefault()}else if(e.key==='Enter'&&!e.target.closest('button')){answer();e.preventDefault()}
+});
+
+/* ═════════ INICI ═════════ */
+applySet(false);
+renderLogin();
+let seen=false;try{seen=localStorage.getItem(KEY+'-priv')==='1'}catch(e){}
+if(!seen)privacy();
+API.save();
+}
+</script>
+</body>
+</html>
