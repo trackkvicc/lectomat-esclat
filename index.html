@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LECTOMAT ESCLAT</title>
 <meta name="claude:search" content="Prototip d'aplicació web educativa per millorar la comprensió lectora i les matemàtiques bàsiques d'adolescents. L'alumnat tria el seu avatar, entra a les carpetes Lectura, Mates i Pont i resol problemes de compres al supermercat marcant dades, amb teclat numèric o monedes i bitllets, pistes i un xatbot. El professorat veu un panell de grup amb alertes, fitxes individuals amb gràfic d'evolució i una pauta d'observació. Estil càlid, botons grans, alt contrast i lectura en veu alta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22%23fff%22/%3E%3Cg%20stroke%3D%22%23ffc93c%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M32%204v6M32%2020v-1M22%208l3%204M42%208l-3%204M18%2016h5M46%2016h-5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2215%22%20r%3D%224.2%22%20fill%3D%22%23ffc93c%22/%3E%3Cpath%20d%3D%22M6%2027q13-6%2025%202v27q-12-7-25-2z%22%20fill%3D%22%230d6e78%22/%3E%3Cpath%20d%3D%22M58%2027q-13-6-25%202v27q12-7%2025-2z%22%20fill%3D%22%23c2412a%22/%3E%3Cpath%20d%3D%22M11%2035q7-2%2015%201M11%2041q7-2%2015%201M11%2047q7-2%2015%201%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M45.5%2033v9M41%2037.5h9M40.5%2047h10M40.5%2051h10%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -202,6 +203,68 @@ pre{background:var(--soft);border:2px solid var(--line);border-radius:12px;paddi
 @media(max-width:820px){.side{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top{position:static}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}.folder{min-height:180px}.stmt{font-size:1.12rem}.br{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+
+/* portada */
+.who{display:flex;gap:8px;align-items:center;color:#fff;font-weight:700}
+.who button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);color:#fff;min-height:40px;padding:.2em .8em}
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.cover{grid-template-columns:minmax(0,1fr)}}
+.cover .logo svg{width:120px;height:120px}
+.cover h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:.1em 0}
+.cover h1 b{color:var(--co)}
+.cover .tag{font-size:1.25rem}
+.pgrow{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.fld{display:grid;gap:4px;margin-bottom:14px}.fld label{font-weight:700}
+.fld input,.fld select,.fld textarea{width:100%;font-size:1.1rem;min-height:52px}
+.err{color:var(--ko);font-weight:700}
+/* pictogrames SAAC */
+.pg{display:inline-flex;flex-direction:column;align-items:center;gap:2px;vertical-align:middle}
+.pg img{width:var(--pz,64px);height:var(--pz,64px);object-fit:contain;background:#fff;border-radius:10px;border:2px solid var(--line);padding:3px}
+.pg b{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-align:center;line-height:1.15}
+.folder .pg img{--pz:84px;border-color:rgba(255,255,255,.6)}
+.actc .pg img{--pz:60px}
+/* imatges i vídeos amb descripció */
+.media{margin:0 0 14px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.media .mi{padding:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;background:var(--soft)}
+.media figcaption{padding:10px 14px;border-top:2px dashed var(--line);font-size:.95rem}
+.media figcaption .spk{margin-top:4px}
+.media figcaption ol{margin:.3em 0;padding-left:1.4em}
+.mtag{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 .5em;font-size:.75rem;font-weight:700;margin-right:6px;text-transform:uppercase}
+.stage{position:relative;aspect-ratio:16/9;max-height:330px;width:100%;background:linear-gradient(160deg,#fff4e0,#ffe2cf);display:grid;place-items:center;overflow:hidden}
+:root[data-con="1"] .stage{background:#000}
+.stage .sc{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center;animation:kb 4s ease-out both}
+.stage .sc .pg img{--pz:clamp(80px,18vw,140px)}
+.stage .pg b{color:#231a14}:root[data-con="1"] .stage .pg b{color:#fff}
+.stage .sub{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.78);color:#fff;font-weight:700;padding:.4em .8em;text-align:center;font-size:1.05rem}
+.stage .num{position:absolute;top:8px;left:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:0 .5em;font-size:.8rem}
+@keyframes kb{from{transform:scale(.86) translateX(-4%);opacity:0}25%{opacity:1}to{transform:scale(1.03) translateX(2%);opacity:1}}
+.vctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:2px solid var(--line)}
+.vctl .vbar{flex:1 1 120px;height:10px;border-radius:6px;background:var(--soft);border:1.5px solid var(--line);overflow:hidden}
+.vctl .vbar i{display:block;height:100%;background:var(--co);width:0;transition:width .3s}
+.poster{background:#fff;color:#231a14;border:4px solid #c2412a;border-radius:12px;padding:12px 16px;max-width:520px;width:100%;text-align:center}
+.poster h3{color:#c2412a;margin:0 0 8px;letter-spacing:.06em}
+.poster .pgrow{justify-content:center;margin:6px 0}
+.poster .pg img{--pz:70px}
+.ticket{background:#fff;color:#111;font-family:ui-monospace,Menlo,monospace;width:280px;padding:14px 16px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:.9rem;line-height:1.5}
+.ticket .r{display:flex;justify-content:space-between;gap:10px}
+.ticket hr{border:0;border-top:2px dashed #999;margin:6px 0}
+.tt{background:#fff;color:#111;border:3px solid #3d5a80;border-radius:10px;overflow:hidden;min-width:260px}
+.tt div{padding:.3em .8em}.tt .h{background:#3d5a80;color:#fff;font-weight:700}
+.tt .times{display:flex;gap:8px;flex-wrap:wrap;font-family:Lexend,sans-serif;font-size:1.2rem;padding:.6em .8em}
+.tt .times span{border:2px solid #3d5a80;border-radius:8px;padding:0 .4em}
+.bubble{background:#dcf8c6;color:#111;border-radius:14px 14px 14px 4px;padding:10px 14px;max-width:420px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.clock{width:150px;height:150px}
+/* medalles */
+.meds{display:flex;flex-wrap:wrap;gap:10px}
+.med{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;text-align:center;font-size:.78rem;font-weight:700;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.med img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.med.off{opacity:.38;filter:grayscale(1)}
+.streak{display:flex;gap:12px;align-items:center}
+.streak b{font-family:Lexend,sans-serif;font-size:2.2rem;color:var(--co)}
+.badge{display:inline-block;background:var(--sun);color:#3a2a00;border-radius:999px;padding:.05em .7em;font-size:.78rem;font-weight:700}
+/* informe imprimible */
+.report h1{margin-top:0}.report .card{break-inside:avoid;margin-bottom:12px}
+@media print{.top,footer,#chatBtn,#chat,.noprint,.skip{display:none!important}body{background:#fff;color:#000}main{padding:0}.card{border:1px solid #999}.report .kpis{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pop{animation:pop .35s ease}@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
 </style>
@@ -211,16 +274,13 @@ pre{background:var(--soft);border:2px solid var(--line);border-radius:12px;paddi
 <a class="skip" href="#app">Salta al contingut</a>
 <header class="top">
   <div class="wrap bar">
-    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#fff"/><path d="M14 46V18M14 46h14" stroke="#c2412a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M36 40l6-22 6 22M38 33h8" stroke="#0d6e78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="47" r="4" fill="#ffc93c"/></svg><span><b>LECTOMAT</b> ESCLAT</span></div>
-    <div class="seg" role="tablist" aria-label="Canvia de vista">
-      <button role="tab" id="vStu" data-a="view" data-v="stu" aria-selected="true">Vista alumnat</button>
-      <button role="tab" id="vTea" data-a="view" data-v="tea" aria-selected="false">Vista professorat</button>
-    </div>
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#fff"/><g stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round"><path d="M32 4v6M32 20v-1M22 8l3 4M42 8l-3 4M18 16h5M46 16h-5"/></g><circle cx="32" cy="15" r="4.2" fill="#ffc93c"/><path d="M6 27q13-6 25 2v27q-12-7-25-2z" fill="#0d6e78"/><path d="M58 27q-13-6-25 2v27q12-7 25-2z" fill="#c2412a"/><path d="M11 35q7-2 15 1M11 41q7-2 15 1M11 47q7-2 15 1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M45.5 33v9M41 37.5h9M40.5 47h10M40.5 51h10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span><b>LECTOMAT</b> ESCLAT</span></div>
+    <span id="who" class="who"></span>
   </div>
   <div class="wrap tools" id="tools" role="toolbar" aria-label="Ajustos d'accessibilitat"></div>
 </header>
 <main id="app" class="wrap" tabindex="-1"><p>Carregant LECTOMAT ESCLAT…</p></main>
-<footer><div class="wrap">LECTOMAT ESCLAT · Prototip per a la UEC de la Fundació Esclat (Bellvitge). Dades de demostració: no s'envia cap dada fora d'aquest navegador.</div></footer>
+<footer><div class="wrap">LECTOMAT ESCLAT · Prototip per a la UEC de la Fundació Esclat (Bellvitge). Dades de demostració: no s'envia cap dada fora d'aquest navegador.<br>Pictogrames: Sergio Palao. Origen: <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a>. Llicència: CC (BY-NC-SA). Propietat: Govern d'Aragó.</div></footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <button id="chatBtn" class="chatbtn" data-a="chat" hidden aria-haspopup="dialog"></button>
 <aside id="chat" class="chat" hidden role="dialog" aria-labelledby="chatT"></aside>
@@ -232,7 +292,7 @@ pre{background:var(--soft);border:2px solid var(--line);border-radius:12px;paddi
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='lectomat-esclat-v1';
+const KEY='lectomat-esclat-v2';
 const today=new Date();
 const pad=n=>String(n).padStart(2,'0');
 const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -277,6 +337,187 @@ ko:'<circle cx="32" cy="32" r="26" fill="#c2412a"/><path d="M32 18v18" stroke="#
 };
 const ic=(n,cls='ico')=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICO[n]||''}</svg>`;
 
+/* ═════════ PICTOGRAMES SAAC (ARASAAC) ═════════
+   Autor: Sergio Palao · Origen: ARASAAC (arasaac.org) · Llicència CC BY-NC-SA · Propietat: Govern d'Aragó.
+   Els fitxers són a picto/<clau>.png */
+const PW={super:["supermercat","supermercado"],rellotge:["rellotge","reloj"],diumenge:["diumenge","domingo"],tancat:["tancat","cerrado"],obert:["obert","abierto"],fruita:["fruita","fruta"],caixa:["caixer","cajero"],pagar:["pagar","pagar"],noia:["noia","chica"],noi:["noi","chico"],carro:["carro de la compra","carro de la compra"],cistell:["cistella","cesta"],olla:["olla","olla"],paella:["paella","sartén"],forquilla:["forquilla","tenedor"],ganivet:["ganivet","cuchillo"],cullera:["cullera","cuchara"],got:["got","vaso"],nevera:["nevera","nevera"],forn:["forn","horno"],plat:["plat","plato"],rentarmans:["rentar-se les mans","lavarse las manos"],pa:["pa","pan"],tomaquet:["tomàquet","tomate"],esmorzar:["esmorzar","desayuno"],llet:["llet","leche"],parc:["parc","parque"],gronxador:["gronxador","columpio"],basquet:["bàsquet","baloncesto"],hort:["hort","huerto"],musica:["música","música"],festa:["festa","fiesta"],veins:["veïns","vecinos"],ajuntament:["ajuntament","ayuntamiento"],platja:["platja","playa"],motxilla:["motxilla","mochila"],aigua:["aigua","agua"],gorra:["gorra","gorra"],crema:["crema solar","crema solar"],pluja:["pluja","lluvia"],mobil:["mòbil","móvil"],bus:["autobús","autobús"],ampolla:["ampolla","botella"],tisores:["tisores","tijeras"],terra:["terra","tierra"],llavor:["llavor","semilla"],regadora:["regadora","regadera"],plantar:["plantar","plantar"],reciclar:["reciclar","reciclar"],adult:["adult","adulto"],piscina:["piscina","piscina"],dutxa:["dutxa","ducha"],correr:["córrer","correr"],prohibit:["prohibit","prohibido"],menjar:["menjar","comer"],llevar:["llevar-se","levantarse"],escola:["escola","escuela"],cromos:["cromos","cromos"],ou:["ous","huevos"],regle:["regle","regla"],metre:["metre","metro"],taula:["taula","mesa"],balanca:["balança","balanza"],arros:["arròs","arroz"],cinema:["cinema","cine"],sabatilles:["sabatilles","zapatillas"],rebaixes:["rebaixes","rebajas"],samarreta:["samarreta","camiseta"],diners:["diners","dinero"],bitllet:["bitllet","billete"],moneda:["moneda","moneda"],calculadora:["calculadora","calculadora"],llibre:["llibre","libro"],tiquet:["tiquet","tique"],ticket:["tiquet","tique"],platan:["plàtan","plátano"],mel:["mel","miel"],batut:["batut","batido"],parada:["parada de bus","parada de autobús"],horari:["horari","horario"],medalla:["medalla","medalla"],idea:["idea","idea"],escoltar:["escoltar","escuchar"],pregunta:["pregunta","pregunta"],llegir:["llegir","leer"],mates:["matemàtiques","matemáticas"],pont:["pont","puente"],poma:["poma","manzana"],suc:["suc","zumo"],iogurt:["iogurt","yogur"],formatge:["formatge","queso"],oli:["oli","aceite"],llauna:["llauna","lata"],boligraf:["bolígraf","bolígrafo"],esperar:["esperar","esperar"],caminar:["caminar","caminar"],calendari:["calendari","calendario"],escriure:["escriure","escribir"],pensar:["pensar","pensar"],ajuda:["ajudar","ayudar"],contenta:["content","contento"],estrella:["estrella","estrella"],foc:["foc","fuego"],cinta:["cinta mètrica","cinta métrica"],mig:["meitat","mitad"],professor:["professora","profesora"],classe:["classe","clase"],telefon:["missatge","mensaje"],cuinar:["cuinar","cocinar"],barrejar:["barrejar","mezclar"],batedora:["batedora","batidora"],dormir:["dormir","dormir"],sopar:["sopar","cenar"],casa:["casa","casa"],tallar:["tallar","cortar"],omplir:["omplir","llenar"],regar:["regar","regar"],foradar:["punxó","punzón"],sol:["sol","sol"],nedar:["nedar","nadar"],socorrista:["socorrista","socorrista"],gespa:["gespa","césped"],pes:["pesar","pesar"],sucre:["sucre","azúcar"],farina:["farina","harina"],pel:["pel·lícula","película"],futbol:["futbol","fútbol"],botiga:["botiga","tienda"],pujar:["pujar al bus","subir al autobús"],conductor:["conductor","conductor"],mirar:["mirar","mirar"],ok:["fet","hecho"],noticia:["notícia","noticia"],normes:["normes","normas"],taller:["taller","taller"],llista:["llista","lista"]};
+const pw=k=>L(...(PW[k]||[k,k]));
+const pg=(k,lab,sz)=>`<span class="pg"><img src="picto/${k}.png" alt="" loading="lazy" ${sz?`style="--pz:${sz}px"`:''}>${lab===false?'':`<b>${esc(lab??pw(k))}</b>`}</span>`;
+
+/* Figura accessible: la imatge sempre porta la descripció escrita a sota (i es pot escoltar). */
+let figN=0;
+function fig(inner,desc,kind){const id='fd'+(++figN);const d=L(...desc);
+ return `<figure class="media"><div class="mi" role="img" aria-labelledby="${id}">${inner}</div><figcaption id="${id}"><span class="mtag">${kind||L('Imatge','Imagen')}</span><b>${L('Descripció','Descripción')}:</b> ${esc(d)}<br>${spkBtn(d,set.lang,L('Escolta la descripció','Escucha la descripción'))}</figcaption></figure>`}
+const autoDesc=ks=>[`Pictogrames: ${ks.map(k=>(PW[k]||[k])[0]).join(', ')}.`,`Pictogramas: ${ks.map(k=>(PW[k]||[k,k])[1]).join(', ')}.`];
+function qFig(im){if(!im)return'';
+ if(im.html)return fig(im.html,im.d);
+ return fig(`<div class="pgrow" style="justify-content:center;margin:0">${im.p.map(k=>pg(k,undefined,96)).join('')}</div>`,im.d||autoDesc(im.p));}
+function clockSvg(h,m,lab){const a=(h%12+m/60)*30,b=m*6;const hand=(ang,len,w,c)=>`<line x1="50" y1="50" x2="${50+len*Math.sin(ang*Math.PI/180)}" y2="${50-len*Math.cos(ang*Math.PI/180)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+ return `<svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#3d5a80" stroke-width="5"/>${Array.from({length:12},(_,i)=>{const t=i*30*Math.PI/180;return `<text x="${50+35*Math.sin(t)}" y="${54+35*-Math.cos(t)}" font-size="10" text-anchor="middle" font-family="Lexend,sans-serif" fill="#231a14">${i||12}</text>`}).join('')}${hand(a,22,6,'#c2412a')}${hand(b,32,3.5,'#231a14')}<circle cx="50" cy="50" r="3.5" fill="#231a14"/></svg>${lab?`<b style="font-family:Lexend,sans-serif;font-size:1.3rem;color:#231a14">${lab}</b>`:''}`}
+
+/* Vídeos: clips animats amb pictogrames, subtítols i narració en veu alta.
+   Per fer servir un vídeo real: afegeix src:'videos/fitxer.mp4' a l'objecte vid. */
+const VS={};
+function vidBox(key,v){VS[key]=VS[key]||{i:0,on:false,t:null};const sc=v.sc;
+ const desc=sc.map((x,i)=>`<li>${esc(L(...x.t))}</li>`).join('');const all=sc.map(x=>L(...x.t)).join(' ');
+ const id='vd'+key;
+ return `<figure class="media" data-vid="${key}"><div class="stage" id="st-${key}" aria-hidden="true">${vScene(key,v,0)}</div>
+ <div class="vctl"><button class="pri" data-a="vplay" data-v="${key}" aria-label="${L('Reprodueix el vídeo','Reproduce el vídeo')}: ${esc(L(...v.t))}">▶ ${L('Mira el vídeo','Mira el vídeo')}</button><button data-a="vstop" data-v="${key}">⏹ ${L('Atura','Para')}</button><span class="vbar"><i id="vb-${key}"></i></span><span class="small" id="vn-${key}">1/${sc.length}</span></div>
+ <figcaption id="${id}"><span class="mtag">${L('Vídeo','Vídeo')}</span><b>${esc(L(...v.t))}.</b> ${L('Descripció del vídeo, escena a escena','Descripción del vídeo, escena a escena')}:<ol>${desc}</ol>${spkBtn(all,set.lang,L('Escolta la descripció','Escucha la descripción'))}</figcaption></figure>`}
+function vScene(key,v,i){const x=v.sc[i];return `<span class="num">${L('Escena','Escena')} ${i+1}/${v.sc.length}</span><div class="sc">${x.p.map(k=>pg(k)).join('')}</div><div class="sub">${esc(L(...x.t))}</div>`}
+function vPlay(key){const v=VID[key];if(!v)return;Object.keys(VS).forEach(k=>{if(k!==key)vStop(k,true)});const st=VS[key];st.on=true;st.i=0;vShow(key)}
+function vShow(key){const st=VS[key],v=VID[key],el=$('#st-'+key);if(!el||!st.on){st.on=false;return}
+ el.innerHTML=vScene(key,v,st.i);const b=$('#vb-'+key);if(b)b.style.width=((st.i+1)/v.sc.length*100)+'%';const n=$('#vn-'+key);if(n)n.textContent=`${st.i+1}/${v.sc.length}`;
+ const txt=L(...v.sc[st.i].t);live(txt);
+ const next=()=>{if(!st.on)return;if(st.i+1<v.sc.length){st.i++;vShow(key)}else{st.on=false;toast(L('Final del vídeo','Final del vídeo'))}};
+ clearTimeout(st.t);
+ if(set.voice&&hasTTS){say(txt,undefined,()=>{st.t=setTimeout(next,700)})}else st.t=setTimeout(next,3800);}
+function vStop(key,silent){const st=VS[key];if(!st)return;st.on=false;clearTimeout(st.t);if(!silent){try{speechSynthesis.cancel()}catch(e){}const el=$('#st-'+key);if(el){st.i=0;el.innerHTML=vScene(key,VID[key],0);const b=$('#vb-'+key);if(b)b.style.width='0'}}}
+function stopAllVids(){Object.keys(VS).forEach(k=>vStop(k,true))}
+
+/* ═════════ CONTINGUT: ACTIVITATS DE LES CARPETES ═════════
+   Cada activitat té: imatge (img) i vídeo (VID[id]) propis, amb descripció escrita, i preguntes:
+   - d'opcions: {q,o,a,why}   - numèriques (teclat): {q,n,u,why,h}
+   Cada pregunta té la seva imatge (im) amb descripció. */
+const VID={
+ buy:{t:["Anem a comprar","Vamos a comprar"],sc:[{p:["llista"],t:["Fem la llista de la compra.","Hacemos la lista de la compra."]},{p:["super"],t:["Anem al supermercat.","Vamos al supermercado."]},{p:["cistell","fruita"],t:["Posem les coses a la cistella.","Ponemos las cosas en la cesta."]},{p:["caixa"],t:["A la caixa ens diuen quant costa tot.","En la caja nos dicen cuánto cuesta todo."]},{p:["bitllet","moneda"],t:["Paguem i comprovem el canvi.","Pagamos y comprobamos el cambio."]}]},
+ lec1:{t:["Un dissabte al súper","Un sábado en el súper"],sc:[{p:["noia","casa"],t:["La Sara surt de casa a les 10 del matí.","Sara sale de casa a las 10 de la mañana."]},{p:["super","obert"],t:["El súper és obert: obre a les 9.","El súper está abierto: abre a las 9."]},{p:["fruita","mig"],t:["La fruita està a meitat de preu. Quina sort!","La fruta está a mitad de precio. ¡Qué suerte!"]},{p:["caixa","pagar"],t:["La Sara paga a la caixa.","Sara paga en la caja."]},{p:["diumenge","tancat"],t:["Recorda: el diumenge el súper està tancat.","Recuerda: el domingo el súper está cerrado."]}]},
+ lec2:{t:["Preparem un esmorzar","Preparamos un desayuno"],sc:[{p:["rentarmans"],t:["Primer, ens rentem les mans.","Primero, nos lavamos las manos."]},{p:["pa","ganivet"],t:["Tallem el pa amb el ganivet.","Cortamos el pan con el cuchillo."]},{p:["tomaquet","tallar"],t:["Tallem el tomàquet i el freguem sobre el pa.","Cortamos el tomate y lo frotamos sobre el pan."]},{p:["oli"],t:["Hi tirem un raig d'oli.","Echamos un chorrito de aceite."]},{p:["plat","esmorzar"],t:["Ho posem al plat. A esmorzar!","Lo ponemos en el plato. ¡A desayunar!"]}]},
+ lec3:{t:["La festa del parc","La fiesta del parque"],sc:[{p:["ajuntament"],t:["L'Ajuntament prepara un parc nou al barri.","El Ayuntamiento prepara un parque nuevo en el barrio."]},{p:["parc","gronxador"],t:["Hi ha gronxadors.","Hay columpios."]},{p:["basquet"],t:["Hi ha una pista de bàsquet.","Hay una pista de baloncesto."]},{p:["hort","veins"],t:["I un hort per als veïns.","Y un huerto para los vecinos."]},{p:["festa","musica"],t:["Dissabte, festa amb música i esmorzar!","¡El sábado, fiesta con música y desayuno!"]}]},
+ lec4:{t:["Preparem la motxilla","Preparamos la mochila"],sc:[{p:["mobil","telefon"],t:["La Laia, la monitora, envia un missatge.","Laia, la monitora, envía un mensaje."]},{p:["motxilla"],t:["Obrim la motxilla.","Abrimos la mochila."]},{p:["esmorzar","aigua"],t:["Hi posem l'esmorzar i l'aigua.","Ponemos el desayuno y el agua."]},{p:["gorra","crema"],t:["No ens oblidem de la gorra i la crema solar.","No olvidamos la gorra y la crema solar."]},{p:["bus","platja"],t:["A les 9:30 marxem cap a la platja.","A las 9:30 salimos hacia la playa."]}]},
+ lec5:{t:["Fem un test reciclat","Hacemos una maceta reciclada"],sc:[{p:["ampolla","aigua"],t:["Rentem bé l'ampolla.","Lavamos bien la botella."]},{p:["adult","tisores"],t:["Un adult la talla per la meitat.","Un adulto la corta por la mitad."]},{p:["foradar"],t:["Fem tres forats a la base.","Hacemos tres agujeros en la base."]},{p:["terra","llavor"],t:["L'omplim de terra i hi posem la llavor.","La llenamos de tierra y ponemos la semilla."]},{p:["regadora"],t:["La reguem una mica cada dos dies.","La regamos un poco cada dos días."]},{p:["plantar"],t:["Al cap d'uns dies, surt la planta!","¡Al cabo de unos días, sale la planta!"]}]},
+ lec6:{t:["Un dia a la piscina","Un día en la piscina"],sc:[{p:["dutxa"],t:["Abans de banyar-nos, ens dutxem.","Antes de bañarnos, nos duchamos."]},{p:["correr","prohibit"],t:["No correm per la vora: podem relliscar.","No corremos por el borde: podemos resbalar."]},{p:["nedar"],t:["Ara ja podem nedar.","Ahora ya podemos nadar."]},{p:["socorrista"],t:["El socorrista vigila.","El socorrista vigila."]},{p:["gespa","menjar"],t:["Mengem a la gespa, lluny de l'aigua.","Comemos en el césped, lejos del agua."]}]},
+ mat1:{t:["El meu matí","Mi mañana"],sc:[{p:["llevar"],t:["A les 7:30 em llevo.","A las 7:30 me levanto."]},{p:["esmorzar"],t:["A les 8 esmorzo.","A las 8 desayuno."]},{p:["bus"],t:["A les 8:30 agafo el bus.","A las 8:30 cojo el bus."]},{p:["escola"],t:["A les 9 començo la classe.","A las 9 empiezo la clase."]},{p:["menjar"],t:["A les 2 del migdia dino.","A las 2 del mediodía como."]}]},
+ mat2:{t:["Comptem cromos","Contamos cromos"],sc:[{p:["noi","cromos"],t:["En Marc té 12 cromos.","Marc tiene 12 cromos."]},{p:["noia","cromos"],t:["La Jana li'n regala 5.","Jana le regala 5."]},{p:["pensar"],t:["Si me'n regalen, en tinc més: sumo. 12 + 5.","Si me regalan, tengo más: sumo. 12 + 5."]},{p:["contenta"],t:["Ara en té 17!","¡Ahora tiene 17!"]}]},
+ mat3:{t:["Mesurem la classe","Medimos la clase"],sc:[{p:["cinta"],t:["Agafem la cinta mètrica.","Cogemos la cinta métrica."]},{p:["taula"],t:["La taula fa 2 metres: 200 centímetres.","La mesa mide 2 metros: 200 centímetros."]},{p:["regle","boligraf"],t:["El bolígraf fa 15 cm: el mesurem amb el regle.","El bolígrafo mide 15 cm: lo medimos con la regla."]},{p:["classe"],t:["La classe fa 8 metres de llarg.","La clase mide 8 metros de largo."]}]},
+ mat4:{t:["Pesem per fer un pastís","Pesamos para hacer un pastel"],sc:[{p:["balanca"],t:["Posem la balança a zero.","Ponemos la balanza a cero."]},{p:["farina"],t:["Pesem 500 g de farina: mig quilo.","Pesamos 500 g de harina: medio kilo."]},{p:["sucre"],t:["Hi afegim 200 g de sucre.","Añadimos 200 g de azúcar."]},{p:["ou","barrejar"],t:["Hi posem 3 ous i ho barregem.","Ponemos 3 huevos y lo mezclamos."]},{p:["forn"],t:["Al forn!","¡Al horno!"]}]},
+ mat5:{t:["Una tarda de cinema","Una tarde de cine"],sc:[{p:["rellotge"],t:["Són les 6 de la tarda.","Son las 6 de la tarde."]},{p:["caminar"],t:["Caminem 20 minuts fins al cinema.","Caminamos 20 minutos hasta el cine."]},{p:["cinema"],t:["La pel·lícula comença a les 18:40.","La película empieza a las 18:40."]},{p:["pel"],t:["Dura una hora i mitja.","Dura una hora y media."]},{p:["casa"],t:["A les 20:10 acaba i tornem a casa.","A las 20:10 termina y volvemos a casa."]}]},
+ mat6:{t:["Rebaixes!","¡Rebajas!"],sc:[{p:["botiga","rebaixes"],t:["La botiga fa rebaixes.","La tienda hace rebajas."]},{p:["sabatilles"],t:["Les sabatilles costaven 40 €.","Las zapatillas costaban 40 €."]},{p:["mig"],t:["Tenen un 50 % de descompte: la meitat.","Tienen un 50 % de descuento: la mitad."]},{p:["pagar"],t:["Ara en pago 20 €.","Ahora pago 20 €."]},{p:["contenta"],t:["M'he estalviat 20 €!","¡Me he ahorrado 20 €!"]}]},
+ pon2:{t:["A la caixa","En la caja"],sc:[{p:["cistell"],t:["Posem la compra a la cinta de la caixa.","Ponemos la compra en la cinta de la caja."]},{p:["caixa"],t:["El caixer passa els productes.","El cajero pasa los productos."]},{p:["bitllet"],t:["Paguem amb un bitllet de 10 €.","Pagamos con un billete de 10 €."]},{p:["moneda"],t:["Ens tornen 5,25 € de canvi.","Nos devuelven 5,25 € de cambio."]},{p:["tiquet"],t:["I ens donen el tiquet. El guardem!","Y nos dan el tique. ¡Lo guardamos!"]}]},
+ pon3:{t:["Fem un batut","Hacemos un batido"],sc:[{p:["platan"],t:["Pelem dos plàtans.","Pelamos dos plátanos."]},{p:["llet"],t:["Hi afegim 400 ml de llet.","Añadimos 400 ml de leche."]},{p:["mel"],t:["I dues cullerades de mel.","Y dos cucharadas de miel."]},{p:["batedora"],t:["Ho batem durant 1 minut.","Lo batimos durante 1 minuto."]},{p:["batut"],t:["Ja tenim el batut per a dues persones!","¡Ya tenemos el batido para dos personas!"]}]},
+ pon4:{t:["Agafem el bus","Cogemos el bus"],sc:[{p:["horari"],t:["Mirem l'horari a la parada.","Miramos el horario en la parada."]},{p:["parada","esperar"],t:["Esperem a la parada.","Esperamos en la parada."]},{p:["bus"],t:["Arriba el bus B5.","Llega el bus B5."]},{p:["pujar"],t:["Hi pugem i validem el bitllet.","Subimos y validamos el billete."]},{p:["conductor"],t:["En 25 minuts arribem.","En 25 minutos llegamos."]}]}
+};
+const row=ks=>`<div class="pgrow">${ks.map(k=>Array.isArray(k)?pg(k[0],k[1]):pg(k)).join('')}</div>`;
+const ACTS=[
+ /* ─── LECTURA ─── */
+ {id:"lec1",mod:"lec",lv:1,t:"El cartell del súper",ico:"super",d:["Llegeix un cartell i respon 4 preguntes.","Lee un cartel y responde 4 preguntas."],
+  img:()=>fig(`<div class="poster"><h3>SÚPER BELLVITGE</h3>${row([["rellotge","9 - 21 h"],["diumenge","diumenge"],["tancat","tancat"],["fruita","-50 %"]])}</div>`,["Cartell d'un supermercat. A dalt diu SÚPER BELLVITGE. A sota hi ha quatre pictogrames: un rellotge amb l'horari de 9 a 21 h, un calendari amb el diumenge marcat, una porta tancada i una cistella de fruita amb el text «menys 50 per cent».","Cartel de un supermercado. Arriba dice SÚPER BELLVITGE. Debajo hay cuatro pictogramas: un reloj con el horario de 9 a 21 h, un calendario con el domingo marcado, una puerta cerrada y una cesta de fruta con el texto «menos 50 por ciento»."]),
+  text:["SÚPER BELLVITGE. Obrim de dilluns a dissabte, de 9 a 21 h. El diumenge està tancat. Aquesta setmana, la fruita està a meitat de preu.","SÚPER BELLVITGE. Abrimos de lunes a sábado, de 9 a 21 h. El domingo está cerrado. Esta semana, la fruta está a mitad de precio."],
+  qs:[{q:["Quin dia està tancat el súper?","¿Qué día está cerrado el súper?"],o:["Dilluns","Dissabte","Diumenge"],a:2,tag:"lect",why:["El text diu: «El diumenge està tancat».","El texto dice: «El domingo está cerrado»."],im:{p:["calendari","tancat"]}},
+   {q:["A quina hora obre?","¿A qué hora abre?"],o:["A les 9 h","A les 21 h","A les 12 h"],a:0,tag:"lect",why:["«De 9 a 21 h»: obre a les 9 i tanca a les 21.","«De 9 a 21 h»: abre a las 9 y cierra a las 21."],im:{p:["rellotge","obert"]}},
+   {q:["Què vol dir «a meitat de preu»?","¿Qué quiere decir «a mitad de precio»?"],o:["Que costa el doble","Que costa la meitat","Que és gratis"],a:1,tag:"voc",why:["Meitat vol dir partir en dos. Si costava 2 €, ara costa 1 €.","Mitad quiere decir partir en dos. Si costaba 2 €, ahora cuesta 1 €."],im:{p:["fruita","mig"]}},
+   {q:["Quina és la idea principal del cartell?","¿Cuál es la idea principal del cartel?"],o:["L'horari del súper i una oferta","Com es cuina la fruita","On és Bellvitge"],a:0,tag:"lect",why:["El cartell explica quan obre i què està d'oferta.","El cartel explica cuándo abre y qué está de oferta."],im:{p:["super","pensar"]}}]},
+ {id:"lec2",mod:"lec",lv:1,t:"Vocabulari: la cuina",ico:"cuinar",d:["Paraules de la cuina amb pictogrames.","Palabras de la cocina con pictogramas."],
+  img:()=>fig(row(["olla","paella","forquilla","ganivet","cullera","got","nevera","forn"]),["Una cuina en pictogrames, amb el nom a sota de cadascun: olla, paella, forquilla, ganivet, cullera, got, nevera i forn.","Una cocina en pictogramas, con el nombre debajo de cada uno: olla, sartén, tenedor, cuchillo, cuchara, vaso, nevera y horno."]),
+  qs:[{q:["Amb quin objecte tallem el pa?","¿Con qué objeto cortamos el pan?"],o:["Ganivet","Cullera","Got"],a:0,tag:"voc",why:["El ganivet talla. La cullera és per a la sopa i el got, per beure.","El cuchillo corta. La cuchara es para la sopa y el vaso, para beber."],im:{p:["pa","tallar"]}},
+   {q:["On guardem la llet perquè estigui freda?","¿Dónde guardamos la leche para que esté fría?"],o:["Al forn","A la nevera","A l'olla"],a:1,tag:"voc",why:["La nevera fa fred. El forn fa calor.","La nevera da frío. El horno da calor."],im:{p:["llet"]}},
+   {q:["Per bullir aigua i fer pasta fem servir…","Para hervir agua y hacer pasta usamos…"],o:["una olla","una forquilla","un plat"],a:0,tag:"voc",why:["L'olla és fonda i va al foc.","La olla es honda y va al fuego."],im:{p:["aigua","foc"]}},
+   {q:["Què fem servir per menjar sopa?","¿Qué usamos para comer sopa?"],o:["La forquilla","La cullera","El ganivet"],a:1,tag:"voc",why:["La sopa és líquida: cal la cullera.","La sopa es líquida: hace falta la cuchara."],im:{p:["plat","menjar"]}},
+   {q:["On posem el pollastre per rostir-lo?","¿Dónde ponemos el pollo para asarlo?"],o:["A la nevera","Al got","Al forn"],a:2,tag:"voc",why:["El forn cuina amb calor.","El horno cocina con calor."],im:{p:["cuinar"]}}]},
+ {id:"lec3",mod:"lec",lv:2,t:"Notícia breu del barri",ico:"noticia",d:["Llegeix una notícia i troba la informació.","Lee una noticia y encuentra la información."],
+  img:()=>fig(`<div class="poster" style="border-color:#3d5a80;text-align:left"><h3 style="color:#3d5a80">EL BARRI ESTRENA PARC</h3>${row(["parc","gronxador","basquet","hort","festa"])}</div>`,["Pàgina de diari amb el titular EL BARRI ESTRENA PARC. A sota, pictogrames d'un parc, uns gronxadors, una pista de bàsquet, un hort i una festa.","Página de periódico con el titular EL BARRIO ESTRENA PARQUE. Debajo, pictogramas de un parque, unos columpios, una pista de baloncesto, un huerto y una fiesta."]),
+  text:["EL BARRI ESTRENA PARC. Aquest dissabte, a les 11 h, s'obrirà el nou parc del barri. Tindrà gronxadors, una pista de bàsquet i un hort per als veïns. L'Ajuntament convida tothom a la festa d'inauguració, amb música i esmorzar gratuït.","EL BARRIO ESTRENA PARQUE. Este sábado, a las 11 h, se abrirá el nuevo parque del barrio. Tendrá columpios, una pista de baloncesto y un huerto para los vecinos. El Ayuntamiento invita a todo el mundo a la fiesta de inauguración, con música y desayuno gratuito."],
+  qs:[{q:["Quin dia s'obre el parc?","¿Qué día se abre el parque?"],o:["Diumenge","Dissabte","Divendres"],a:1,tag:"lect",why:["El text diu: «Aquest dissabte, a les 11 h».","El texto dice: «Este sábado, a las 11 h»."],im:{p:["calendari"]}},
+   {q:["Què NO hi haurà al parc?","¿Qué NO habrá en el parque?"],o:["Gronxadors","Una piscina","Un hort"],a:1,tag:"lect",why:["Parla de gronxadors, bàsquet i hort. No diu res d'una piscina.","Habla de columpios, baloncesto y huerto. No dice nada de una piscina."],im:{p:["gronxador","basquet","hort"]}},
+   {q:["Què vol dir «inauguració»?","¿Qué quiere decir «inauguración»?"],o:["La festa del primer dia que s'obre","Una botiga nova","Un esport"],a:0,tag:"voc",why:["La inauguració és quan s'obre una cosa per primera vegada.","La inauguración es cuando se abre algo por primera vez."],im:{p:["festa"]}},
+   {q:["Quant costa l'esmorzar de la festa?","¿Cuánto cuesta el desayuno de la fiesta?"],o:["3 €","Res, és gratuït","1 €"],a:1,tag:"voc",why:["«Gratuït» vol dir que no es paga.","«Gratuito» quiere decir que no se paga."],im:{p:["esmorzar","diners"]}},
+   {q:["Quina és la idea principal?","¿Cuál es la idea principal?"],o:["S'obre un parc nou al barri i hi ha festa","Com es juga a bàsquet","On viuen els veïns"],a:0,tag:"lect",why:["Tota la notícia parla del parc nou i de la festa.","Toda la noticia habla del parque nuevo y de la fiesta."],im:{p:["parc","pensar"]}}]},
+ {id:"lec4",mod:"lec",lv:2,t:"El missatge de la monitora",ico:"mobil",d:["Llegeix un missatge de mòbil.","Lee un mensaje de móvil."],
+  img:()=>fig(`<div class="bubble"><b>Laia (monitora)</b>${row(["platja","motxilla","aigua","gorra","crema"])}</div>`,["Pantalla de mòbil amb un missatge de la Laia, la monitora. Hi ha pictogrames d'una platja, una motxilla, una ampolla d'aigua, una gorra i una crema solar.","Pantalla de móvil con un mensaje de Laia, la monitora. Hay pictogramas de una playa, una mochila, una botella de agua, una gorra y una crema solar."]),
+  text:["Hola a tothom! Demà anem d'excursió a la platja. Quedem a les 9:30 a la porta del centre. Cal portar: esmorzar, aigua, gorra i crema solar. Tornarem a les 14 h. Si plou, l'excursió es fa divendres. Laia","¡Hola a todos! Mañana vamos de excursión a la playa. Quedamos a las 9:30 en la puerta del centro. Hay que llevar: desayuno, agua, gorra y crema solar. Volveremos a las 14 h. Si llueve, la excursión se hace el viernes. Laia"],
+  qs:[{q:["A quina hora quedem?","¿A qué hora quedamos?"],o:["A les 14 h","A les 9:30","A les 9 h"],a:1,tag:"lect",why:["«Quedem a les 9:30». Les 14 h és l'hora de tornar.","«Quedamos a las 9:30». Las 14 h es la hora de volver."],im:{html:clockSvg(9,30,"9:30"),d:["Rellotge que marca dos quarts de deu: les 9:30.","Reloj que marca las nueve y media: las 9:30."]}},
+   {q:["Què NO cal portar?","¿Qué NO hace falta llevar?"],o:["Aigua","Gorra","Pilota de futbol"],a:2,tag:"lect",why:["La llista és: esmorzar, aigua, gorra i crema solar.","La lista es: desayuno, agua, gorra y crema solar."],im:{p:["motxilla","futbol"]}},
+   {q:["Què passa si plou?","¿Qué pasa si llueve?"],o:["L'excursió es fa divendres","Anem igualment","No hi ha excursió mai més"],a:0,tag:"lect",why:["«Si plou, l'excursió es fa divendres».","«Si llueve, la excursión se hace el viernes»."],im:{p:["pluja"]}},
+   {q:["Qui escriu el missatge?","¿Quién escribe el mensaje?"],o:["La Laia, la monitora","Un alumne","La mare"],a:0,tag:"inf",why:["El missatge acaba amb la firma: «Laia».","El mensaje acaba con la firma: «Laia»."],im:{p:["mobil","escriure"]}}]},
+ {id:"lec5",mod:"lec",lv:3,t:"Instruccions d'un taller",ico:"reciclar",d:["Segueix els passos d'unes instruccions.","Sigue los pasos de unas instrucciones."],
+  img:()=>fig(row([["ampolla","1"],["tisores","2"],["foradar","3"],["terra","4"],["regadora","5"]]),["Cinc pictogrames numerats de l'1 al 5: una ampolla, unes tisores, un punxó, terra amb una planta i una regadora.","Cinco pictogramas numerados del 1 al 5: una botella, unas tijeras, un punzón, tierra con una planta y una regadera."]),
+  text:["TALLER DE RECICLATGE: un test amb una ampolla. 1. Renta bé l'ampolla de plàstic. 2. Demana a un adult que la talli per la meitat. 3. Fes tres forats a la base amb un punxó. 4. Omple-la de terra i planta-hi la llavor. 5. Rega-la una mica cada dos dies.","TALLER DE RECICLAJE: una maceta con una botella. 1. Lava bien la botella de plástico. 2. Pide a un adulto que la corte por la mitad. 3. Haz tres agujeros en la base con un punzón. 4. Llénala de tierra y planta la semilla. 5. Riégala un poco cada dos días."],
+  qs:[{q:["Què has de fer primer?","¿Qué tienes que hacer primero?"],o:["Plantar la llavor","Rentar l'ampolla","Fer forats"],a:1,tag:"lect",why:["El pas 1 és rentar bé l'ampolla.","El paso 1 es lavar bien la botella."],im:{p:["ampolla","aigua"]}},
+   {q:["Per què ho ha de tallar un adult?","¿Por qué lo tiene que cortar un adulto?"],o:["Perquè tallar pot ser perillós","Perquè l'adult té més temps","Perquè l'ampolla és seva"],a:0,tag:"inf",why:["El text no ho diu, però ho podem deduir: tallar plàstic és perillós.","El texto no lo dice, pero lo podemos deducir: cortar plástico es peligroso."],im:{p:["tisores","adult"]}},
+   {q:["Què fas just després de fer els forats?","¿Qué haces justo después de hacer los agujeros?"],o:["Omplir-la de terra","Regar-la","Rentar-la"],a:0,tag:"lect",why:["Després del pas 3 (forats) ve el pas 4: omplir de terra.","Después del paso 3 (agujeros) viene el paso 4: llenar de tierra."],im:{p:["foradar","terra"]}},
+   {q:["Cada quan l'has de regar?","¿Cada cuánto la tienes que regar?"],o:["Cada dia","Cada dos dies","Un cop al mes"],a:1,tag:"lect",why:["Pas 5: «cada dos dies».","Paso 5: «cada dos días»."],im:{p:["regadora","calendari"]}},
+   {q:["Per a què serveixen els forats de la base?","¿Para qué sirven los agujeros de la base?"],o:["Perquè surti l'aigua que sobra","Per decorar","Per penjar-la"],a:0,tag:"inf",why:["Si l'aigua no pot sortir, la planta es podreix.","Si el agua no puede salir, la planta se pudre."],im:{p:["regar","plantar"]}}]},
+ {id:"lec6",mod:"lec",lv:3,t:"Normes de la piscina",ico:"piscina",d:["Entén les normes d'un cartell.","Entiende las normas de un cartel."],
+  img:()=>fig(`<div class="poster" style="border-color:#0d6e78"><h3 style="color:#0d6e78">PISCINA MUNICIPAL · NORMES</h3>${row([["dutxa","dutxa"],["correr","no córrer"],["adult","-12 anys"],["gespa","menjar aquí"],["rellotge","10 - 20 h"]])}</div>`,["Cartell de la piscina municipal amb cinc normes en pictogrames: una dutxa; una persona corrent, que no es pot fer; un adult amb un nen, per als menors de 12 anys; gespa, on es pot menjar; i un rellotge amb l'horari de 10 a 20 h.","Cartel de la piscina municipal con cinco normas en pictogramas: una ducha; una persona corriendo, que no se puede hacer; un adulto con un niño, para los menores de 12 años; césped, donde se puede comer; y un reloj con el horario de 10 a 20 h."]),
+  text:["PISCINA MUNICIPAL · NORMES. És obligatori dutxar-se abans d'entrar a l'aigua. No es pot córrer per la vora. Els menors de 12 anys han d'anar acompanyats d'un adult. No es pot menjar a la zona de l'aigua; ho podeu fer a la zona de gespa. Horari d'estiu: de 10 a 20 h.","PISCINA MUNICIPAL · NORMAS. Es obligatorio ducharse antes de entrar en el agua. No se puede correr por el borde. Los menores de 12 años tienen que ir acompañados de un adulto. No se puede comer en la zona del agua; se puede hacer en la zona de césped. Horario de verano: de 10 a 20 h."],
+  qs:[{q:["Què has de fer abans d'entrar a l'aigua?","¿Qué tienes que hacer antes de entrar en el agua?"],o:["Menjar","Dutxar-te","Córrer"],a:1,tag:"lect",why:["«És obligatori dutxar-se abans d'entrar a l'aigua».","«Es obligatorio ducharse antes de entrar en el agua»."],im:{p:["dutxa","piscina"]}},
+   {q:["On pots menjar l'entrepà?","¿Dónde puedes comer el bocadillo?"],o:["A la vora de la piscina","Dins l'aigua","A la zona de gespa"],a:2,tag:"lect",why:["«Ho podeu fer a la zona de gespa».","«Se puede hacer en la zona de césped»."],im:{p:["menjar","gespa"]}},
+   {q:["L'Ivan té 10 anys. Pot anar sol a la piscina?","Iván tiene 10 años. ¿Puede ir solo a la piscina?"],o:["Sí, sempre","No, ha d'anar amb un adult","Només a la tarda"],a:1,tag:"inf",why:["10 anys és menys de 12: ha d'anar amb un adult.","10 años es menos de 12: tiene que ir con un adulto."],im:{p:["noi","adult"]}},
+   {q:["Què vol dir «obligatori»?","¿Qué quiere decir «obligatorio»?"],o:["Que ho has de fer sí o sí","Que és opcional","Que està prohibit"],a:0,tag:"voc",why:["Obligatori: no es pot triar, s'ha de fer.","Obligatorio: no se puede elegir, se tiene que hacer."],im:{p:["normes"]}},
+   {q:["A les 21 h, la piscina és oberta?","A las 21 h, ¿la piscina está abierta?"],o:["Sí","No, tanca a les 20 h"],a:1,tag:"inf",why:["L'horari és de 10 a 20 h. A les 21 h ja és tancada.","El horario es de 10 a 20 h. A las 21 h ya está cerrada."],im:{p:["rellotge","tancat"]}}]},
+ /* ─── MATES ─── */
+ {id:"mat1",mod:"mat",lv:1,t:"Hores i minuts",ico:"rellotge",d:["Llegeix el rellotge i calcula minuts.","Lee el reloj y calcula minutos."],
+  img:()=>fig(clockSvg(9,0)+`<b style="font-family:Lexend,sans-serif;font-size:2rem;background:#111;color:#7dff7d;padding:.1em .5em;border-radius:8px">09:00</b>`,["Un rellotge de busques marca les 9 en punt: l'agulla petita al 9 i la gran al 12. Al costat, un rellotge digital diu 09:00.","Un reloj de agujas marca las 9 en punto: la aguja pequeña en el 9 y la grande en el 12. Al lado, un reloj digital dice 09:00."]),
+  qs:[{q:["Quina hora marca el rellotge?","¿Qué hora marca el reloj?"],o:["Les 3 en punt","Les 12 i quart","Les 6 i mitja"],a:0,tag:"hora",why:["L'agulla petita (hores) és al 3 i la gran (minuts) al 12: en punt.","La aguja pequeña (horas) está en el 3 y la grande (minutos) en el 12: en punto."],im:{html:clockSvg(3,0),d:["Rellotge de busques. L'agulla petita assenyala el 3 i la gran, el 12.","Reloj de agujas. La aguja pequeña señala el 3 y la grande, el 12."]}},
+   {q:["I aquest, quina hora marca?","¿Y este, qué hora marca?"],o:["Les 6 i mitja","Les 7 i mitja","Les 7 en punt"],a:1,tag:"hora",why:["L'agulla petita és entre el 7 i el 8; la gran, al 6: les 7 i mitja.","La aguja pequeña está entre el 7 y el 8; la grande, en el 6: las 7 y media."],im:{html:clockSvg(7,30),d:["Rellotge de busques. L'agulla petita és entre el 7 i el 8, i la gran assenyala el 6.","Reloj de agujas. La aguja pequeña está entre el 7 y el 8, y la grande señala el 6."]}},
+   {q:["Quants minuts té una hora?","¿Cuántos minutos tiene una hora?"],n:60,u:"min",tag:"hora",h:["La busca gran fa una volta sencera en una hora. Compta de 5 en 5 els números.","La aguja grande da una vuelta entera en una hora. Cuenta de 5 en 5 los números."],why:["1 hora = 60 minuts.","1 hora = 60 minutos."],im:{p:["rellotge"]}},
+   {q:["Mitja hora són … minuts","Media hora son … minutos"],n:30,u:"min",tag:"hora",h:["Mitja vol dir la meitat de 60.","Media quiere decir la mitad de 60."],why:["La meitat de 60 és 30.","La mitad de 60 es 30."],im:{p:["mig","rellotge"]}},
+   {q:["El bus passa a les 10:00. Arribes a la parada a les 9:45. Quants minuts esperes?","El bus pasa a las 10:00. Llegas a la parada a las 9:45. ¿Cuántos minutos esperas?"],n:15,u:"min",tag:"hora",h:["De 9:45 a 10:00. Compta de 5 en 5: 50, 55, 60.","De 9:45 a 10:00. Cuenta de 5 en 5: 50, 55, 60."],why:["De 9:45 a 10:00 hi ha 15 minuts.","De 9:45 a 10:00 hay 15 minutos."],im:{p:["parada","esperar"]}}]},
+ {id:"mat2",mod:"mat",lv:1,t:"Sumes i restes del dia a dia",ico:"calculadora",d:["Tries si cal sumar o restar.","Eliges si hay que sumar o restar."],
+  img:()=>fig(row([["cromos","12 + 5"],["ou","12 − 2"],["samarreta","20 − 7"]]),["Tres pictogrames amb una operació a sota: uns cromos amb 12 més 5, uns ous amb 12 menys 2 i una samarreta amb 20 menys 7.","Tres pictogramas con una operación debajo: unos cromos con 12 más 5, unos huevos con 12 menos 2 y una camiseta con 20 menos 7."]),
+  qs:[{q:["Tens 12 cromos i te'n regalen 5 més. Quants cromos tens ara?","Tienes 12 cromos y te regalan 5 más. ¿Cuántos cromos tienes ahora?"],n:17,u:"cromos",tag:"suma",h:["Te'n regalen: en tens més. Suma 12 + 5.","Te regalan: tienes más. Suma 12 + 5."],why:["12 + 5 = 17.","12 + 5 = 17."],im:{p:["cromos"]}},
+   {q:["Al grup hi ha 15 alumnes. Avui 3 estan malalts. Quants n'hi ha a classe?","En el grupo hay 15 alumnos. Hoy 3 están enfermos. ¿Cuántos hay en clase?"],n:12,u:"alumnes",tag:"resta",h:["Si en falten, n'hi ha menys: resta.","Si faltan, hay menos: resta."],why:["15 − 3 = 12.","15 − 3 = 12."],im:{p:["classe"]}},
+   {q:["Una caixa té 12 ous. Se'n trenquen 2. Quants ous queden bé?","Una caja tiene 12 huevos. Se rompen 2. ¿Cuántos huevos quedan bien?"],n:10,u:"ous",tag:"resta",h:["12 − 2.","12 − 2."],why:["12 − 2 = 10.","12 − 2 = 10."],im:{p:["ou"]}},
+   {q:["Tens 20 € i gastes 7 € en una samarreta. Quant et queda?","Tienes 20 € y gastas 7 € en una camiseta. ¿Cuánto te queda?"],n:13,u:"€",tag:"resta",h:["Gastar vol dir que els diners baixen.","Gastar quiere decir que el dinero baja."],why:["20 − 7 = 13 €.","20 − 7 = 13 €."],im:{p:["samarreta","bitllet"]}},
+   {q:["Si en un problema «et regalen» coses, has de…","Si en un problema «te regalan» cosas, tienes que…"],o:["sumar","restar"],a:0,tag:"op",why:["Si et regalen, en tens més: sumes.","Si te regalan, tienes más: sumas."],im:{p:["pensar","contenta"]}}]},
+ {id:"mat3",mod:"mat",lv:2,t:"Mesures: metres i centímetres",ico:"regle",d:["Passa de metres a centímetres.","Pasa de metros a centímetros."],
+  img:()=>fig(row([["metre","1 m = 100 cm"],["regle","cm"],["cinta","m"]]),["Un metre amb el text «1 metre és igual a 100 centímetres», un regle per mesurar centímetres i una cinta mètrica per mesurar metres.","Un metro con el texto «1 metro es igual a 100 centímetros», una regla para medir centímetros y una cinta métrica para medir metros."]),
+  qs:[{q:["1 metre són … centímetres","1 metro son … centímetros"],n:100,u:"cm",tag:"mes",h:["«Centi» vol dir cent parts.","«Centi» quiere decir cien partes."],why:["1 m = 100 cm.","1 m = 100 cm."],im:{p:["metre"]}},
+   {q:["Una taula fa 2 metres de llarg. Quants centímetres fa?","Una mesa mide 2 metros de largo. ¿Cuántos centímetros mide?"],n:200,u:"cm",tag:"mes",h:["Cada metre són 100 cm: 100 + 100.","Cada metro son 100 cm: 100 + 100."],why:["2 × 100 = 200 cm.","2 × 100 = 200 cm."],im:{p:["taula","metre"]}},
+   {q:["Tens una cinta de 150 cm i en talles 50 cm. Quant en queda?","Tienes una cinta de 150 cm y cortas 50 cm. ¿Cuánto queda?"],n:100,u:"cm",tag:"resta",h:["Si talles un tros, en queda menys: resta.","Si cortas un trozo, queda menos: resta."],why:["150 − 50 = 100 cm (1 metre).","150 − 50 = 100 cm (1 metro)."],im:{p:["cinta","tisores"]}},
+   {q:["Què mesuraries en metres?","¿Qué medirías en metros?"],o:["La llargada d'un passadís","Un bolígraf","Una formiga"],a:0,tag:"mes",why:["Les coses llargues es mesuren en metres; les petites, en centímetres.","Las cosas largas se miden en metros; las pequeñas, en centímetros."],im:{p:["metre","pensar"]}},
+   {q:["La Nora fa 1 m i 60 cm d'alçada. Quants centímetres són?","Nora mide 1 m y 60 cm de altura. ¿Cuántos centímetros son?"],n:160,u:"cm",tag:"mes",h:["1 m són 100 cm. Després suma els 60.","1 m son 100 cm. Después suma los 60."],why:["100 + 60 = 160 cm.","100 + 60 = 160 cm."],im:{p:["noia","regle"]}}]},
+ {id:"mat4",mod:"mat",lv:2,t:"Pes: grams i quilos",ico:"balanca",d:["Calcula amb grams i quilos.","Calcula con gramos y kilos."],
+  img:()=>fig(row([["balanca","1 kg = 1000 g"],["farina","500 g"],["sucre","200 g"]]),["Una balança amb el text «1 quilo és igual a 1000 grams», un paquet de farina de 500 grams i un paquet de sucre de 200 grams.","Una balanza con el texto «1 kilo es igual a 1000 gramos», un paquete de harina de 500 gramos y un paquete de azúcar de 200 gramos."]),
+  qs:[{q:["1 quilo (kg) són … grams (g)","1 kilo (kg) son … gramos (g)"],n:1000,u:"g",tag:"mes",h:["«Quilo» vol dir mil.","«Kilo» quiere decir mil."],why:["1 kg = 1000 g.","1 kg = 1000 g."],im:{p:["balanca"]}},
+   {q:["Mig quilo de farina són … grams","Medio kilo de harina son … gramos"],n:500,u:"g",tag:"mes",h:["La meitat de 1000.","La mitad de 1000."],why:["1000 : 2 = 500 g.","1000 : 2 = 500 g."],im:{p:["farina","mig"]}},
+   {q:["Tens 1 kg d'arròs i en fas servir 250 g. Quants grams queden?","Tienes 1 kg de arroz y usas 250 g. ¿Cuántos gramos quedan?"],n:750,u:"g",tag:"mes",h:["Primer passa 1 kg a grams: 1000 g. Després resta.","Primero pasa 1 kg a gramos: 1000 g. Después resta."],why:["1000 − 250 = 750 g.","1000 − 250 = 750 g."],im:{p:["arros","pes"]}},
+   {q:["Què pesa més: 1 kg de sucre o 1 kg de farina?","¿Qué pesa más: 1 kg de azúcar o 1 kg de harina?"],o:["El sucre","La farina","Pesen igual"],a:2,tag:"inf",why:["Tots dos pesen 1 kg. Pesen igual!","Los dos pesan 1 kg. ¡Pesan igual!"],im:{p:["sucre","farina"]}},
+   {q:["Compres 3 paquets de formatge de 200 g. Quants grams en total?","Compras 3 paquetes de queso de 200 g. ¿Cuántos gramos en total?"],n:600,u:"g",tag:"mult",h:["200 + 200 + 200, o 3 × 200.","200 + 200 + 200, o 3 × 200."],why:["3 × 200 = 600 g.","3 × 200 = 600 g."],im:{p:["formatge"]}}]},
+ {id:"mat5",mod:"mat",lv:3,t:"Temps: quant falta?",ico:"cinema",d:["Calcula durades i hores d'arribada.","Calcula duraciones y horas de llegada."],
+  img:()=>fig(clockSvg(18,40,"18:40")+`<b style="font-size:1.6rem">→ +1 h 30 min →</b>`+clockSvg(20,10,"20:10"),["Dos rellotges. El primer marca les 18:40, quan comença la pel·lícula. Una fletxa diu «més 1 hora i 30 minuts». El segon rellotge marca les 20:10, quan acaba.","Dos relojes. El primero marca las 18:40, cuando empieza la película. Una flecha dice «más 1 hora y 30 minutos». El segundo reloj marca las 20:10, cuando termina."]),
+  qs:[{q:["La pel·lícula comença a les 18:40 i dura 1 h 30 min. A quina hora acaba?","La película empieza a las 18:40 y dura 1 h 30 min. ¿A qué hora termina?"],o:["A les 20:10","A les 19:70","A les 20:30"],a:0,tag:"hora",why:["18:40 + 1 h = 19:40. 19:40 + 30 min = 20:10. Els minuts mai passen de 59!","18:40 + 1 h = 19:40. 19:40 + 30 min = 20:10. ¡Los minutos nunca pasan de 59!"],im:{p:["cinema","pel"]}},
+   {q:["De les 17:45 a les 18:30, quants minuts hi ha?","De las 17:45 a las 18:30, ¿cuántos minutos hay?"],n:45,u:"min",tag:"hora",h:["De 17:45 a 18:00 hi ha 15 min. De 18:00 a 18:30, 30 min.","De 17:45 a 18:00 hay 15 min. De 18:00 a 18:30, 30 min."],why:["15 + 30 = 45 minuts.","15 + 30 = 45 minutos."],im:{html:clockSvg(17,45,"17:45")+clockSvg(18,30,"18:30"),d:["Dos rellotges: un marca les 17:45 i l'altre, les 18:30.","Dos relojes: uno marca las 17:45 y el otro, las 18:30."]}},
+   {q:["Entrenes 3 dies a la setmana, 45 minuts cada dia. Quants minuts en total?","Entrenas 3 días a la semana, 45 minutos cada día. ¿Cuántos minutos en total?"],n:135,u:"min",tag:"mult",h:["45 + 45 + 45, o 3 × 45.","45 + 45 + 45, o 3 × 45."],why:["3 × 45 = 135 minuts (2 h 15 min).","3 × 45 = 135 minutos (2 h 15 min)."],im:{p:["futbol","calendari"]}},
+   {q:["Quantes hores són 180 minuts?","¿Cuántas horas son 180 minutos?"],n:3,u:"h",tag:"hora",h:["Cada hora són 60 minuts. Quantes vegades cap 60 a 180?","Cada hora son 60 minutos. ¿Cuántas veces cabe 60 en 180?"],why:["180 : 60 = 3 hores.","180 : 60 = 3 horas."],im:{p:["rellotge","pensar"]}},
+   {q:["Surts de casa a les 8:35 i arribes a l'escola a les 9:05. Quants minuts tardes?","Sales de casa a las 8:35 y llegas a la escuela a las 9:05. ¿Cuántos minutos tardas?"],n:30,u:"min",tag:"hora",h:["De 8:35 a 9:00 hi ha 25 min. Afegeix-hi 5.","De 8:35 a 9:00 hay 25 min. Añade 5."],why:["25 + 5 = 30 minuts.","25 + 5 = 30 minutos."],im:{p:["casa","escola"]}}]},
+ {id:"mat6",mod:"mat",lv:3,t:"Descomptes i rebaixes",ico:"rebaixes",d:["Percentatges fàcils: 50 %, 25 %, 10 %.","Porcentajes fáciles: 50 %, 25 %, 10 %."],
+  img:()=>fig(`<div class="poster" style="border-color:#a23b72"><h3 style="color:#a23b72">REBAIXES</h3>${row([["sabatilles","40 € → 20 €"],["samarreta","−10 %"],["gorra","12 €"]])}</div>`,["Aparador de botiga amb el cartell REBAIXES. Unes sabatilles que costaven 40 € i ara costen 20 €, una samarreta amb un 10 % de descompte i una gorra de 12 €.","Escaparate de tienda con el cartel REBAJAS. Unas zapatillas que costaban 40 € y ahora cuestan 20 €, una camiseta con un 10 % de descuento y una gorra de 12 €."]),
+  qs:[{q:["Unes sabatilles costen 40 €. Tenen un 50 % de descompte. Quant costen ara?","Unas zapatillas cuestan 40 €. Tienen un 50 % de descuento. ¿Cuánto cuestan ahora?"],n:20,u:"€",tag:"perc",h:["50 % és la meitat.","50 % es la mitad."],why:["La meitat de 40 és 20 €.","La mitad de 40 es 20 €."],im:{p:["sabatilles","rebaixes"]}},
+   {q:["Quant és el 25 % de 20 €?","¿Cuánto es el 25 % de 20 €?"],n:5,u:"€",tag:"perc",h:["25 % és la quarta part: 20 : 4.","25 % es la cuarta parte: 20 : 4."],why:["20 : 4 = 5 €.","20 : 4 = 5 €."],im:{p:["bitllet","pensar"]}},
+   {q:["Una samarreta costa 30 € i té un 10 % de descompte. Quants euros et descompten?","Una camiseta cuesta 30 € y tiene un 10 % de descuento. ¿Cuántos euros te descuentan?"],n:3,u:"€",tag:"perc",h:["10 % és dividir entre 10.","10 % es dividir entre 10."],why:["30 : 10 = 3 €.","30 : 10 = 3 €."],im:{p:["samarreta"]}},
+   {q:["I quant pagues per la samarreta?","¿Y cuánto pagas por la camiseta?"],n:27,u:"€",tag:"resta",h:["Al preu li treus el descompte: 30 − 3.","Al precio le quitas el descuento: 30 − 3."],why:["30 − 3 = 27 €.","30 − 3 = 27 €."],im:{p:["samarreta","pagar"]}},
+   {q:["Per a una gorra de 12 €, què et surt més barat?","Para una gorra de 12 €, ¿qué te sale más barato?"],o:["Un 50 % de descompte","Que et treguin 5 €"],a:0,tag:"inf",why:["El 50 % de 12 € són 6 € de descompte, i 6 és més que 5.","El 50 % de 12 € son 6 € de descuento, y 6 es más que 5."],im:{p:["gorra","pensar"]}}]},
+ /* ─── PONT ─── */
+ {id:"buy",mod:"pon",lv:0,kind:"buy",t:"I tu, com compres?",ico:"carro",d:["Llegim i resolem problemes amb diners. 3 parts.","Leemos y resolvemos problemas con dinero. 3 partes."],
+  img:()=>fig(row(["super","carro","cistell","caixa","diners"]),["Pictogrames de la compra: un supermercat, un carro de la compra, una cistella, un caixer i diners (bitllets i monedes).","Pictogramas de la compra: un supermercado, un carro de la compra, una cesta, un cajero y dinero (billetes y monedas)."])},
+ {id:"pon2",mod:"pon",lv:1,t:"Llegim un tiquet",ico:"ticket",d:["Troba preus i el canvi en un tiquet.","Encuentra precios y el cambio en un tique."],
+  img:()=>fig(`<div class="ticket"><div style="text-align:center"><b>SÚPER BELLVITGE</b><br>12/03 · 18:25</div><hr><div class="r"><span>2 x PA</span><span>2,00</span></div><div class="r"><span>LLET</span><span>0,95</span></div><div class="r"><span>POMES 1 kg</span><span>1,80</span></div><hr><div class="r"><b>TOTAL</b><b>4,75 €</b></div><div class="r"><span>PAGAT</span><span>10,00</span></div><div class="r"><span>CANVI</span><span>5,25</span></div><hr><div style="text-align:center">Gràcies per la visita!</div></div>`,["Tiquet de compra del SÚPER BELLVITGE, del 12 del 3 a les 18:25. Línies: 2 pans, 2,00 €; llet, 0,95 €; pomes 1 quilo, 1,80 €. TOTAL: 4,75 €. Pagat: 10,00 €. Canvi: 5,25 €. Al final diu: Gràcies per la visita!","Tique de compra del SÚPER BELLVITGE, del 12 del 3 a las 18:25. Líneas: 2 panes, 2,00 €; leche, 0,95 €; manzanas 1 kilo, 1,80 €. TOTAL: 4,75 €. Pagado: 10,00 €. Cambio: 5,25 €. Al final dice: ¡Gracias por la visita!"]),
+  qs:[{q:["Quant costa la llet?","¿Cuánto cuesta la leche?"],o:["0,95 €","2,00 €","1,80 €"],a:0,tag:"lect",why:["A la línia LLET hi diu 0,95.","En la línea LECHE pone 0,95."],im:{p:["llet"]}},
+   {q:["Quants pans has comprat?","¿Cuántos panes has comprado?"],n:2,u:"pans",tag:"lect",h:["Mira la primera línia: «2 x PA».","Mira la primera línea: «2 x PA»."],why:["«2 x PA» vol dir 2 pans.","«2 x PA» quiere decir 2 panes."],im:{p:["pa"]}},
+   {q:["Quant has pagat en total?","¿Cuánto has pagado en total?"],n:4.75,u:"€",tag:"lect",h:["Busca la paraula TOTAL.","Busca la palabra TOTAL."],why:["TOTAL: 4,75 €. És la suma: 2,00 + 0,95 + 1,80.","TOTAL: 4,75 €. Es la suma: 2,00 + 0,95 + 1,80."],im:{p:["caixa"]}},
+   {q:["Has pagat amb 10 €. Quant canvi et tornen?","Has pagado con 10 €. ¿Cuánto cambio te devuelven?"],n:5.25,u:"€",tag:"canvi",h:["10,00 − 4,75. També ho pots llegir a la línia CANVI.","10,00 − 4,75. También lo puedes leer en la línea CAMBIO."],why:["10,00 − 4,75 = 5,25 €.","10,00 − 4,75 = 5,25 €."],im:{p:["bitllet","moneda"]}},
+   {q:["Quin dia vas fer la compra?","¿Qué día hiciste la compra?"],o:["El 12/03","El 21/03","El 03/12"],a:0,tag:"lect",why:["A dalt del tiquet hi ha la data: 12/03 (12 de març).","Arriba del tique está la fecha: 12/03 (12 de marzo)."],im:{p:["calendari"]}}]},
+ {id:"pon3",mod:"pon",lv:2,t:"Receptes i quantitats",ico:"batut",d:["Dobla i parteix les quantitats d'una recepta.","Dobla y parte las cantidades de una receta."],
+  img:()=>fig(`<div class="poster" style="border-color:#8a5a00"><h3 style="color:#8a5a00">BATUT DE PLÀTAN · 2 persones</h3>${row([["platan","2"],["llet","400 ml"],["mel","2 cullerades"],["batedora","1 min"]])}</div>`,["Fitxa de recepta: BATUT DE PLÀTAN per a 2 persones. Ingredients en pictogrames: 2 plàtans, 400 mil·lilitres de llet, 2 cullerades de mel. Una batedora: batre 1 minut.","Ficha de receta: BATIDO DE PLÁTANO para 2 personas. Ingredientes en pictogramas: 2 plátanos, 400 mililitros de leche, 2 cucharadas de miel. Una batidora: batir 1 minuto."]),
+  text:["BATUT DE PLÀTAN (per a 2 persones). Ingredients: 2 plàtans, 400 ml de llet i 2 cullerades de mel. Preparació: pela els plàtans, posa-ho tot al got de la batedora i bat-ho durant 1 minut.","BATIDO DE PLÁTANO (para 2 personas). Ingredientes: 2 plátanos, 400 ml de leche y 2 cucharadas de miel. Preparación: pela los plátanos, ponlo todo en el vaso de la batidora y bátelo durante 1 minuto."],
+  qs:[{q:["Si el fas per a 4 persones, quants plàtans necessites?","Si lo haces para 4 personas, ¿cuántos plátanos necesitas?"],n:4,u:"plàtans",tag:"prop",h:["4 persones és el doble de 2 persones.","4 personas es el doble de 2 personas."],why:["El doble de 2 és 4.","El doble de 2 es 4."],im:{p:["platan"]}},
+   {q:["I quanta llet, per a 4 persones?","¿Y cuánta leche, para 4 personas?"],n:800,u:"ml",tag:"prop",h:["El doble de 400.","El doble de 400."],why:["400 + 400 = 800 ml.","400 + 400 = 800 ml."],im:{p:["llet"]}},
+   {q:["Per a 1 sola persona, quanta llet cal?","Para 1 sola persona, ¿cuánta leche hace falta?"],n:200,u:"ml",tag:"prop",h:["1 persona és la meitat de 2.","1 persona es la mitad de 2."],why:["400 : 2 = 200 ml.","400 : 2 = 200 ml."],im:{p:["got"]}},
+   {q:["Quin ingredient és líquid?","¿Qué ingrediente es líquido?"],o:["El plàtan","La llet","Cap"],a:1,tag:"voc",why:["La llet és líquida i es mesura en ml.","La leche es líquida y se mide en ml."],im:{p:["platan","llet","mel"]}},
+   {q:["Quants minuts l'has de batre?","¿Cuántos minutos lo tienes que batir?"],n:1,u:"min",tag:"lect",h:["Busca-ho a la preparació.","Búscalo en la preparación."],why:["«Bat-ho durant 1 minut».","«Bátelo durante 1 minuto»."],im:{p:["batedora"]}}]},
+ {id:"pon4",mod:"pon",lv:3,t:"Horaris del bus",ico:"parada",d:["Llegeix un horari i calcula esperes.","Lee un horario y calcula esperas."],
+  img:()=>fig(`<div class="tt"><div class="h">LÍNIA B5 · Bellvitge → Pl. Espanya</div><div class="times"><span>8:05</span><span>8:25</span><span>8:45</span><span>9:05</span><span>9:25</span></div><div class="small">Durada del trajecte: 25 minuts</div></div>`,["Horari de la parada. Línia B5, de Bellvitge a Plaça Espanya. Sortides: 8:05, 8:25, 8:45, 9:05 i 9:25. A sota diu: durada del trajecte, 25 minuts.","Horario de la parada. Línea B5, de Bellvitge a Plaza España. Salidas: 8:05, 8:25, 8:45, 9:05 y 9:25. Debajo dice: duración del trayecto, 25 minutos."]),
+  qs:[{q:["Arribes a la parada a les 8:30. Quin bus agafes?","Llegas a la parada a las 8:30. ¿Qué bus coges?"],o:["El de les 8:25","El de les 8:45","El de les 9:05"],a:1,tag:"hora",why:["El de les 8:25 ja ha marxat. El següent és el de les 8:45.","El de las 8:25 ya se ha ido. El siguiente es el de las 8:45."],im:{p:["parada","rellotge"]}},
+   {q:["Quants minuts has d'esperar?","¿Cuántos minutos tienes que esperar?"],n:15,u:"min",tag:"hora",h:["De 8:30 a 8:45.","De 8:30 a 8:45."],why:["De 8:30 a 8:45 hi ha 15 minuts.","De 8:30 a 8:45 hay 15 minutos."],im:{p:["esperar"]}},
+   {q:["Si agafes el bus de les 8:45, a quina hora arribes?","Si coges el bus de las 8:45, ¿a qué hora llegas?"],o:["A les 9:10","A les 9:45","A les 8:70"],a:0,tag:"hora",why:["8:45 + 25 min = 9:10 (15 min fins a les 9 i 10 més).","8:45 + 25 min = 9:10 (15 min hasta las 9 y 10 más)."],im:{p:["bus"]}},
+   {q:["Cada quants minuts passa el bus?","¿Cada cuántos minutos pasa el bus?"],n:20,u:"min",tag:"hora",h:["Mira la diferència entre 8:05 i 8:25.","Mira la diferencia entre 8:05 y 8:25."],why:["8:05 → 8:25 → 8:45: cada 20 minuts.","8:05 → 8:25 → 8:45: cada 20 minutos."],im:{p:["horari"]}},
+   {q:["Has d'arribar abans de les 9:00 a Pl. Espanya. Quin és l'últim bus que et va bé?","Tienes que llegar antes de las 9:00 a Pl. España. ¿Cuál es el último bus que te va bien?"],o:["El de les 8:25","El de les 8:45","El de les 8:05"],a:0,tag:"inf",why:["8:25 + 25 min = 8:50: arribes a temps. El de les 8:45 arriba a les 9:10, tard.","8:25 + 25 min = 8:50: llegas a tiempo. El de las 8:45 llega a las 9:10, tarde."],im:{p:["pujar","rellotge"]}}]}
+];
+const ACT=id=>ACTS.find(a=>a.id===id);
+const modActs=m=>ACTS.filter(a=>a.mod===m);
+
+
 /* ═════════ CONTINGUT: PROBLEMES «I TU, COM COMPRES?» ═════════
    Sintaxi: [d:dada] [q:pregunta] [x:número que no cal]. La resta del text també es pot marcar (i seria un error). */
 const PR=[
@@ -308,7 +549,7 @@ const PR=[
   hints:[['Quantes ofertes de 3 llaunes caben a 6 llaunes?','¿Cuántas ofertas de 3 latas caben en 6 latas?'],['Són 2 ofertes: 2 × 2,40. Després, el canvi de 5 €.','Son 2 ofertas: 2 × 2,40. Después, el cambio de 5 €.']],
   errs:{4.8:['Això és el que pagues per les 6 llaunes. Ara falta el canvi: 5 − 4,80.','Esto es lo que pagas por las 6 latas. Ahora falta el cambio: 5 − 4,80.'],2.6:['Has fet 5 − 2,40, però compres 6 llaunes: són 2 ofertes.','Has hecho 5 − 2,40, pero compras 6 latas: son 2 ofertas.']},sol:['6 : 3 = 2 ofertes · 2 × 2,40 € = 4,80 € · 5 € − 4,80 € = 0,20 €','6 : 3 = 2 ofertas · 2 × 2,40 € = 4,80 € · 5 € − 4,80 € = 0,20 €']}
 ];
-const TAG={mult:['Multiplicar preu × unitats','Multiplicar precio × unidades'],resta:['Restar: quant queda','Restar: cuánto queda'],suma:['Sumar preus','Sumar precios'],dec:['Calcular amb cèntims (decimals)','Calcular con céntimos (decimales)'],canvi:['Calcular el canvi','Calcular el cambio'],oferta:['Problemes de dos passos (ofertes)','Problemas de dos pasos (ofertas)'],marca:['Identificar dades i pregunta','Identificar datos y pregunta'],lect:['Trobar informació en un text','Encontrar información en un texto'],voc:['Vocabulari','Vocabulario']};
+const TAG={mult:['Multiplicar preu × unitats','Multiplicar precio × unidades'],resta:['Restar: quant queda','Restar: cuánto queda'],suma:['Sumar preus','Sumar precios'],dec:['Calcular amb cèntims (decimals)','Calcular con céntimos (decimales)'],canvi:['Calcular el canvi','Calcular el cambio'],oferta:['Problemes de dos passos (ofertes)','Problemas de dos pasos (ofertas)'],marca:['Identificar dades i pregunta','Identificar datos y pregunta'],lect:['Trobar informació en un text','Encontrar información en un texto'],voc:['Vocabulari','Vocabulario'],inf:['Fer inferències (llegir entre línies)','Hacer inferencias (leer entre líneas)'],hora:['Llegir l\'hora i calcular temps','Leer la hora y calcular tiempo'],mes:['Mesures (m, cm, g, kg)','Medidas (m, cm, g, kg)'],perc:['Percentatges i descomptes','Porcentajes y descuentos'],prop:['Proporcions (doble i meitat)','Proporciones (doble y mitad)'],op:['Triar l\'operació','Elegir la operación'],propi:['Problemes del professorat','Problemas del profesorado']};
 const TIP={mult:['Quan moltes coses valen igual, multiplica: unitats × preu.','Cuando muchas cosas valen igual, multiplica: unidades × precio.'],resta:['Si gastes, els diners baixen: resta.','Si gastas, el dinero baja: resta.'],suma:['«En total» vol dir sumar-ho tot.','«En total» quiere decir sumarlo todo.'],dec:['Posa les comes una sota l\'altra i comença pels cèntims.','Pon las comas una debajo de otra y empieza por los céntimos.'],canvi:['Canvi = el que pagues − el que costa. Pots comptar endavant: de 6,40 a 7, i de 7 a 10.','Cambio = lo que pagas − lo que cuesta. Puedes contar hacia delante: de 6,40 a 7, y de 7 a 10.'],oferta:['Fes-ho en dos passos i escriu el resultat del primer pas.','Hazlo en dos pasos y apunta el resultado del primer paso.'],marca:['Abans de calcular, busca els números i la frase amb «?».','Antes de calcular, busca los números y la frase con «?».']};
 
 /* Diagnòstic (Part 1) i activitat de Lectura */
@@ -317,19 +558,8 @@ const DIAG=[
  {q:['Tens 5 €. Gastes 2 €. Quant et queda?','Tienes 5 €. Gastas 2 €. ¿Cuánto te queda?'],o:['3 €','7 €','2 €'],a:0,ico:'bitllet'},
  {q:['Un llibre costa 4,50 € i un bolígraf 1,20 €. Quant costen junts?','Un libro cuesta 4,50 € y un bolígrafo 1,20 €. ¿Cuánto cuestan juntos?'],o:['5,70 €','3,30 €','5,50 €'],a:0,ico:'cistell'}
 ];
-const LEC={
- text:'SÚPER BELLVITGE. Obrim de dilluns a dissabte, de 9 a 21 h. El diumenge està tancat. Aquesta setmana, la fruita està a meitat de preu.',
- es:'SÚPER BELLVITGE. Abrimos de lunes a sábado, de 9 a 21 h. El domingo está cerrado. Esta semana, la fruta está a mitad de precio.',
- qs:[
-  {q:['Quin dia està tancat el súper?','¿Qué día está cerrado el súper?'],o:['Dilluns','Dissabte','Diumenge'],a:2,tag:'lect',why:['El text diu: «El diumenge està tancat».','El texto dice: «El domingo está cerrado».']},
-  {q:['A quina hora obre?','¿A qué hora abre?'],o:['A les 9 h','A les 21 h','A les 12 h'],a:0,tag:'lect',why:['«De 9 a 21 h»: obre a les 9 i tanca a les 21.','«De 9 a 21 h»: abre a las 9 y cierra a las 21.']},
-  {q:['Què vol dir «a meitat de preu»?','¿Qué quiere decir «a mitad de precio»?'],o:['Que costa el doble','Que costa la meitat','Que és gratis'],a:1,tag:'voc',why:['Meitat = la part que és la mitat. Si costava 2 €, ara costa 1 €.','Mitad = dividir en dos. Si costaba 2 €, ahora cuesta 1 €.']},
-  {q:['Quina és la idea principal del cartell?','¿Cuál es la idea principal del cartel?'],o:['L\'horari del súper i una oferta','Com es cuina la fruita','On és Bellvitge'],a:0,tag:'lect',why:['El cartell explica quan obre i què està d\'oferta.','El cartel explica cuándo abre y qué está de oferta.']}
- ]};
-
 /* ═════════ DADES DE DEMOSTRACIÓ + PUNT DE CONNEXIÓ AMB EL BACKEND ═════════ */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const ACTN={lec:['El cartell del súper','Notícia breu del barri','Vocabulari: la cuina','Instruccions d\'un taller'],mat:['Sumes i restes amb euros','I tu, com compres?','Mesures: metres i centímetres','Hores i minuts'],pon:['Llegim un tiquet','I tu, com compres?','Horaris del bus','Receptes i quantitats']};
 const GAPS=['Calcular el canvi','Calcular amb cèntims (decimals)','Identificar dades i pregunta','Multiplicar preu × unitats','Trobar informació en un text','Vocabulari'];
 const TOPICS=['quina operació faig','què és el canvi','no entén l\'enunciat','sumar decimals','demana la resposta'];
 function seed(){
@@ -341,10 +571,10 @@ function seed(){
   const lv={lec:clamp(b+(r()<.35?-1:0),1,3),mat:clamp(b,1,3),pon:clamp(b-(r()<.5?1:0),1,3)};
   const lastD=Math.floor(r()*5);const n0=4+Math.floor(r()*4);let sc=3+r()*4;const hist=[];
   for(let k=0;k<n0;k++){const mod=['lec','mat','pon'][Math.floor(r()*3)];sc=clamp(sc+(r()*2.6-.9),1.5,9.8);
-   hist.push({act:ACTN[mod][Math.floor(r()*4)],mod,date:back(lastD+(n0-1-k)*6+Math.floor(r()*2)),score:+sc.toFixed(1),hints:Math.floor(r()*5),errors:Math.floor(r()*5),attempts:3+Math.floor(r()*4),time:360+Math.floor(r()*700),chat:Math.floor(r()*3),lv:lv[mod],probs:3})}
+   const ml=modActs(mod),aa=ml[Math.floor(r()*ml.length)];hist.push({act:aa.t,actId:aa.id,mod,date:back(lastD+(n0-1-k)*6+Math.floor(r()*2)),score:+sc.toFixed(1),hints:Math.floor(r()*5),errors:Math.floor(r()*5),attempts:3+Math.floor(r()*4),time:360+Math.floor(r()*700),chat:Math.floor(r()*3),lv:lv[mod],probs:3})}
   const chat=[];for(let k=0;k<Math.floor(r()*4);k++)chat.push({topic:TOPICS[Math.floor(r()*TOPICS.length)],date:back(lastD+k*4)});
   const gaps=GAPS.filter(()=>r()<.25);
-  return {id:'s'+i,alias:n,group:g,color:cols[i%cols.length],lv,man:{lec:0,mat:0,pon:0},prog:{lec:10+Math.floor(r()*70),mat:10+Math.floor(r()*70),pon:5+Math.floor(r()*60)},hist,chat,gaps,errRow:0,manip:false,obs:null,set:null}});
+  return {id:'s'+i,alias:n,group:g,color:cols[i%cols.length],lv,man:{lec:0,mat:0,pon:0},prog:{lec:10+Math.floor(r()*70),mat:10+Math.floor(r()*70),pon:5+Math.floor(r()*60)},hist,chat,gaps,errRow:0,manip:false,obs:null,set:null,seen:[]}});
  // casos per veure les alertes al prototip
  const f=(a)=>students.find(s=>s.alias===a);
  f('Bilal').hist.slice(-3).forEach(h=>h.hints=7);
@@ -352,8 +582,8 @@ function seed(){
  f('Iker').hist.forEach(h=>h.date=back(daysAgo(h.date)+11));
  f('Erik').hist.forEach(h=>h.date=back(daysAgo(h.date)+9));
  f('Jana').hist.slice(-2).forEach(h=>{h.hints=6;h.chat=4});
- return {v:1,teachers:[{id:'t1',name:'Marta',role:'Tutora UEC-A i UEC-B',groups:['A','B']},{id:'t2',name:'Jordi',role:'Tutor UEC-C i UEC-D',groups:['C','D']}],
-  groups:{A:'UEC-A · Matí',B:'UEC-B · Matí',C:'UEC-C · Tarda',D:'UEC-D · Tarda'},students};
+ return {v:2,teachers:[{id:'t1',name:'Marta',role:'Tutora UEC-A i UEC-B',groups:['A','B'],code:'1234'},{id:'t2',name:'Jordi',role:'Tutor UEC-C i UEC-D',groups:['C','D'],code:'5678'}],
+  groups:{A:'UEC-A · Matí',B:'UEC-B · Matí',C:'UEC-C · Tarda',D:'UEC-D · Tarda'},codes:{A:'SOL4',B:'MAR7',C:'BOSC2',D:'RIU9'},custom:[],students};
 }
 /* ─────────────────────────────────────────────────────────────
    API: TOT passa per aquí. Al prototip es desa a localStorage del navegador.
@@ -365,7 +595,7 @@ function seed(){
      PUT  /api/alumnes/:id/observacio | /nivell | /material
    ───────────────────────────────────────────────────────────── */
 const API={
- load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1)return o}}catch(e){}return null},
+ load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.v===2)return o}}catch(e){}return null},
  save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},
  logSession(s,sess){s.hist.push(sess);s.last=sess.date;this.save()},
  logChat(s,topic){s.chat.push({topic,date:dstr(today)});this.save()},
@@ -380,7 +610,7 @@ let act=null,dragging=false;
 const stu=()=>S.students.find(s=>s.id===ui.sid);
 const app=$('#app');
 function show(html,re,after){app.innerHTML=html;ui.re=re;if(after)after();}
-function go(fn){fn();window.scrollTo(0,0);app.focus({preventScroll:true});}
+function go(fn){fn();setWho();window.scrollTo(0,0);app.focus({preventScroll:true});}
 function live(t){$('#live').textContent='';setTimeout(()=>$('#live').textContent=t,30)}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);live(t);setTimeout(()=>d.remove(),2600)}
 
@@ -391,28 +621,27 @@ function tools(){
  <button class="tb" data-a="voice" aria-pressed="${set.voice}">${ic('spk')} ${L('Veu alta','Voz alta')}</button>
  <button class="tb" data-a="con" aria-pressed="${set.con}">${ic('con')} ${L('Alt contrast','Alto contraste')}</button>
  <button class="tb" data-a="priv">${L('Privacitat','Privacidad')}</button>`;
- $('#vStu').textContent=L('Vista alumnat','Vista alumnado');$('#vTea').textContent=L('Vista professorat','Vista profesorado');
  $('#chatBtn').innerHTML=`${ic('chat')} ${L('Ajuda (xat)','Ayuda (chat)')}`;
 }
 function applySet(rerender=true){
  const r=document.documentElement;r.dataset.fs=set.fs;r.dataset.con=set.con?'1':'0';r.lang=set.lang;
  const s=stu();if(s&&ui.view==='stu'){s.set={...set};API.save()}
- tools();if(rerender&&ui.re)ui.re();if(ui.chatOpen)renderChat();
+ tools();setWho();if(rerender&&ui.re)ui.re();if(ui.chatOpen)renderChat();
 }
 
 /* ═════════ LECTURA EN VEU ALTA (Web Speech API, al navegador, sense servidor) ═════════ */
 let voices=[];const hasTTS='speechSynthesis' in window;
 function loadV(){try{voices=speechSynthesis.getVoices()}catch(e){}}
 if(hasTTS){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
-function say(txt,lang){
- if(!hasTTS){toast(L('Aquest navegador no pot llegir en veu alta.','Este navegador no puede leer en voz alta.'));return}
+function say(txt,lang,onend){
+ if(!hasTTS){toast(L('Aquest navegador no pot llegir en veu alta.','Este navegador no puede leer en voz alta.'));if(onend)setTimeout(onend,3000);return}
  try{speechSynthesis.cancel();const lg=lang||(set.lang==='es'?'es':'ca');const u=new SpeechSynthesisUtterance(txt);
   const v=voices.find(v=>v.lang.toLowerCase().startsWith(lg))||voices.find(v=>v.lang.toLowerCase().startsWith('es'));
-  if(v)u.voice=v;u.lang=lg==='ca'?'ca-ES':'es-ES';u.rate=.88;speechSynthesis.speak(u)}catch(e){}
+  if(v)u.voice=v;u.lang=lg==='ca'?'ca-ES':'es-ES';u.rate=.88;if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)}catch(e){if(onend)onend()}
 }
 document.addEventListener('click',e=>{
  if(!set.voice||ui.view!=='stu')return;
- const el=e.target.closest('[data-say],h1,h2,h3,p,li,label,.opt,.chunk,.fb,.m');
+ if(e.target.closest('[data-a=say],[data-a=vplay]'))return;const el=e.target.closest('[data-say],h1,h2,h3,p,li,label,.opt,.chunk,.fb,.m,figcaption');
  if(!el||el.closest('#tools'))return;
  say(el.dataset.say||el.textContent.trim().replace(/\s+/g,' '),el.dataset.lang);
 },true);
@@ -432,32 +661,134 @@ function privacy(){
 
 /* ═════════ VISTA ALUMNAT ═════════ */
 const av=(s,size=64)=>`<span class="av" style="width:${size}px;height:${size}px;background:${s.color};font-size:${size*.42}px" aria-hidden="true">${esc(s.alias[0])}</span>`;
-function renderLogin(){
- const list=S.students.filter(s=>s.group===ui.grp);
- show(`<div class="hero"><h1>${L('Hola! Qui ets?','¡Hola! ¿Quién eres?')}</h1><p>${L('Tria el teu grup i toca el teu nom.','Elige tu grupo y toca tu nombre.')}</p></div>
- <div class="choose" role="group" aria-label="${L('Grup','Grupo')}" style="margin-bottom:16px">${'ABCD'.split('').map(g=>`<button data-a="grp" data-v="${g}" aria-pressed="${ui.grp===g}">${esc(S.groups[g])}</button>`).join('')}</div>
- <div class="avs">${list.map(s=>`<button class="avb" data-a="login" data-v="${s.id}">${av(s,72)}<span>${esc(s.alias)}</span></button>`).join('')}</div>
- <p class="small mut" style="margin-top:18px">${L('Dades de demostració: 20 alumnes inventats (la UEC en té 54).','Datos de demostración: 20 alumnos inventados (la UEC tiene 54).')}</p>`,renderLogin);
+/* ═════════ PORTADA I ACCÉS ═════════
+   Sense registre: l'alumne escriu el seu nom i el codi del grup. Només veu el seu perfil. */
+const norm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const ncode=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function setWho(){const w=$('#who');
+ if(ui.view==='stu'&&ui.sid){const s=stu();w.innerHTML=`<span>${esc(s.alias)}</span><button data-a="logout">${L('Surt','Salir')}</button>`}
+ else if(ui.view==='tea'&&ui.tid){w.innerHTML=`<span>${esc(teacher().name)}</span><button data-a="tlogout">Tanca la sessió</button>`}
+ else w.innerHTML='';}
+function renderCover(){
+ ui.view='stu';setWho();const pend=ui.pend;
+ show(`<div class="cover"><div><div class="logo">${$('.brand svg').outerHTML}</div>
+ <h1><b>LECTOMAT</b> ESCLAT</h1><p class="tag">${L('Llegir bé per calcular bé. Al teu ritme, sense temps límit.','Leer bien para calcular bien. A tu ritmo, sin tiempo límite.')}</p>
+ <div class="pgrow">${pg('llibre',mn('lec'))}${pg('mates',mn('mat'))}${pg('pont',mn('pon'))}</div>
+ <p class="mut">${L('Activitats amb imatges, vídeos, pictogrames i lectura en veu alta.','Actividades con imágenes, vídeos, pictogramas y lectura en voz alta.')}</p></div>
+ <div class="card pop"><h2>${L('Entra a l\'app','Entra en la app')}</h2>
+ ${pend?`<p>${L(`No trobem <b>${esc(pend.name)}</b> al grup <b>${esc(S.groups[pend.g])}</b>. És la primera vegada que entres?`,`No encontramos a <b>${esc(pend.name)}</b> en el grupo <b>${esc(S.groups[pend.g])}</b>. ¿Es la primera vez que entras?`)}</p>
+  <div class="row"><button class="big pri" data-a="newStu">${L('Sí, és la primera vegada','Sí, es la primera vez')}</button><button class="big" data-a="fixStu">${L('Ho reviso','Lo reviso')}</button></div>`
+ :`<form id="sf" autocomplete="off"><div class="fld"><label for="sn">${L('Com et dius?','¿Cómo te llamas?')}</label><input id="sn" type="text" maxlength="30" value="${esc(ui.lastName||'')}" placeholder="${L('El teu nom','Tu nombre')}"></div>
+ <div class="fld"><label for="sc">${L('Codi del teu grup','Código de tu grupo')}</label><input id="sc" type="text" maxlength="12" autocapitalize="characters" placeholder="${L('Te\'l dona el professorat','Te lo da el profesorado')}"></div>
+ <p id="serr" class="err" role="alert"></p><button class="big pri" type="submit" style="width:100%">${L('Entra','Entra')} →</button></form>
+ <p class="small mut" style="margin-top:10px">${L('No cal correu ni contrasenya. Només veuràs les teves activitats.','No hace falta correo ni contraseña. Solo verás tus actividades.')}</p>`}
+ </div></div>
+ <p style="margin-top:28px;text-align:center"><button class="link" data-a="tAccess">Accés del professorat</button></p>`,renderCover,()=>{
+  const f=$('#sf');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();
+   const name=$('#sn').value.trim(),code=ncode($('#sc').value);ui.lastName=name;
+   if(!name||!code){$('#serr').textContent=L('Escriu el teu nom i el codi del grup.','Escribe tu nombre y el código del grupo.');return}
+   const g=Object.keys(S.codes).find(k=>ncode(S.codes[k])===code);
+   if(!g){$('#serr').textContent=L('Aquest codi de grup no existeix. Revisa\'l o pregunta-ho al teu professorat.','Este código de grupo no existe. Revísalo o pregúntalo a tu profesorado.');return}
+   const s=S.students.find(x=>x.group===g&&norm(x.alias)===norm(name));
+   if(s)return A.login(s.id);
+   ui.pend={name:name.replace(/\s+/g,' ').slice(0,30),g};go(renderCover)})});
 }
+function newStudent(name,g){const cols=['#c2412a','#0d6e78','#3d5a80','#8a5a00','#a23b72','#2f6f3e','#5b4bb7','#9c3d10'];
+ const s={id:'s'+Date.now(),alias:name.charAt(0).toUpperCase()+name.slice(1),group:g,color:cols[S.students.length%cols.length],lv:{lec:1,mat:1,pon:1},man:{lec:0,mat:0,pon:0},prog:{lec:0,mat:0,pon:0},hist:[],chat:[],gaps:[],errRow:0,manip:false,obs:null,set:null,seen:[]};
+ S.students.push(s);API.save();return s;}
+
+/* ═════════ MEDALLES I RATXA ═════════ */
+function streak(s){const days=new Set(s.hist.map(h=>h.date));let n=0,d=0;if(!days.has(back(0)))d=1;while(days.has(back(d))){n++;d++}return n}
+const MEDALS=[
+ {id:'m1',p:'estrella',t:['Primera activitat','Primera actividad'],ok:s=>s.hist.length>=1},
+ {id:'m5',p:'medalla',t:['5 activitats','5 actividades'],ok:s=>s.hist.length>=5},
+ {id:'m10',p:'contenta',t:['10 activitats','10 actividades'],ok:s=>s.hist.length>=10},
+ {id:'r3',p:'foc',t:['Ratxa de 3 dies','Racha de 3 días'],ok:s=>streak(s)>=3},
+ {id:'lec',p:'llibre',t:['Lector/a: 3 lectures','Lector/a: 3 lecturas'],ok:s=>s.hist.filter(h=>h.mod==='lec').length>=3},
+ {id:'mat',p:'calculadora',t:['Calculista: 3 de mates','Calculista: 3 de mates'],ok:s=>s.hist.filter(h=>h.mod==='mat').length>=3},
+ {id:'pon',p:'pont',t:['Constructor/a de ponts','Constructor/a de puentes'],ok:s=>s.hist.filter(h=>h.mod==='pon').length>=3},
+ {id:'top',p:'ok',t:['Un 10 de nota','Un 10 de nota'],ok:s=>s.hist.some(h=>h.score>=10)},
+ {id:'auto',p:'idea',t:['Sense pistes i 8 o més','Sin pistas y 8 o más'],ok:s=>s.hist.some(h=>h.hints===0&&h.score>=8)},
+ {id:'adv',p:'pujar',t:['Nivell avançat','Nivel avanzado'],ok:s=>Object.values(s.lv).some(v=>v>=3)}];
+const earned=s=>MEDALS.filter(m=>m.ok(s)).map(m=>m.id);
+function medalsHtml(s,small){const e=earned(s);return `<div class="meds">${MEDALS.filter(m=>!small||e.includes(m.id)).map(m=>`<div class="med ${e.includes(m.id)?'':'off'}"><img src="picto/${m.p}.png" alt="">${esc(L(...m.t))}${e.includes(m.id)?'':`<span class="sr">(${L('encara no','todavía no')})</span>`}</div>`).join('')||`<span class="mut">${L('Encara cap.','Todavía ninguna.')}</span>`}</div>`}
+function newMedals(s,before){const nw=MEDALS.filter(m=>m.ok(s)&&!before.includes(m.id));return nw.length?`<div class="card pop" style="margin-top:16px;border-color:var(--sun)"><h2>${pg('medalla',false,48)} ${L('Nova medalla!','¡Nueva medalla!')}</h2><div class="meds">${nw.map(m=>`<div class="med"><img src="picto/${m.p}.png" alt="">${esc(L(...m.t))}</div>`).join('')}</div></div>`:''}
+
+/* ═════════ VISTA ALUMNAT ═════════ */
 const lastOf=(s,m)=>[...s.hist].reverse().find(h=>!m||h.mod===m);
+function nextAct(s,m,excl){
+ const lv=s.lv[m];const list=modActs(m);
+ const lastDone=id=>{const h=[...s.hist].reverse().find(x=>x.actId===id);return h?h.date+(h.t||''):''};
+ for(const d of [0,-1,1,-2,2]){const c=list.filter(a=>(a.lv===lv+d||(a.lv===0&&d===0))&&a.id!==excl);if(c.length)return c.sort((a,b)=>lastDone(a.id)<lastDone(b.id)?-1:1)[0]}
+ return list[0];}
 function renderHome(){
- const s=stu();const lh=lastOf(s);
- const sug=lh?(lh.score>=7.5?L(`Vas molt bé! Prova el mòdul ${mn('pon')} per fer un pas més.`,`¡Vas muy bien! Prueba el módulo ${mn('pon')} para dar un paso más.`):lh.score>=5?L('Bona feina. Avui: «I tu, com compres?» per practicar diners.','Buen trabajo. Hoy: «I tu, com compres?» para practicar dinero.'):L('Avui anem a poc a poc: comença per Lectura i fes servir les pistes.','Hoy vamos poco a poco: empieza por Lectura y usa las pistas.')):L('Comença per on vulguis.','Empieza por donde quieras.');
- show(`<div class="row" style="justify-content:space-between"><div class="row">${av(s,64)}<div><h1 style="margin:0">${L('Hola','Hola')}, ${esc(s.alias)}!</h1><p class="mut" style="margin:0">${L('Ves al teu ritme. Aquí no hi ha temps límit.','Ve a tu ritmo. Aquí no hay tiempo límite.')}</p></div></div><button class="link" data-a="logout">${L('No soc jo','No soy yo')}</button></div>
- <div class="folders">${['lec','mat','pon'].map(m=>`<button class="folder f-${m}" data-a="mod" data-v="${m}" aria-label="${mn(m)}. ${L(...MODD[m])}. ${L('Progrés','Progreso')} ${s.prog[m]}%">${ic({lec:'llibre',mat:'calc',pon:'pont'}[m],'')}<span class="fn">${mn(m)}</span><span class="fd">${L(...MODD[m])}</span><span style="margin-top:auto"><span class="plab"><span>${L('Nivell','Nivel')} ${LV(s.lv[m])}</span><span>${s.prog[m]}%</span></span><span class="pbar"><i style="width:${s.prog[m]}%"></i></span></span></button>`).join('')}</div>
- <div class="grid g2"><div class="card">${ic('bulb')} <b>${L('Proposta per avui','Propuesta para hoy')}</b><p>${sug}</p></div>
- <div class="card"><b>${L('La teva última activitat','Tu última actividad')}</b>${lh?`<p>${esc(lh.act)} · ${mn(lh.mod)} · ${ddmm(lh.date)}</p><p class="mut small">${L('Cada intent compta. El que importa és avançar.','Cada intento cuenta. Lo que importa es avanzar.')}</p>`:`<p>${L('Encara cap. Som-hi!','Todavía ninguna. ¡Vamos!')}</p>`}</div></div>`,renderHome);
+ const s=stu();const lh=lastOf(s);const st=streak(s);
+ const rec=['lec','mat','pon'].map(m=>nextAct(s,m));
+ show(`<div class="row" style="justify-content:space-between"><div class="row">${av(s,64)}<div><h1 style="margin:0">${L('Hola','Hola')}, ${esc(s.alias)}!</h1><p class="mut" style="margin:0">${L('Ves al teu ritme. Aquí no hi ha temps límit.','Ve a tu ritmo. Aquí no hay tiempo límite.')}</p></div></div></div>
+ <div class="folders">${['lec','mat','pon'].map(m=>`<button class="folder f-${m}" data-a="mod" data-v="${m}" aria-label="${mn(m)}. ${L(...MODD[m])}. ${L('Nivell','Nivel')} ${LV(s.lv[m])}. ${L('Progrés','Progreso')} ${s.prog[m]}%">${pg({lec:'llibre',mat:'mates',pon:'pont'}[m],false)}<span class="fn">${mn(m)}</span><span class="fd">${L(...MODD[m])}</span><span style="margin-top:auto"><span class="plab"><span>${L('Nivell','Nivel')} ${LV(s.lv[m])}</span><span>${s.prog[m]}%</span></span><span class="pbar"><i style="width:${s.prog[m]}%"></i></span></span></button>`).join('')}</div>
+ <div class="grid g2"><div class="card"><div class="row">${pg('idea',false,48)}<b>${L('Proposta per avui','Propuesta para hoy')}</b></div><p>${L('Segons el teu nivell, et toca:','Según tu nivel, te toca:')}</p><ul>${rec.map(a=>`<li><button class="link" data-a="start" data-v="${a.id}">${esc(a.t)}</button> <span class="small mut">(${mn(a.mod)})</span></li>`).join('')}</ul></div>
+ <div class="card"><div class="streak">${pg('foc',false,56)}<div><b>${st}</b> ${st===1?L('dia seguit','día seguido'):L('dies seguits','días seguidos')}<p class="small mut" style="margin:0">${st?L('Torna demà per mantenir la ratxa!','¡Vuelve mañana para mantener la racha!'):L('Fes una activitat avui per començar una ratxa.','Haz una actividad hoy para empezar una racha.')}</p></div></div>
+ ${lh?`<p class="small" style="margin-top:10px"><b>${L('Última activitat','Última actividad')}:</b> ${esc(lh.act)} · ${ddmm(lh.date)} · ${num(lh.score)}</p>`:''}</div></div>
+ <div class="card" style="margin-top:16px"><h2>${L('Les meves medalles','Mis medallas')}</h2>${medalsHtml(s)}</div>`,renderHome);
 }
 function renderModule(m){
- const s=stu();
- const items=m==='lec'?[{t:'El cartell del súper',d:L('Llegeix un cartell i respon 4 preguntes.','Lee un cartel y responde 4 preguntas.'),a:'startLec',ico:'botiga'},{t:'Notícia breu del barri',lock:1,ico:'llibre'},{t:'Vocabulari: la cuina',lock:1,ico:'llibre'}]
-  :[{t:'I tu, com compres?',d:L('Llegim i resolem problemes amb diners. 3 parts.','Leemos y resolvemos problemas con dinero. 3 partes.'),a:'startBuy',ico:'cistell'},{t:m==='mat'?'Mesures: metres i centímetres':'Llegim un tiquet',lock:1,ico:m==='mat'?'calc':'botiga'},{t:m==='mat'?'Hores i minuts':'Horaris del bus',lock:1,ico:'rellotge'}];
+ const s=stu();const rec=nextAct(s,m);
  const prev=s.hist.filter(h=>h.mod===m).slice(-5);
  show(`<button class="link" data-a="home">← ${L('Les meves carpetes','Mis carpetas')}</button>
  <h1>${mn(m)}</h1><p>${L(...MODD[m])}. ${L('El teu nivell','Tu nivel')}: <b>${LV(s.lv[m])}</b> <span class="lvl" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=s.lv[m]?'on':''}"></i>`).join('')}</span></p>
- <div class="acts">${items.map(it=>`<div class="card actc ${it.lock?'lock':''}"><div class="ai">${ic(it.ico,'')}<div><h3 style="margin:0">${esc(it.t)}</h3><p class="mut small" style="margin:0">${it.lock?L('Aviat','Pronto'):it.d}</p></div></div>${it.lock?`<button disabled>${L('Aviat','Pronto')}</button>`:`<button class="big pri" data-a="${it.a}" data-v="${m}">${L('Comença','Empieza')}</button>`}</div>`).join('')}</div>
+ <div class="acts">${modActs(m).map(a=>`<div class="card actc" ${a.id===rec.id?'style="border-color:var(--sun);border-width:3px"':''}><div class="ai">${pg(a.ico,false)}<div><h3 style="margin:0">${esc(a.t)}</h3><p class="mut small" style="margin:0">${L(...a.d)}</p><p class="small" style="margin:2px 0 0">${a.lv?`${L('Nivell','Nivel')} ${LV(a.lv)}`:L('Tots els nivells','Todos los niveles')} ${a.id===rec.id?`<span class="badge">${L('Recomanada per a tu','Recomendada para ti')}</span>`:''}</p></div></div><button class="big ${a.id===rec.id?'pri':''}" data-a="start" data-v="${a.id}">${L('Comença','Empieza')}</button></div>`).join('')}</div>
  ${prev.length?`<h2 style="margin-top:26px">${L('Les teves últimes activitats','Tus últimas actividades')}</h2><div class="bars">${prev.map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}</div>`:''}`,()=>renderModule(m));
 }
+function startAct(id){const a=ACT(id);if(!a)return;stopAllVids();if(a.kind==='buy')return startBuy(a.mod);startGen(id)}
+
+/* ═════════ MOTOR D'ACTIVITATS (Lectura, Mates i Pont) ═════════ */
+function startGen(id){const a=ACT(id);act={kind:'gen',id,mod:a.mod,step:'intro',i:0,ans:null,inp:'',tries:0,hints:0,fb:null,res:[],t0:Date.now(),chat:0,med0:earned(stu())};go(renderGen)}
+function genHead(a){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0;font-size:1.6rem">${esc(a.t)}</h1><button class="link" data-a="exit">${L('Surt','Salir')}</button></div><p class="mut" style="margin:.2em 0">${mn(a.mod)} · ${a.lv?L('Nivell','Nivel')+' '+LV(a.lv):''}</p>`}
+const fmtU=(v,u)=>u==='€'?eur(v):num(v)+' '+u;
+function renderGen(){
+ const a=ACT(act.id);const s=stu();
+ if(act.step==='intro')return show(`${genHead(a)}${steps(1)}<div class="side"><div>${a.img()}</div><div>${vidBox(a.id,VID[a.id])}<div class="card"><p>${L(...a.d)}</p><p>${a.qs.length} ${L('preguntes. Mira la imatge i el vídeo, i quan vulguis, comença.','preguntas. Mira la imagen y el vídeo y, cuando quieras, empieza.')}</p><button class="big pri" data-a="genGo">${L('Comença','Empieza')} →</button></div></div></div>`,renderGen);
+ if(act.step==='end')return renderGenEnd(a,s);
+ const q=a.qs[act.i],an=act.ans;const isN=q.n!==undefined;
+ const left=`${a.text?`<div class="card pop" style="border-color:var(--m${a.mod});margin-bottom:14px"><p class="stmt" lang="ca" style="margin:0">${esc(a.text[0])}</p>${spkBtn(a.text[0],'ca',L('Escolta el text','Escucha el texto'))}${set.lang==='es'?`<p class="es" lang="es"><b>En castellano:</b> ${esc(a.text[1])}</p>`:''}</div>`:''}${qFig(q.im)}`;
+ let right=`<p class="mut small">${L('Pregunta','Pregunta')} ${act.i+1} ${L('de','de')} ${a.qs.length}</p><h2 lang="ca">${esc(q.q[0])}</h2>${set.lang==='es'?`<p class="es">${esc(q.q[1])}</p>`:''}<div class="row">${spkBtn(q.q[0],'ca')}</div>`;
+ const done=act.fb&&act.fb.done;
+ if(!isN){right+=`<div class="opts">${q.o.map((o,i)=>`<button class="opt ${an===i?(i===q.a?'sel-ok':'sel-ko'):''}" data-a="genOpt" data-v="${i}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div>`}
+ else{right+=`<div class="disp" id="disp" aria-live="polite" aria-label="${L('La teva resposta','Tu respuesta')}">${esc(act.inp||'')}<span class="mut"> ${esc(q.u)}</span></div>
+  <div class="kp">${['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-a="key" data-v="${k}" aria-label="${k==='⌫'?L('Esborra','Borra'):k===','?L('coma','coma'):k}" ${done?'disabled':''}>${k}</button>`).join('')}</div>`}
+ const hints=act.hints&&q.h?`<ul class="hints"><li><b>${L('Pista','Pista')}:</b> ${esc(L(...q.h))}</li></ul>`:'';
+ right+=hints+(act.fb?`<div class="fb ${act.fb.c}" id="fb" tabindex="-1">${act.fb.h}</div>`:'');
+ right+=`<div class="row" style="margin-top:12px">${done?`<button class="big pri" data-a="genNext">${act.i+1<a.qs.length?L('Següent','Siguiente'):L('Veure resultats','Ver resultados')} →</button>`:`${isN?`<button class="big pri" data-a="genNum">${L('Comprova','Comprueba')}</button>`:''}${q.h?`<button data-a="genHint" ${act.hints?'disabled':''}>${pg('idea',false,26)} ${L('Pista','Pista')}</button>`:''}`}<button data-a="chat">${ic('chat')} ${L('Pregunta al xat','Pregunta al chat')}</button></div>`;
+ show(`${genHead(a)}${steps(2)}<div class="side"><div>${left}</div><div class="card">${right}</div></div>`,renderGen);
+}
+function genAnswer(ok,shown){const a=ACT(act.id),q=a.qs[act.i];act.tries++;
+ if(ok){act.fb={c:'ok',done:true,ok:true,h:`<h3>${ic('ok')} ${L('Molt bé!','¡Muy bien!')}</h3><p>${esc(L(...q.why))}</p>`}}
+ else{const max=q.n!==undefined?3:2;
+  if(act.tries>=max)act.fb={c:'inf',done:true,ok:false,h:`<h3>${L('Mirem-ho junts','Mirémoslo juntos')}</h3><p>${esc(L(...q.why))}</p><p>${L('Cada error ens ensenya alguna cosa.','Cada error nos enseña algo.')}</p>`};
+  else act.fb={c:'ko',h:`<h3>${ic('ko')} ${L('Encara no','Todavía no')}${shown?` (${esc(shown)})`:''}</h3><p>${a.text&&q.n===undefined?L('Torna a llegir el text. La resposta hi és.','Vuelve a leer el texto. La respuesta está ahí.'):L('Revisa-ho amb calma. Pots demanar una pista.','Revísalo con calma. Puedes pedir una pista.')}</p>`};}
+ renderGen();focusFb();}
+function genNext(){const a=ACT(act.id),q=a.qs[act.i];
+ act.res.push({ok:!!act.fb.ok,tries:act.tries,hints:act.hints,tag:q.tag});act.i++;act.ans=null;act.inp='';act.tries=0;act.hints=0;act.fb=null;
+ if(act.i>=a.qs.length){act.step='end';saveGen(a)}go(renderGen)}
+function saveGen(a){const s=stu();const R=act.res;
+ const pts=R.reduce((x,r)=>x+(r.ok?Math.max(3,10-4*(r.tries-1)-2*r.hints):0),0);const sc=+(pts/(R.length*10)*10).toFixed(1);act.score=sc;
+ act.prev=s.hist.filter(h=>h.mod===a.mod).slice(-4);
+ R.filter(r=>!r.ok||r.tries>1).forEach(r=>{const g=TAG[r.tag]&&TAG[r.tag][0];if(g&&!s.gaps.includes(g))s.gaps.push(g)});
+ const old=s.lv[a.mod];if(!s.man[a.mod]){if(sc>=8)s.lv[a.mod]=Math.min(3,old+1);else if(sc<5)s.lv[a.mod]=Math.max(1,old-1)}
+ act.lvOld=old;s.prog[a.mod]=Math.min(100,s.prog[a.mod]+Math.round(sc*1.2));
+ const errs=R.reduce((x,r)=>x+r.tries-(r.ok?1:0),0);s.errRow=R.slice(-3).every(r=>!r.ok)?errs:0;
+ API.logSession(s,{act:a.t,actId:a.id,mod:a.mod,date:dstr(today),t:new Date().toTimeString().slice(0,8),score:sc,hints:R.reduce((x,r)=>x+r.hints,0),errors:errs,attempts:R.reduce((x,r)=>x+r.tries,0),time:Math.round((Date.now()-act.t0)/1000),chat:act.chat,lv:a.lv||s.lv[a.mod],probs:R.length});
+}
+function lvChange(s,m,old){const nw=s.lv[m];return nw>old?L(`Puges al nivell ${LV(nw)}!`,`¡Subes al nivel ${LV(nw)}!`):nw<old?L(`Tornem al nivell ${LV(nw)} per agafar força.`,`Volvemos al nivel ${LV(nw)} para coger fuerza.`):L(`Continues al nivell ${LV(nw)}.`,`Sigues en el nivel ${LV(nw)}.`)}
+function nextCard(s,m,curId){const n=nextAct(s,m,curId);
+ return `<div class="card"><h2>${L('Què et proposem','Qué te proponemos')}</h2><p>${lvChange(s,m,act.lvOld)} ${s.man[m]?L('(nivell triat pel teu professorat)','(nivel elegido por tu profesorado)'):''}</p>
+ <div class="actc" style="margin:8px 0 14px"><div class="ai">${pg(n.ico,false,56)}<div><b>${esc(n.t)}</b><br><span class="small mut">${mn(m)} · ${n.lv?L('Nivell','Nivel')+' '+LV(n.lv):L('Tots els nivells','Todos los niveles')}</span></div></div></div>
+ <div class="row"><button class="big pri" data-a="start" data-v="${n.id}">${L('Següent activitat','Siguiente actividad')} →</button><button class="big" data-a="start" data-v="${curId}">${L('Torna-hi','Otra vez')}</button><button class="big" data-a="mod" data-v="${m}">${L('Carpeta','Carpeta')} ${mn(m)}</button></div></div>`}
+function renderGenEnd(a,s){const R=act.res,sc=act.score;const ok=R.filter(r=>r.ok).length;
+ const msg=sc>=8?L('Fantàstic! Ho has fet molt bé.','¡Fantástico! Lo has hecho muy bien.'):sc>=5?L('Bona feina! Vas pel bon camí.','¡Buen trabajo! Vas por buen camino.'):L('Has acabat, i això ja és un pas. Cada error ens ensenya alguna cosa.','Has terminado, y eso ya es un paso. Cada error nos enseña algo.');
+ show(`${genHead(a)}${steps(3)}<div class="grid g2"><div class="card pop"><p class="mut" style="margin:0">${L('La teva puntuació','Tu puntuación')}</p><div class="score">${num(sc)}<span style="font-size:.4em" class="mut"> / 10</span></div><p style="font-size:1.15rem"><b>${msg}</b></p><p class="small mut">${ok} ${L('de','de')} ${R.length} ${L('respostes correctes','respuestas correctas')}</p>
+ <div class="bars">${(act.prev||[]).map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}<div class="br now"><span>${L('Avui','Hoy')}</span><span class="bt"><i style="width:${sc*10}%"></i></span><b>${num(sc)}</b></div></div></div>
+ ${nextCard(s,a.mod,a.id)}</div>${newMedals(s,act.med0)}`,renderGen);}
 
 /* ═════════ ACTIVITAT «I TU, COM COMPRES?» ═════════ */
 function parseSeg(str){
@@ -467,9 +798,10 @@ function parseSeg(str){
  while((m=re.exec(str))){push(str.slice(last,m.index));push(m[2],m[1]);last=re.lastIndex}
  push(str.slice(last));return out;
 }
-const P=id=>PR.find(p=>p.id===id);
+const pool=()=>{const s=stu();return [...PR,...S.custom.filter(c=>!s||c.groups.includes(s.group))]};
+const P=id=>PR.find(p=>p.id===id)||S.custom.find(p=>p.id===id);
 function newAct(mod,list){return{mod,kind:'buy',step:list?'prob':'config',diag:{i:0,ok:0,ans:null},lv:1,used:[],list:list||null,idx:0,res:[],t0:Date.now(),chat:0,saved:false,repeat:!!list,lvMsg:''}}
-function startBuy(mod){act=newAct(mod);go(renderAct)}
+function startBuy(){act=newAct('pon');act.med0=earned(stu());go(renderAct)}
 function steps(n){const t=[L('Part 1 · Prepara\'t','Parte 1 · Prepárate'),L('Part 2 · Resol','Parte 2 · Resuelve'),L('Part 3 · Revisa','Parte 3 · Revisa')];return `<ol class="steps" aria-label="${L('Parts de l\'activitat','Partes de la actividad')}">${t.map((x,i)=>`<li class="${i+1===n?'on':i+1<n?'done':''}" ${i+1===n?'aria-current="step"':''}>${i+1<n?'✓ ':''}${x}</li>`).join('')}</ol>`}
 function actHead(n){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0;font-size:1.6rem">I tu, com compres?</h1><button class="link" data-a="exit">${L('Surt','Salir')}</button></div><p class="mut" style="margin:.2em 0">${L('Llegim i resolem problemes amb diners','Leemos y resolvemos problemas con dinero')}</p>${steps(n)}`}
 function renderAct(){
@@ -480,10 +812,10 @@ function renderAct(){
   <h3 style="margin-top:18px">${L('Idioma de les instruccions','Idioma de las instrucciones')}</h3><div class="choose" role="group"><button data-a="lang" data-v="ca" aria-pressed="${set.lang==='ca'}">Català</button><button data-a="lang" data-v="es" aria-pressed="${set.lang==='es'}">Castellano</button></div>
   <p class="mut" style="margin-top:14px">${L('Els problemes estan en català. Si tries castellà, veuràs una ajuda traduïda a sota.','Los problemas están en catalán. Si eliges castellano, verás una ayuda traducida debajo.')}</p>
   <p>${L('Ara faràs 3 preguntes curtes. No compten per a la nota: serveixen per saber per on començar.','Ahora harás 3 preguntas cortas. No cuentan para la nota: sirven para saber por dónde empezar.')}</p>
-  <button class="big pri" data-a="diagGo">${L('Continua','Continúa')} →</button></div>`,renderAct);
+  <button class="big pri" data-a="diagGo">${L('Continua','Continúa')} →</button></div><div class="grid g2" style="margin-top:16px"><div>${ACT('buy').img()}</div><div>${vidBox('buy',VID.buy)}</div></div>`,renderAct);
  if(st==='diag'){const d=DIAG[act.diag.i];const an=act.diag.ans;
   return show(`${actHead(1)}<div class="card pop"><p class="mut small">${L('Pregunta','Pregunta')} ${act.diag.i+1} ${L('de','de')} 3</p>
-  <div class="row">${ic(d.ico,'ico')}<h2 style="margin:0" data-lang="ca">${d.q[0]}</h2></div>${set.lang==='es'?`<p class="es" data-lang="es">${d.q[1]}</p>`:''}
+  <div class="row">${pg(d.ico,false,64)}<h2 style="margin:0;flex:1 1 220px" data-lang="ca">${d.q[0]}</h2></div>${set.lang==='es'?`<p class="es" data-lang="es">${d.q[1]}</p>`:''}
   <div class="row" style="margin-top:6px">${spkBtn(d.q[0],'ca')}${set.lang==='es'?spkBtn(d.q[1],'es','Escucha en castellano'):''}</div>
   <div class="opts">${d.o.map((o,i)=>`<button class="opt ${an!==null?(i===d.a?'sel-ok':i===an?'sel-ko':''):''}" data-a="diagAns" data-v="${i}" ${an!==null?'disabled':''}>${o}</button>`).join('')}</div>
   ${an!==null?`<div class="fb ${an===d.a?'ok':'inf'}" id="fb"><b>${an===d.a?L('Molt bé!','¡Muy bien!'):L('Cap problema. Ja ho treballarem.','No pasa nada. Ya lo trabajaremos.')}</b></div><p style="margin-top:12px"><button class="big pri" data-a="diagNext">${L('Següent','Siguiente')} →</button></p>`:''}</div>`,renderAct,()=>{if(an!==null)$('[data-a=diagNext]').focus()});}
@@ -498,7 +830,7 @@ function renderAct(){
 }
 function pick(){
  if(act.repeat)return act.list[act.idx];
- for(const d of [0,-1,1,-2,2]){const c=PR.find(q=>q.lv===act.lv+d&&!act.used.includes(q.id));if(c)return c.id}
+ const pl=pool();for(const d of [0,-1,1,-2,2]){const c=pl.filter(q=>q.lv===act.lv+d&&!act.used.includes(q.id));if(c.length)return c[Math.floor(Math.random()*c.length)].id}return pl[0].id
 }
 function loadProb(){
  const id=pick();act.used.push(id);
@@ -506,11 +838,12 @@ function loadProb(){
 }
 const nProbs=()=>act.repeat?act.list.length:3;
 function renderProb(){
- const a=act.p,p=P(a.id);const lvNow=act.repeat?p.lv:act.lv;
+ const a=act.p,p=P(a.id);const lvNow=act.repeat?p.lv:act.lv;const U=p.unit||'€';
  const maxH=p.hints.length;
  const stmt=a.segs.map((g,i)=>g.c?`<button class="chunk ${a.marks[i]||''} ${p.lv===1&&g.k==='d'&&a.phase==='mark'?'hn':''}" data-a="mark" data-v="${i}" aria-pressed="${!!a.marks[i]}" ${a.phase!=='mark'?'disabled style="opacity:1;cursor:default"':''} aria-label="${esc(g.t)}${a.marks[i]==='d'?', '+L('marcat com a dada','marcado como dato'):a.marks[i]==='q'?', '+L('marcat com a pregunta','marcado como pregunta'):''}">${esc(g.t)}</button>`:esc(g.t)).join('');
  const plain=a.segs.map(g=>g.t).join('');
- const pics=`<div class="pics" aria-hidden="true">${p.ico.map(([n,c,lab])=>`<div class="pic"><div class="ps">${Array.from({length:c},()=>ic(n,'')).join('')}</div><b>${esc(lab)}</b></div>`).join('')}</div>`;
+ const pdesc=p.picDesc||p.ico.map(([n,c,lab])=>`${c>1?c+' × ':''}${pw(n)}${lab?' ('+lab+')':''}`).join('; ');
+ const pics=p.ico.length?fig(`<div class="pics" style="margin:0">${p.ico.map(([n,c,lab])=>`<div class="pic"><div class="ps">${Array.from({length:c},()=>pg(n,false,c>2?46:64)).join('')}</div><b>${esc(lab)}</b></div>`).join('')}</div>`,[(p.picDesc?'':'Pictogrames: ')+pdesc+'.',(p.picDesc?'':'Pictogramas: ')+pdesc+'.']):'';
  let right='';
  if(a.phase==='mark'){
   right=`<h2>${L('Pas 1: marca abans de calcular','Paso 1: marca antes de calcular')}</h2>
@@ -520,8 +853,8 @@ function renderProb(){
   <button class="big pri" data-a="markCheck">${L('Ja ho tinc marcat','Ya lo tengo marcado')}</button>`;
  }else{
   right=`<h2>${L('Pas 2: calcula i respon','Paso 2: calcula y responde')}</h2>
-  <div class="tabs" role="tablist"><button role="tab" data-a="am" data-v="kb" aria-selected="${a.am==='kb'}">${L('Teclat','Teclado')}</button><button role="tab" data-a="am" data-v="mo" aria-selected="${a.am==='mo'}">${L('Monedes i bitllets','Monedas y billetes')}</button></div>
-  ${a.am==='kb'?`<div class="disp" id="disp" aria-live="polite" aria-label="${L('La teva resposta','Tu respuesta')}">${esc(a.inp||'')}<span class="mut"> €</span></div>
+  ${U==='€'?`<div class="tabs" role="tablist"><button role="tab" data-a="am" data-v="kb" aria-selected="${a.am==='kb'}">${L('Teclat','Teclado')}</button><button role="tab" data-a="am" data-v="mo" aria-selected="${a.am==='mo'}">${L('Monedes i bitllets','Monedas y billetes')}</button></div>`:''}
+  ${a.am==='kb'||U!=='€'?`<div class="disp" id="disp" aria-live="polite" aria-label="${L('La teva resposta','Tu respuesta')}">${esc(a.inp||'')}<span class="mut"> ${esc(U)}</span></div>
   <div class="kp">${['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-a="key" data-v="${k}" aria-label="${k==='⌫'?L('Esborra','Borra'):k===','?L('coma','coma'):k}" ${a.done?'disabled':''}>${k}</button>`).join('')}</div>`
   :`<p class="small">${L('Arrossega (o toca) les monedes i els bitllets fins a la safata. Per treure\'n un, toca\'l a la safata.','Arrastra (o toca) las monedas y billetes hasta la bandeja. Para quitar uno, tócalo en la bandeja.')}</p>
   <div class="coins">${COINS.map(c=>piece(c,'coin',a.done)).join('')}</div>
@@ -536,8 +869,8 @@ function renderProb(){
  <div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${L('Problema','Problema')} ${act.idx+1} ${L('de','de')} ${nProbs()}</b><span>${L('Nivell','Nivel')} <b>${LV(lvNow)}</b> <span class="lvl" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=lvNow?'on':''}"></i>`).join('')}</span></span></div>
  ${act.lvMsg&&act.idx>0&&!a.tries&&a.phase==='mark'?`<p class="chip okc" style="margin-bottom:10px">${act.lvMsg}</p>`:''}
  <div class="side"><div class="card pop">${pics}<p class="stmt" lang="ca">${stmt}</p>
- <div class="row">${spkBtn(plain,'ca',L('Escolta el problema','Escucha el problema'))}${set.lang==='es'?spkBtn(p.es,'es','Escúchalo en castellano'):''}</div>
- ${set.lang==='es'?`<p class="es" lang="es"><b>En castellano:</b> ${esc(p.es)}</p>`:''}${hints}</div>
+ <div class="row">${spkBtn(plain,'ca',L('Escolta el problema','Escucha el problema'))}${set.lang==='es'&&p.es?spkBtn(p.es,'es','Escúchalo en castellano'):''}</div>
+ ${set.lang==='es'&&p.es?`<p class="es" lang="es"><b>En castellano:</b> ${esc(p.es)}</p>`:''}${hints}</div>
  <div class="card">${right}${fb}</div></div>`,renderAct,()=>{if(a.am==='mo'&&a.phase==='solve'){updTray();bindDrag()}});
 }
 const COINS=[{v:.05,k:'cu'},{v:.1},{v:.2},{v:.5},{v:1,k:'bi'},{v:2,k:'bi'},{v:5,b:1},{v:10,b:1},{v:20,b:1}];
@@ -580,16 +913,16 @@ function markCheck(){
 function focusFb(){const f=$('#fb');if(f){f.focus({preventScroll:false});live(f.textContent)}}
 function answer(){
  const a=act.p,p=P(a.id);
- const v=a.am==='kb'?(a.inp?parseFloat(a.inp.replace(',','.')):NaN):(a.tray.length?trayTotal():NaN);
+ const U=p.unit||'€';const v=a.am==='kb'||U!=='€'?(a.inp?parseFloat(a.inp.replace(',','.')):NaN):(a.tray.length?trayTotal():NaN);
  if(isNaN(v)){a.fb={c:'inf',h:`<p>${a.am==='kb'?L('Escriu un número amb el teclat.','Escribe un número con el teclado.'):L('Posa monedes o bitllets a la safata.','Pon monedas o billetes en la bandeja.')}</p>`};renderProb();focusFb();return}
  a.tries++;
  if(c100(v)===c100(p.ans)){a.ok=true;a.done=true;
-  a.fb={c:'ok',h:`<h3>${ic('ok')} ${L('Correcte!','¡Correcto!')} ${eur(p.ans)}</h3><p>${L(...p.sol)}</p><p>${a.tries===1&&!a.hints?L('A la primera i sense pistes. Genial!','A la primera y sin pistas. ¡Genial!'):L('Ho has aconseguit. La constància funciona!','Lo has conseguido. ¡La constancia funciona!')}</p>`};
+  a.fb={c:'ok',h:`<h3>${ic('ok')} ${L('Correcte!','¡Correcto!')} ${fmtU(p.ans,U)}</h3><p>${L(...p.sol)}</p><p>${a.tries===1&&!a.hints?L('A la primera i sense pistes. Genial!','A la primera y sin pistas. ¡Genial!'):L('Ho has aconseguit. La constància funciona!','Lo has conseguido. ¡La constancia funciona!')}</p>`};
  }else{a.wrong.push(v);
   const k=Object.keys(p.errs).find(x=>c100(+x)===c100(v));
   const why=k?L(...p.errs[k]):v>p.ans?(p.tags.includes('canvi')?L('És massa gran. El canvi sempre és més petit que el bitllet. Has restat?','Es demasiado grande. El cambio siempre es menor que el billete. ¿Has restado?'):L('És una mica massa gran. Revisa l\'operació.','Es un poco demasiado grande. Revisa la operación.')):L('És massa petit. Has fet servir totes les dades?','Es demasiado pequeño. ¿Has usado todos los datos?');
   if(a.tries>=3){a.done=true;a.fb={c:'inf',h:`<h3>${L('Mirem-ho junts','Mirémoslo juntos')}</h3><p>${why}</p><p><b>${L('Solució pas a pas','Solución paso a paso')}:</b> ${L(...p.sol)}</p><p>${L('Cada error ens ensenya alguna cosa. Al final podràs repetir aquest problema.','Cada error nos enseña algo. Al final podrás repetir este problema.')}</p>`};}
-  else a.fb={c:'ko',h:`<h3>${ic('ko')} ${L('Encara no','Todavía no')} (${eur(v)})</h3><p>${why}</p><p>${L('Ho tornem a provar? També pots demanar una pista.','¿Lo volvemos a intentar? También puedes pedir una pista.')}</p>`};
+  else a.fb={c:'ko',h:`<h3>${ic('ko')} ${L('Encara no','Todavía no')} (${fmtU(v,U)})</h3><p>${why}</p><p>${L('Ho tornem a provar? També pots demanar una pista.','¿Lo volvemos a intentar? También puedes pedir una pista.')}</p>`};
  }
  renderProb();focusFb();
 }
@@ -608,21 +941,20 @@ function saveSession(){
  if(act.saved)return;act.saved=true;const s=stu();const R=act.res;
  const tot=R.reduce((x,r)=>x+r.pts,0),score=+(tot/(R.length*10)*10).toFixed(1);act.score=score;
  let row=0,maxRow=s.errRow||0;R.forEach(r=>{const e=r.tries-(r.ok?1:0);row=e>=2?row+e:0;maxRow=Math.max(row,r.ok&&r.tries===1?0:maxRow)});
- const failedTags=[...new Set(R.filter(r=>!r.ok||r.tries>1).flatMap(r=>P(r.id).tags))];
+ const failedTags=[...new Set(R.filter(r=>!r.ok||r.tries>1).flatMap(r=>(P(r.id)||{tags:[]}).tags))];
  if(R.some(r=>r.markErr))failedTags.push('marca');act.gapTags=failedTags;
  failedTags.forEach(t=>{const g=TAG[t][0];if(!s.gaps.includes(g))s.gaps.push(g)});
- if(!act.repeat&&!s.man[act.mod])s.lv[act.mod]=act.lv;
+ act.lvOld=s.lv[act.mod];if(!act.repeat&&!s.man[act.mod])s.lv[act.mod]=act.lv;
  s.prog[act.mod]=Math.min(100,s.prog[act.mod]+Math.round(score*1.2));
  s.errRow=R.every(r=>!r.ok)?R.reduce((x,r)=>x+r.tries,0):(R[R.length-1].ok?0:maxRow);
  act.prev=s.hist.filter(h=>h.mod===act.mod).slice(-4);
- API.logSession(s,{act:'I tu, com compres?'+(act.repeat?' (repàs)':''),mod:act.mod,date:dstr(today),score,hints:R.reduce((x,r)=>x+r.hints,0),errors:R.reduce((x,r)=>x+r.tries-(r.ok?1:0),0),attempts:R.reduce((x,r)=>x+r.tries,0),time:Math.round((Date.now()-act.t0)/1000),chat:act.chat,lv:act.lv,probs:R.length,detail:R});
+ API.logSession(s,{act:'I tu, com compres?'+(act.repeat?' (repàs)':''),actId:'buy',mod:act.mod,date:dstr(today),t:new Date().toTimeString().slice(0,8),score,hints:R.reduce((x,r)=>x+r.hints,0),errors:R.reduce((x,r)=>x+r.tries-(r.ok?1:0),0),attempts:R.reduce((x,r)=>x+r.tries,0),time:Math.round((Date.now()-act.t0)/1000),chat:act.chat,lv:act.lv,probs:R.length,detail:R});
 }
 function renderRes(){
  const s=stu(),R=act.res,sc=act.score;
  const msg=sc>=8?L('Fantàstic! Ho has fet molt bé.','¡Fantástico! Lo has hecho muy bien.'):sc>=5?L('Bona feina! Vas pel bon camí.','¡Buen trabajo! Vas por buen camino.'):L('Has acabat l\'activitat, i això ja és un pas. Cada error ens ensenya alguna cosa.','Has acabado la actividad, y eso ya es un paso. Cada error nos enseña algo.');
  const failed=R.filter(r=>!r.ok||r.tries>1);
  const tips=(act.gapTags||[]).filter(t=>TIP[t]).slice(0,3);
- const next=sc>=8?(act.lv>=3?L(`Següent: prova el mòdul ${mn('pon')} — «Llegim un tiquet» (aviat).`,`Siguiente: prueba el módulo ${mn('pon')} — «Llegim un tiquet» (pronto).`):L(`Següent: torna-hi al nivell ${LV(Math.min(3,act.lv))}. Estàs a punt de pujar!`,`Siguiente: vuelve al nivel ${LV(Math.min(3,act.lv))}. ¡Estás a punto de subir!`)):sc>=5?L('Següent: repeteix els problemes fallats i després torna a fer l\'activitat.','Siguiente: repite los problemas fallados y después vuelve a hacer la actividad.'):L('Següent: practica a classe amb monedes de veritat i torna-hi al nivell bàsic.','Siguiente: practica en clase con monedas de verdad y vuelve al nivel básico.');
  const prev=act.prev||[];
  show(`${actHead(3)}
  <div class="grid g2"><div class="card pop"><p class="mut" style="margin:0">${L('La teva puntuació','Tu puntuación')}</p><div class="score">${num(sc)}<span style="font-size:.4em" class="mut"> / 10</span></div><p style="font-size:1.15rem"><b>${msg}</b></p>
@@ -632,34 +964,10 @@ function renderRes(){
  <div class="bars">${prev.map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}<div class="br now"><span>${L('Avui','Hoy')}</span><span class="bt"><i style="width:${sc*10}%"></i></span><b>${num(sc)}</b></div></div>
  ${prev.length?`<p style="margin-top:10px">${sc>prev[prev.length-1].score?L('Has millorat respecte a l\'última vegada!','¡Has mejorado respecto a la última vez!'):L('Cada dia és diferent. El que compta és seguir.','Cada día es diferente. Lo que cuenta es seguir.')}</p>`:''}</div></div>
  <div class="card" style="margin-top:16px"><h2>${L('Revisa els teus problemes','Revisa tus problemas')}</h2>
- <div class="acts">${R.map((r,i)=>{const p=P(r.id);return `<div style="border-bottom:1.5px solid var(--line);padding-bottom:10px"><div style="display:flex;gap:8px;align-items:flex-start">${ic(r.ok&&r.tries===1?'ok':'ko')}<b>${i+1}. ${esc(p.segs?'' :'')}${esc(p.ca.replace(/\[(?:d|q|x):([^\]]+)\]/g,'$1'))}</b></div>
- <p class="small" style="margin:.3em 0 0 2em">${r.wrong.length?L('Les teves respostes: ','Tus respuestas: ')+r.wrong.map(eur).join(', ')+' · ':''}${L('Solució','Solución')}: <b>${L(...p.sol)}</b>${r.hints?` · ${r.hints} ${r.hints===1?L('pista','pista'):L('pistes','pistas')}`:''}</p></div>`}).join('')}</div></div>
+ <div class="acts">${R.map((r,i)=>{const p=P(r.id);return `<div style="border-bottom:1.5px solid var(--line);padding-bottom:10px"><div style="display:flex;gap:8px;align-items:flex-start">${ic(r.ok&&r.tries===1?'ok':'ko')}<b>${i+1}. ${esc(p.ca.replace(/\[(?:d|q|x):([^\]]+)\]/g,'$1'))}</b></div>
+ <p class="small" style="margin:.3em 0 0 2em">${r.wrong.length?L('Les teves respostes: ','Tus respuestas: ')+r.wrong.map(w=>fmtU(w,p.unit||'€')).join(', ')+' · ':''}${L('Solució','Solución')}: <b>${L(...p.sol)}</b>${r.hints?` · ${r.hints} ${r.hints===1?L('pista','pista'):L('pistes','pistas')}`:''}</p></div>`}).join('')}</div></div>
  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>${L('Consells per a la pròxima','Consejos para la próxima')}</h2>${tips.length?`<ul>${tips.map(t=>`<li>${L(...TIP[t])}</li>`).join('')}</ul>`:`<p>${L('Continua així: llegeix, marca i calcula.','Sigue así: lee, marca y calcula.')}</p>`}</div>
- <div class="card"><h2>${L('Què et proposem','Qué te proponemos')}</h2><p>${next}</p><div class="row"><button class="big pri2" data-a="startBuy" data-v="${act.mod}">${L('Torna a fer l\'activitat','Vuelve a hacer la actividad')}</button><button class="big" data-a="home">${L('Les meves carpetes','Mis carpetas')}</button></div></div></div>`,renderAct);
-}
-
-/* ═════════ ACTIVITAT DE LECTURA (curta) ═════════ */
-function startLec(){act={kind:'lec',mod:'lec',i:0,ans:null,tries:0,res:[],t0:Date.now(),chat:0};go(renderLec)}
-function renderLec(){
- const s=stu();
- if(act.i>=LEC.qs.length){
-  const ok=act.res.filter(r=>r.ok).length,sc=+(act.res.reduce((x,r)=>x+(r.ok?(r.tries===1?10:6):0),0)/LEC.qs.length/10*10).toFixed(1);
-  if(!act.saved){act.saved=true;const prev=s.hist.filter(h=>h.mod==='lec').slice(-4);act.prev=prev;s.prog.lec=Math.min(100,s.prog.lec+Math.round(sc));
-   act.res.filter(r=>!r.ok||r.tries>1).forEach(r=>{const g=TAG[r.tag][0];if(!s.gaps.includes(g))s.gaps.push(g)});
-   API.logSession(s,{act:'El cartell del súper',mod:'lec',date:dstr(today),score:sc,hints:0,errors:act.res.reduce((x,r)=>x+r.tries-(r.ok?1:0),0),attempts:act.res.reduce((x,r)=>x+r.tries,0),time:Math.round((Date.now()-act.t0)/1000),chat:act.chat,lv:s.lv.lec,probs:LEC.qs.length});act.score=sc}
-  return show(`<button class="link" data-a="mod" data-v="lec">← Lectura</button><div class="card pop"><h1>${L('Has acabat!','¡Has terminado!')}</h1><div class="score">${num(act.score)}<span style="font-size:.4em" class="mut"> / 10</span></div><p>${ok} ${L('de','de')} ${LEC.qs.length} ${L('respostes correctes','respuestas correctas')}.</p>
-  <div class="bars">${act.prev.map(h=>`<div class="br"><span>${ddmm(h.date)} · ${esc(h.act)}</span><span class="bt"><i style="width:${h.score*10}%"></i></span><b>${num(h.score)}</b></div>`).join('')}<div class="br now"><span>${L('Avui','Hoy')}</span><span class="bt"><i style="width:${act.score*10}%"></i></span><b>${num(act.score)}</b></div></div>
-  <p style="margin-top:12px">${act.score>=7?L('Ara prova el mòdul Pont: llegir bé t\'ajuda a calcular bé.','Ahora prueba el módulo Puente: leer bien te ayuda a calcular bien.'):L('Consell: llegeix el text dues vegades i busca les paraules de la pregunta.','Consejo: lee el texto dos veces y busca las palabras de la pregunta.')}</p>
-  <div class="row"><button class="big pri" data-a="startLec">${L('Torna-hi','Otra vez')}</button><button class="big" data-a="mod" data-v="pon">${L('Anar a Pont','Ir a Puente')}</button></div></div>`,renderLec);
- }
- const q=LEC.qs[act.i],an=act.ans;
- show(`<div class="row" style="justify-content:space-between"><h1 style="margin:0;font-size:1.6rem">El cartell del súper</h1><button class="link" data-a="mod" data-v="lec">${L('Surt','Salir')}</button></div>
- <p class="mut">${L('Pregunta','Pregunta')} ${act.i+1} ${L('de','de')} ${LEC.qs.length}</p>
- <div class="side"><div class="card pop" style="border-color:var(--mlec)"><div class="row">${ic('botiga','')}<p class="stmt" lang="ca" style="margin:0;flex:1 1 240px">${esc(LEC.text)}</p></div>${spkBtn(LEC.text,'ca',L('Escolta el cartell','Escucha el cartel'))}${set.lang==='es'?`<p class="es" lang="es"><b>En castellano:</b> ${esc(LEC.es)}</p>`:''}</div>
- <div class="card"><h2 lang="ca">${q.q[0]}</h2>${set.lang==='es'?`<p class="es">${q.q[1]}</p>`:''}
- <div class="opts">${q.o.map((o,i)=>`<button class="opt ${an===i?(i===q.a?'sel-ok':'sel-ko'):''}" data-a="lecAns" data-v="${i}" ${an===q.a?'disabled':''}>${esc(o)}</button>`).join('')}</div>
- ${an!==null?`<div class="fb ${an===q.a?'ok':'ko'}" id="fb" tabindex="-1"><h3>${an===q.a?L('Molt bé!','¡Muy bien!'):L('Ho tornem a provar?','¿Lo volvemos a intentar?')}</h3><p>${an===q.a||act.tries>=2?L(...q.why):L('Torna a llegir el cartell. La resposta hi és.','Vuelve a leer el cartel. La respuesta está ahí.')}</p></div>${an===q.a||act.tries>=2?`<p style="margin-top:12px"><button class="big pri" data-a="lecNext">${L('Següent','Siguiente')} →</button></p>`:''}`:''}
- <p style="margin-top:12px"><button data-a="chat">${ic('chat')} ${L('Pregunta al xat','Pregunta al chat')}</button></p></div></div>`,renderLec);
+ ${nextCard(s,'pon','buy')}</div>${newMedals(s,act.med0||[])}`,renderAct);
 }
 
 /* ═════════ XATBOT DE SUPORT ═════════
@@ -728,19 +1036,80 @@ function alerts(s){
 }
 const lvb=n=>`<span class="lv lv${n}" title="${['','Bàsic','Mitjà','Avançat'][n]}">${['','B','M','A'][n]}</span>`;
 function renderTLogin(){
- show(`<h1>Accés del professorat</h1><p>Aquest accés és diferent del de l'alumnat. Cada docent només veu els seus grups.</p>
- <div class="card" style="max-width:520px"><form id="tf"><p><b>Qui ets?</b></p><div class="choose" role="radiogroup">${S.teachers.map((t,i)=>`<label class="card" style="padding:10px 14px;display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="t" value="${t.id}" ${i===0?'checked':''} style="width:22px;height:22px"> <span><b>${esc(t.name)}</b><br><span class="small mut">${esc(t.role)}</span></span></label>`).join('')}</div>
- <p style="margin-top:14px"><label for="pin"><b>PIN</b></label><br><input type="password" id="pin" inputmode="numeric" autocomplete="off" value="" style="width:10em"> <span class="small mut">Demostració: 1234</span></p>
- <p id="perr" class="small" style="color:var(--ko)" role="alert"></p><button class="big pri" type="submit">Entra</button></form>
- <p class="small mut" style="margin-top:12px">En producció: inici de sessió amb el compte del centre (SSO) i rols al servidor, no un PIN al navegador.</p></div>`,renderTLogin,()=>{
-  $('#tf').addEventListener('submit',e=>{e.preventDefault();if($('#pin').value.trim()!=='1234'){$('#perr').textContent='PIN incorrecte. Al prototip és 1234.';return}
-   ui.tid=e.target.t.value;ui.tgrp='all';ui.ttab='grup';ui.fid=null;go(renderTeacher)})});
+ ui.view='tea';setWho();
+ show(`<button class="link" data-a="cover">← Portada</button><h1>Accés del professorat</h1>
+ <div class="card" style="max-width:460px"><form id="tf" autocomplete="off"><div class="fld"><label for="pin">Codi del professorat</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="12"></div>
+ <p id="perr" class="err" role="alert"></p><button class="big pri" type="submit" style="width:100%">Entra</button></form></div>`,renderTLogin,()=>{
+  $('#pin').focus();
+  $('#tf').addEventListener('submit',e=>{e.preventDefault();
+   if(ui.lockUntil&&Date.now()<ui.lockUntil){$('#perr').textContent='Massa intents. Espera uns segons.';return}
+   const t=S.teachers.find(x=>x.code===$('#pin').value.trim());
+   if(!t){ui.fails=(ui.fails||0)+1;if(ui.fails>=5){ui.lockUntil=Date.now()+30000;ui.fails=0}$('#perr').textContent='Codi incorrecte.';$('#pin').value='';return}
+   ui.fails=0;ui.tid=t.id;ui.tgrp='all';ui.ttab='grup';ui.fid=null;ui.rep=false;go(renderTeacher)})});
 }
-function tTabs(){return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" role="tablist" style="margin:0;max-width:440px;flex:1">${[['grup','Panell de grup'],['guia','Guia d\'ús']].map(([k,t])=>`<button role="tab" data-a="ttab" data-v="${k}" aria-selected="${ui.ttab===k&&!ui.fid}">${t}</button>`).join('')}</div><span class="small">${esc(teacher().name)} · <button class="link" data-a="tlogout">Tanca la sessió</button></span></div>`}
+function tTabs(){return `<div class="row noprint" style="margin-bottom:12px"><div class="tabs" role="tablist" style="margin:0;max-width:640px;flex:1">${[['grup','Panell de grup'],['probs','Els meus problemes'],['guia','Guia d\'ús']].map(([k,t])=>`<button role="tab" data-a="ttab" data-v="${k}" aria-selected="${ui.ttab===k&&!ui.fid}">${t}</button>`).join('')}</div></div>`}
+function codesCard(t){return `<div class="card" style="margin-top:16px"><h2>Codis d'accés dels teus grups</h2><p class="small mut">L'alumnat entra escrivint el seu nom i aquest codi. Si el nom no hi és, l'app el dona d'alta al grup la primera vegada.</p><div class="row">${t.groups.map(g=>`<span class="chip" style="font-size:1rem">${esc(S.groups[g])}: <b style="font-family:Lexend,sans-serif;letter-spacing:.08em">${esc(S.codes[g])}</b></span>`).join('')}</div></div>`}
+
+/* Problemes creats pel professorat: entren a «I tu, com compres?» (carpeta Pont) dels seus grups */
+const UNITS=['€','cm','m','g','kg','ml','min','h','unitats'];
+function buildCustom(f){
+ const text=f.text.trim().replace(/\s+/g,' ');const err=[];
+ const datas=f.dades.split('\n').map(x=>x.trim()).filter(Boolean),extra=f.extra.split('\n').map(x=>x.trim()).filter(Boolean),qq=f.preg.trim();
+ if(!text)err.push('Escriu l\'enunciat.');if(!datas.length)err.push('Indica almenys una dada.');if(!qq)err.push('Indica la pregunta.');
+ [...datas,...extra,qq].filter(Boolean).forEach(fr=>{if(!text.includes(fr))err.push(`«${fr}» no apareix exactament a l'enunciat.`)});
+ const ans=parseFloat(String(f.ans).replace(',','.'));if(isNaN(ans))err.push('La resposta ha de ser un número.');
+ if(err.length)return {err};
+ let mk=text;const put=(fr,k)=>{const i=mk.indexOf(fr);if(i>=0)mk=mk.slice(0,i)+`[${k}:${fr}]`+mk.slice(i+fr.length)};
+ put(qq,'q');datas.forEach(d=>put(d,'d'));extra.forEach(d=>put(d,'x'));
+ const hints=[f.h1,f.h2].map(x=>x.trim()).filter(Boolean).map(x=>[x,x]);if(!hints.length)hints.push(['Busca les dades i pensa quina operació cal.','Busca los datos y piensa qué operación hace falta.']);
+ return {p:{id:'c'+Date.now(),custom:1,by:ui.tid,groups:f.groups,lv:+f.lv,tags:['propi'],ca:mk,es:'',unit:f.unit,ans,ico:f.pic?[[f.pic,Math.max(1,Math.min(6,+f.cnt||1)),f.lab||'']]:[],picDesc:f.desc.trim(),hints,errs:{},sol:[f.sol.trim()||`${num(ans)} ${f.unit}`,f.sol.trim()||`${num(ans)} ${f.unit}`]}}}
+function renderProbs(){
+ const t=teacher();const mine=S.custom.filter(c=>c.by===t.id);const keys=Object.keys(PW).sort();
+ show(`${tTabs()}<h1>Els meus problemes</h1><p>Crea problemes propis per a l'activitat <b>«I tu, com compres?»</b> (carpeta <b>Pont</b>). L'alumnat dels grups que triïs els trobarà barrejats amb els altres, al seu nivell, i haurà de marcar les dades i la pregunta abans de calcular.</p>
+ <div class="side"><div class="card"><h2>Nou problema</h2><form id="pf">
+ <div class="fld"><label for="p-text">Enunciat (en català)</label><textarea id="p-text" placeholder="Compres 4 llibretes a 1,50 € cada una. Quant pagues?"></textarea></div>
+ <div class="fld"><label for="p-d">Dades que cal fer servir (una per línia, copiades exactament de l'enunciat)</label><textarea id="p-d" style="min-height:70px" placeholder="4 llibretes&#10;1,50 €"></textarea></div>
+ <div class="fld"><label for="p-q">La pregunta (copiada exactament)</label><input type="text" id="p-q" placeholder="Quant pagues?"></div>
+ <div class="fld"><label for="p-x">Dades que sobren, per despistar (opcional, una per línia)</label><textarea id="p-x" style="min-height:50px"></textarea></div>
+ <div class="grid g2"><div class="fld"><label for="p-a">Resposta correcta</label><input type="text" id="p-a" inputmode="decimal" placeholder="6"></div><div class="fld"><label for="p-u">Unitat</label><select id="p-u">${UNITS.map(u=>`<option>${u}</option>`).join('')}</select></div></div>
+ <div class="grid g2"><div class="fld"><label for="p-l">Nivell</label><select id="p-l"><option value="1">Bàsic</option><option value="2">Mitjà</option><option value="3">Avançat</option></select></div>
+ <div class="fld"><span style="font-weight:700">Grups</span><div class="row">${t.groups.map(g=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="pg" value="${g}" checked style="width:22px;height:22px"> ${esc(S.groups[g])}</label>`).join('')}</div></div></div>
+ <div class="fld"><label for="p-h1">Pista 1 (opcional)</label><input type="text" id="p-h1"></div><div class="fld"><label for="p-h2">Pista 2 (opcional)</label><input type="text" id="p-h2"></div>
+ <div class="fld"><label for="p-s">Solució pas a pas</label><input type="text" id="p-s" placeholder="4 × 1,50 € = 6 €"></div>
+ <div class="grid g2"><div class="fld"><label for="p-p">Pictograma (ARASAAC)</label><select id="p-p"><option value="">— Cap —</option>${keys.map(k=>`<option value="${k}">${esc(PW[k][0])}</option>`).join('')}</select></div><div class="fld"><label for="p-c">Quantes vegades es repeteix</label><input type="text" id="p-c" inputmode="numeric" value="1"></div></div>
+ <div class="fld"><label for="p-lab">Etiqueta sota el pictograma (opcional)</label><input type="text" id="p-lab" placeholder="1,50 €"></div>
+ <div class="fld"><label for="p-desc">Descripció de la imatge (per a persones cegues; es llegeix en veu alta)</label><textarea id="p-desc" style="min-height:60px" placeholder="Quatre llibretes; cada una costa 1,50 €."></textarea></div>
+ <p id="pfe" class="err" role="alert"></p><button class="big pri" type="submit">Desa el problema</button></form></div>
+ <div class="card"><h2>Problemes desats (${mine.length})</h2>${mine.length?mine.map(c=>`<div style="border-bottom:1.5px solid var(--line);padding:10px 0"><p style="margin:0 0 4px"><b>${esc(c.ca.replace(/\[(?:d|q|x):([^\]]+)\]/g,'$1'))}</b></p><p class="small mut" style="margin:0">Resposta: ${esc(fmtU(c.ans,c.unit))} · Nivell ${['','bàsic','mitjà','avançat'][c.lv]} · ${c.groups.map(g=>esc(S.groups[g])).join(', ')}</p><button class="link" data-a="delProb" data-v="${c.id}">Esborra</button></div>`).join(''):'<p class="mut">Encara no n\'has creat cap.</p>'}
+ <h3 style="margin-top:16px">Com funciona</h3><ol class="small"><li>Escriu l'enunciat com el llegirà l'alumne.</li><li>Copia les dades i la pregunta tal com surten: l'app les marcarà en groc i blau per corregir el pas 1.</li><li>Si la unitat és €, l'alumne també podrà respondre amb monedes i bitllets.</li><li>La descripció de la imatge apareix sota el pictograma i es pot escoltar.</li></ol></div></div>`,renderProbs,()=>{
+  $('#p-p').addEventListener('change',e=>{const d=$('#p-desc');if(!d.value&&e.target.value)d.value='Pictograma: '+PW[e.target.value][0]+'.'});
+  $('#pf').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value;
+   const groups=$$('input[name=pg]:checked').map(x=>x.value);
+   const r=buildCustom({text:v('p-text'),dades:v('p-d'),preg:v('p-q'),extra:v('p-x'),ans:v('p-a'),unit:v('p-u'),lv:v('p-l'),h1:v('p-h1'),h2:v('p-h2'),sol:v('p-s'),pic:v('p-p'),cnt:v('p-c'),lab:v('p-lab'),desc:v('p-desc'),groups});
+   if(!groups.length)r.err=[...(r.err||[]),'Tria almenys un grup.'];
+   if(r.err&&r.err.length){$('#pfe').innerHTML=r.err.map(esc).join('<br>');return}
+   S.custom.push(r.p);API.save();toast('Problema desat. Ja el poden trobar a «I tu, com compres?».');renderProbs()})});
+}
+
+/* Informe imprimible de l'alumne */
+function renderReport(){
+ const s=S.students.find(x=>x.id===ui.fid);const H=s.hist;const o=s.obs||{it:{},com:''};
+ const avg=H.length?H.reduce((x,h)=>x+h.score,0)/H.length:0;
+ show(`<div class="row noprint" style="margin-bottom:12px"><button class="link" data-a="repBack">← Torna a la fitxa</button><button class="big pri" data-a="print">Imprimeix o desa en PDF</button></div>
+ <div class="report"><div class="row" style="justify-content:space-between"><div><h1>Informe de seguiment · ${esc(s.alias)}</h1><p>${esc(S.groups[s.group])} · Data: ${ddmm(dstr(today))}/${today.getFullYear()} · Docent: ${esc(teacher().name)}</p></div><div style="width:70px">${$('.brand svg').outerHTML}</div></div>
+ <div class="kpis"><div class="kpi"><span class="small mut">Activitats</span><b>${H.length}</b></div><div class="kpi"><span class="small mut">Nota mitjana</span><b>${num(+avg.toFixed(1))}</b></div><div class="kpi"><span class="small mut">Ratxa actual</span><b>${streak(s)} dies</b></div>${['lec','mat','pon'].map(m=>`<div class="kpi"><span class="small mut">Nivell ${MOD[m][0]}</span><b style="font-size:1.3rem">${['','Bàsic','Mitjà','Avançat'][s.lv[m]]}</b></div>`).join('')}</div>
+ <div class="card"><h2>Evolució de la nota</h2><svg id="chart" class="chart" role="img" aria-label="Gràfic d'evolució de les notes"></svg><p class="small"><span style="color:var(--mlec)">●</span> Lectura &nbsp; <span style="color:var(--mmat)">●</span> Mates &nbsp; <span style="color:var(--mpon)">●</span> Pont</p></div>
+ <div class="grid g2"><div class="card"><h2>Llacunes detectades</h2>${s.gaps.length?`<ul>${s.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'<p>Cap.</p>'}</div><div class="card"><h2>Medalles</h2>${medalsHtml(s,true)}</div></div>
+ <div class="card"><h2>Pauta d'observació</h2><table class="obs"><thead><tr><th>Indicador</th><th>Valoració</th></tr></thead><tbody>${OBS.map((t,i)=>`<tr><td>${esc(t)}</td><td>${{a:'Assolit',p:'En procés',r:'Pendent de reforçar'}[o.it[i]]||'—'}</td></tr>`).join('')}</tbody></table>${o.com?`<p><b>Comentaris:</b> ${esc(o.com)}</p>`:''}</div>
+ <div class="card"><h2>Registre d'activitats</h2><table style="font-size:.85rem"><thead><tr><th>Data</th><th>Activitat</th><th>Mòdul</th><th>Nota</th><th>Errors</th><th>Pistes</th><th>Temps</th></tr></thead><tbody>${[...H].reverse().map(h=>`<tr><td>${ddmm(h.date)}</td><td>${esc(h.act)}</td><td>${MOD[h.mod][0]}</td><td><b>${num(h.score)}</b></td><td>${h.errors}</td><td>${h.hints}</td><td>${Math.round(h.time/60)} min</td></tr>`).join('')}</tbody></table></div>
+ <p class="small mut">Informe orientatiu generat per LECTOMAT ESCLAT. Complementa'l amb l'observació a l'aula i la tutoria. Document confidencial.</p></div>`,renderReport,()=>{const ch=$('#chart');drawChart(ch,H)});
+}
 function renderTeacher(){
  if(!ui.tid)return renderTLogin();
+ if(ui.fid&&ui.rep)return renderReport();
  if(ui.fid)return renderFitxa();
  if(ui.ttab==='guia')return renderGuide();
+ if(ui.ttab==='probs')return renderProbs();
  const t=teacher();const gs=t.groups;const list=S.students.filter(s=>gs.includes(s.group)&&(ui.tgrp==='all'||s.group===ui.tgrp));
  const withA=list.filter(s=>alerts(s).length).length;
  const rec=list.flatMap(s=>s.hist.filter(h=>daysAgo(h.date)<=14));const avg=rec.length?rec.reduce((x,h)=>x+h.score,0)/rec.length:0;
@@ -749,11 +1118,11 @@ function renderTeacher(){
  show(`${tTabs()}<h1>${withA} alumnes necessiten una mirada avui</h1><p class="mut">Grups de ${esc(t.name)}: ${gs.map(g=>esc(S.groups[g])).join(' i ')}. Els altres grups són d'altres docents i no els veus.</p>
  <div class="choose" role="group" aria-label="Filtra per grup">${[['all','Tots els meus grups'],...gs.map(g=>[g,S.groups[g]])].map(([k,n])=>`<button data-a="tgrp" data-v="${k}" aria-pressed="${ui.tgrp===k}">${esc(n)}</button>`).join('')}</div>
  <div class="kpis"><div class="kpi"><span class="small mut">Alumnes</span><b>${list.length}</b></div><div class="kpi al"><span class="small mut">Amb alertes</span><b>${withA}</b></div><div class="kpi"><span class="small mut">Nota mitjana (14 dies)</span><b>${num(+avg.toFixed(1))}</b></div><div class="kpi"><span class="small mut">Consultes al xat (7 dies)</span><b>${chats}</b></div></div>
- <div class="card" style="padding:8px 12px"><table class="stack"><thead><tr><th>Alumne</th><th>Lectura</th><th>Mates</th><th>Pont</th><th>Progrés</th><th>Alertes</th><th>Última activitat</th></tr></thead>
+ <div class="card" style="padding:8px 12px"><table class="stack"><thead><tr><th>Alumne</th><th>Lectura</th><th>Mates</th><th>Pont</th><th>Progrés</th><th>Ratxa</th><th>Alertes</th><th>Última activitat</th></tr></thead>
  <tbody>${list.sort((a,b)=>alerts(b).length-alerts(a).length).map(s=>{const al=alerts(s);const pr=Math.round((s.prog.lec+s.prog.mat+s.prog.pon)/3);const ld=lastD(s);
   return `<tr><td><button class="link" style="display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:inherit;font-weight:700" data-a="fitxa" data-v="${s.id}">${av(s,34)} ${esc(s.alias)} <span class="small mut">${s.group}</span></button></td><td>${lvb(s.lv.lec)}${s.man.lec?' ✎':''}</td><td>${lvb(s.lv.mat)}${s.man.mat?' ✎':''}</td><td>${lvb(s.lv.pon)}${s.man.pon?' ✎':''}</td>
-  <td><span class="pbar dk" style="display:inline-block;width:80px;vertical-align:middle"><i style="width:${pr}%"></i></span> ${pr}%</td><td>${al.length?al.map(x=>`<span class="chip al">${esc(x)}</span>`).join(' '):'<span class="chip okc">Cap</span>'}${s.manip?' <span class="chip">Material manipulatiu</span>':''}</td><td>${ld===null?'—':ld===0?'Avui':`Fa ${ld} dies`}</td></tr>`}).join('')}</tbody></table></div>
- <p class="small mut">B = bàsic · M = mitjà · A = avançat · ✎ = nivell fixat pel docent. Toca un nom per obrir la fitxa.</p>`,renderTeacher);
+  <td><span class="pbar dk" style="display:inline-block;width:80px;vertical-align:middle"><i style="width:${pr}%"></i></span> ${pr}%</td><td>${streak(s)} d · ${earned(s).length} 🏅</td><td>${al.length?al.map(x=>`<span class="chip al">${esc(x)}</span>`).join(' '):'<span class="chip okc">Cap</span>'}${s.manip?' <span class="chip">Material manipulatiu</span>':''}</td><td>${ld===null?'—':ld===0?'Avui':`Fa ${ld} dies`}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="small mut">B = bàsic · M = mitjà · A = avançat · ✎ = nivell fixat pel docent. Toca un nom per obrir la fitxa.</p>${codesCard(t)}`,renderTeacher);
 }
 const OBS=['Identifica les dades i la pregunta','Tria l\'operació adequada','Calcula amb euros i cèntims','Comprèn textos breus (idea principal)','Fa servir els suports amb autonomia','Persevera i revisa els errors'];
 function renderFitxa(){
@@ -762,13 +1131,14 @@ function renderFitxa(){
  const hints=H.reduce((x,h)=>x+h.hints,0),errs=H.reduce((x,h)=>x+h.errors,0),tm=H.length?H.reduce((x,h)=>x+h.time,0)/H.length:0;
  const topics={};s.chat.forEach(c=>topics[c.topic]=(topics[c.topic]||0)+1);
  const o=s.obs||{it:{},com:''};
- show(`${tTabs()}<button class="link" data-a="tback">← Panell de grup</button>
+ show(`${tTabs()}<div class="row" style="justify-content:space-between"><button class="link" data-a="tback">← Panell de grup</button><button class="big pri" data-a="report">Informe imprimible</button></div>
  <div class="row" style="margin:6px 0 4px">${av(s,64)}<div><h1 style="margin:0">${esc(s.alias)}</h1><p class="mut" style="margin:0">${esc(S.groups[s.group])} · ${H.length} activitats registrades</p></div></div>
  <p>${al.length?al.map(x=>`<span class="chip al">${esc(x)}</span>`).join(' '):'<span class="chip okc">Sense alertes</span>'}</p>
  <div class="kpis"><div class="kpi"><span class="small mut">Encert mitjà</span><b>${Math.round(avg*10)}%</b></div><div class="kpi"><span class="small mut">Intents per activitat</span><b>${num(+att.toFixed(1))}</b></div><div class="kpi"><span class="small mut">Errors totals</span><b>${errs}</b></div><div class="kpi ${al.includes('Moltes pistes utilitzades')?'al':''}"><span class="small mut">Pistes usades</span><b>${hints}</b></div><div class="kpi"><span class="small mut">Consultes al xat</span><b>${s.chat.length}</b></div><div class="kpi"><span class="small mut">Temps mitjà</span><b>${Math.round(tm/60)} min</b></div></div>
  <div class="side"><div class="card"><h2>Evolució de la nota</h2><svg id="chart" class="chart" role="img" aria-label="Gràfic d'evolució de les notes de ${esc(s.alias)}"></svg>
  <p class="small"><span style="color:var(--mlec)">●</span> Lectura &nbsp; <span style="color:var(--mmat)">●</span> Mates &nbsp; <span style="color:var(--mpon)">●</span> Pont</p></div>
  <div class="card"><h2>Llacunes detectades</h2>${s.gaps.length?`<ul>${s.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'<p>Cap de moment.</p>'}
+ <h3>Medalles i ratxa</h3><p>Ratxa: <b>${streak(s)} dies</b></p>${medalsHtml(s,true)}
  <h3>Temes del xat</h3>${Object.keys(topics).length?`<p>${Object.entries(topics).map(([k,v])=>`<span class="chip">${esc(k)} · ${v}</span>`).join(' ')}</p>`:'<p class="mut">Sense consultes.</p>'}
  <p class="small mut">Orientatiu: complementa-ho amb l'observació a l'aula i la tutoria.</p></div></div>
  <div class="card" style="margin-top:16px;padding:8px 12px"><h2 style="margin:8px 0">Registre d'activitats</h2><div class="scroll"><table style="min-width:640px;font-size:.9rem"><thead><tr><th>Data</th><th>Activitat</th><th>Mòdul</th><th>Nota</th><th>Intents</th><th>Errors</th><th>Pistes</th><th>Xat</th><th>Temps</th></tr></thead><tbody>
@@ -799,55 +1169,57 @@ function renderGuide(){
  const embed=`<iframe src="https://EL-TEU-DOMINI/lectomat-esclat/"\n        title="LECTOMAT ESCLAT"\n        width="100%" height="820"\n        style="border:0;border-radius:12px;max-width:1200px"\n        allow="autoplay"\n        loading="lazy"></iframe>`;
  show(`${tTabs()}<div class="guide"><h1>Guia d'ús en 5 minuts</h1><p>Per consultar els resultats quan vulguis, sense haver de coincidir amb ningú de l'equip.</p>
  <div class="grid g2">
- <div class="card"><h2>1. Com treballa l'alumne</h2><ol><li>Tria el seu nom (sense dades personals).</li><li>Entra a una carpeta: <b>Lectura</b>, <b>Mates</b> o <b>Pont</b>.</li><li>A «I tu, com compres?»: tria lletra i idioma i fa 3 preguntes que fixen el nivell.</li><li>A cada problema, <b>primer marca</b> dades (groc) i pregunta (blau). Després respon amb teclat o monedes.</li><li>Té fins a 3 pistes i el xat. El nivell puja o baixa sol.</li><li>Al final veu la nota, revisa errors i pot repetir els fallats.</li></ol>
+ <div class="card"><h2>1. Com treballa l'alumne</h2><ol><li>A la portada escriu el seu nom i el <b>codi del grup</b> (el tens al panell). Sense correu ni contrasenya; només veu el seu perfil.</li><li>Entra a una carpeta: <b>Lectura</b>, <b>Mates</b> o <b>Pont</b>. Cada activitat té imatge i vídeo amb descripció escrita (es pot escoltar) i pictogrames ARASAAC.</li><li>En acabar, l'app ajusta el nivell i proposa la <b>següent activitat</b> de la mateixa carpeta.</li><li>A «I tu, com compres?» (Pont): tria lletra i idioma i fa 3 preguntes que fixen el nivell.</li><li>A cada problema, <b>primer marca</b> dades (groc) i pregunta (blau). Després respon amb teclat o monedes.</li><li>Té fins a 3 pistes i el xat. El nivell puja o baixa sol.</li><li>Al final veu la nota, revisa errors i pot repetir els fallats.</li></ol>
  <div class="shot" aria-hidden="true"><span>Lletra A A A</span><span>CA / ES</span><span>Veu alta</span><span>Alt contrast</span></div><p class="small mut">Els ajustos són sempre a la barra de dalt.</p></div>
  <div class="card"><h2>2. Llegir el panell de grup</h2><ol><li>A dalt, quants alumnes tenen alertes. La llista s'ordena per alertes.</li><li><span class="chip al">Moltes pistes utilitzades</span> més d'1,4 pistes per problema a les 3 últimes activitats.</li><li><span class="chip al">Molts errors seguits</span> 3 o més respostes fallades seguides.</li><li><span class="chip al">Inactiu</span> 7 dies o més sense entrar.</li><li>Toca un nom per obrir la fitxa.</li></ol></div>
- <div class="card"><h2>3. La fitxa de l'alumne</h2><ol><li>Gràfic d'evolució: cada punt és una activitat (color = mòdul).</li><li>Encerts, intents, pistes, xat i temps: és el <b>procés</b>, no només la nota.</li><li>Llacunes: temes on falla sovint.</li><li>Omple la <b>pauta d'observació</b> (Assolit / En procés / Pendent de reforçar) i desa.</li></ol></div>
- <div class="card"><h2>4. Decidir tu</h2><ol><li>Pots fixar el nivell de cada mòdul. L'alumne ho veurà en començar.</li><li>Marca «material manipulatiu» si cal treballar amb monedes de veritat a l'aula.</li><li>L'app proposa; la decisió pedagògica és teva.</li></ol></div>
+ <div class="card"><h2>3. La fitxa de l'alumne</h2><ol><li>Gràfic d'evolució: cada punt és una activitat (color = mòdul).</li><li>Encerts, intents, pistes, xat i temps: és el <b>procés</b>, no només la nota.</li><li>Llacunes: temes on falla sovint.</li><li>Omple la <b>pauta d'observació</b> (Assolit / En procés / Pendent de reforçar) i desa.</li><li>«Informe imprimible»: un full net per imprimir o desar en PDF (reunions, famílies).</li></ol></div>
+ <div class="card"><h2>4. Decidir tu</h2><ol><li>Pots fixar el nivell de cada mòdul. L'alumne ho veurà en començar.</li><li>Marca «material manipulatiu» si cal treballar amb monedes de veritat a l'aula.</li><li>A «Els meus problemes» pots crear problemes propis per als teus grups.</li><li>L'app proposa; la decisió pedagògica és teva.</li></ol></div>
  </div>
  <div class="card" style="margin-top:16px"><h2>Seguretat i confidencialitat</h2><div class="grid g2"><div><h3>En aquest prototip</h3><ul><li>Només àlies o nom de pila. Cap dada sensible.</li><li>Tot es desa al navegador (localStorage). No s'envia res a cap servidor.</li><li>El xat funciona amb regles locals: no hi ha cap IA externa connectada.</li><li>Cada docent només veu els seus grups (Marta: A i B; Jordi: C i D).</li></ul><button data-a="reset">Restableix les dades de demostració</button></div>
  <div><h3>Què caldria en producció</h3><ul><li><b>RGPD i LOPDGDD</b>: consentiment informat de les famílies (menors de 14-16 anys), registre d'activitats de tractament i avaluació d'impacte (AIPD).</li><li><b>Allotjament a la UE</b> (servidor del Departament o proveïdor amb contracte d'encarregat de tractament).</li><li><b>Xifratge</b> HTTPS/TLS en trànsit i xifratge de la base de dades en repòs.</li><li><b>Rols al servidor</b>: alumne (només les seves dades), docent (els seus grups), coordinació. Inici de sessió amb el compte del centre (SSO).</li><li><b>IA</b>: proxy del centre amb el prompt de sistema segur, sense guardar converses senceres, filtre de continguts i avís al tutor si hi ha malestar.</li><li>Conservació limitada (curs escolar) i dret d'accés, rectificació i supressió.</li></ul></div></div></div>
- <div class="card" style="margin-top:16px"><h2>Incrustar l'app en una web (iframe)</h2><p>Penja <code>index.html</code> a qualsevol allotjament estàtic (per exemple GitHub Pages o el servidor del centre) i enganxa aquest codi:</p><pre id="emb">${esc(embed)}</pre><button data-a="copyEmb">Copia el codi</button>
+ <div class="card" style="margin-top:16px"><h2>Incrustar l'app en una web (iframe)</h2><p>Penja la carpeta (<code>index.html</code> i <code>picto/</code>) a qualsevol allotjament estàtic (per exemple GitHub Pages o el servidor del centre) i enganxa aquest codi:</p><pre id="emb">${esc(embed)}</pre><button data-a="copyEmb">Copia el codi</button>
  <h3 style="margin-top:16px">On es connecta el backend</h3><p>Al codi, l'objecte <code>API</code> concentra totes les lectures i escriptures (sessions, xat, observacions). Només cal canviar el cos d'aquelles funcions per crides al servidor. El xat té <code>askAI()</code> i <code>SYSTEM_PROMPT</code> preparats.</p></div></div>`,renderTeacher);
 }
 
 /* ═════════ ACCIONS (delegació d'esdeveniments) ═════════ */
 const A={
- view:v=>{ui.view=v;$('#vStu').setAttribute('aria-selected',v==='stu');$('#vTea').setAttribute('aria-selected',v==='tea');try{speechSynthesis.cancel()}catch(e){}
-  closeChatSilently();$('#chatBtn').hidden=!(v==='stu'&&ui.sid);
-  if(v==='stu'){const s=stu();if(s&&s.set)set={...set,...s.set};applySet(false);go(ui.sid?(act?(act.kind==='lec'?renderLec:renderAct):renderHome):renderLogin)}
-  else{set.lang='ca';applySet(false);go(renderTeacher)}},
+ cover:()=>{ui.pend=null;ui.tid=null;ui.fid=null;go(renderCover)},tAccess:()=>{closeChatSilently();$('#chatBtn').hidden=true;go(renderTLogin)},
+ newStu:()=>{const p=ui.pend;ui.pend=null;const s=newStudent(p.name,p.g);A.login(s.id)},fixStu:()=>{ui.pend=null;go(renderCover)},
  fs:v=>{set.fs=+v;applySet()},lang:v=>{set.lang=v;applySet()},voice:()=>{set.voice=!set.voice;applySet(false);toast(set.voice?L('Veu alta activada: toca un text per escoltar-lo.','Voz alta activada: toca un texto para escucharlo.'):L('Veu alta desactivada.','Voz alta desactivada.'))},
  con:()=>{set.con=!set.con;applySet(false)},priv:privacy,privok:()=>{try{localStorage.setItem(KEY+'-priv','1')}catch(e){}closeModal()},
  say:(v,b)=>say(v,b.dataset.l||undefined),
- grp:v=>{ui.grp=v;renderLogin()},
- login:v=>{ui.sid=v;const s=stu();set=s.set?{...set,...s.set}:{...set};applySet(false);ui.msgs=[];$('#chatBtn').hidden=false;act=null;go(renderHome)},
- logout:()=>{ui.sid=null;act=null;closeChatSilently();$('#chatBtn').hidden=true;go(renderLogin)},
- home:()=>{act=null;go(renderHome)},mod:v=>{act=null;go(()=>renderModule(v))},
- startBuy:v=>startBuy(v),startLec:()=>startLec(),
- exit:()=>{const m=act.mod;act=null;go(()=>renderModule(m))},
+ login:v=>{ui.view='stu';ui.sid=v;ui.lastName='';const s=stu();set=s.set?{...set,...s.set}:{...set};applySet(false);ui.msgs=[];$('#chatBtn').hidden=false;act=null;go(renderHome)},
+ logout:()=>{stopAllVids();ui.sid=null;act=null;closeChatSilently();$('#chatBtn').hidden=true;try{speechSynthesis.cancel()}catch(e){}go(renderCover)},
+ home:()=>{stopAllVids();act=null;go(renderHome)},mod:v=>{stopAllVids();act=null;go(()=>renderModule(v))},
+ start:v=>startAct(v),startBuy:()=>startBuy(),
+ exit:()=>{stopAllVids();const m=act.mod;act=null;go(()=>renderModule(m))},
+ vplay:v=>vPlay(v),vstop:v=>vStop(v),
+ genGo:()=>{stopAllVids();act.step='q';go(renderGen)},
+ genOpt:v=>{const q=ACT(act.id).qs[act.i];act.ans=+v;genAnswer(+v===q.a)},
+ genNum:()=>{const q=ACT(act.id).qs[act.i];const v=act.inp?parseFloat(act.inp.replace(',','.')):NaN;if(isNaN(v)){act.fb={c:'inf',h:`<p>${L('Escriu un número amb el teclat.','Escribe un número con el teclado.')}</p>`};renderGen();focusFb();return}genAnswer(c100(v)===c100(q.n),fmtU(v,q.u))},
+ genHint:()=>{act.hints=1;renderGen();const h=$$('.hints li');if(h.length){live(h[0].textContent);if(set.voice)say(h[0].textContent)}},
+ genNext:()=>genNext(),
  diagGo:()=>{act.step='diag';go(renderAct)},
  diagAns:v=>{act.diag.ans=+v;if(+v===DIAG[act.diag.i].a)act.diag.ok++;renderAct()},
  diagNext:()=>{act.diag.i++;act.diag.ans=null;if(act.diag.i>=DIAG.length){const s=stu();act.lv=s.man[act.mod]||(act.diag.ok<=1?1:act.diag.ok===2?2:3);act.step='diagEnd'}go(renderAct)},
- probGo:()=>{act.step='prob';loadProb();go(renderAct)},
+ probGo:()=>{stopAllVids();act.step='prob';loadProb();go(renderAct)},
  mmode:v=>{act.p.mode=v;renderProb()},
  mark:v=>{const a=act.p;a.marks[v]=a.marks[v]===a.mode?undefined:a.mode;a.fb=null;renderProb();const b=$(`.chunk[data-v="${v}"]`);if(b)b.focus()},
  markCheck,answer,nextProb,
  am:v=>{act.p.am=v;act.p.fb=null;renderProb()},
- key:v=>{const a=act.p;if(v==='⌫')a.inp=a.inp.slice(0,-1);else if(v===','){if(!a.inp.includes(','))a.inp=(a.inp||'0')+','}else if(a.inp.length<7&&!(a.inp.includes(',')&&a.inp.split(',')[1].length>=2))a.inp+=v;const d=$('#disp');if(d)d.innerHTML=`${esc(a.inp)}<span class="mut"> €</span>`},
+ key:v=>{const a=act.kind==='gen'?act:act.p;if(v==='⌫')a.inp=a.inp.slice(0,-1);else if(v===','){if(!a.inp.includes(','))a.inp=(a.inp||'0')+','}else if(a.inp.length<7&&!(a.inp.includes(',')&&a.inp.split(',')[1].length>=2))a.inp+=v;const d=$('#disp');if(d){const u=act.kind==='gen'?ACT(act.id).qs[act.i].u:(P(act.p.id).unit||'€');d.innerHTML=`${esc(a.inp)}<span class="mut"> ${esc(u)}</span>`}},
  coin:v=>{if(dragging)return;addCoin(+v)},uncoin:v=>{act.p.tray.splice(+v,1);updTray();const t=$('#tray .piece');if(t)t.focus();else $('#tot').focus?.()},
  hint:()=>{const a=act.p;a.hints++;renderProb();const h=$$('.hints li');if(h.length){live(h[h.length-1].textContent);if(set.voice)say(h[h.length-1].textContent)}},
  repeat:()=>{const ids=act.res.filter(r=>!r.ok||r.tries>1).map(r=>r.id);const m=act.mod;act=newAct(m,ids);act.step='prob';loadProb();go(renderAct)},
- lecAns:v=>{if(act.ans===LEC.qs[act.i].a)return;act.ans=+v;act.tries++;renderLec();focusFb()},
- lecNext:()=>{const q=LEC.qs[act.i];act.res.push({ok:act.ans===q.a,tries:act.tries,tag:q.tag});act.i++;act.ans=null;act.tries=0;go(renderLec)},
  chat:()=>ui.chatOpen?closeChat():openChat(),chatClose:closeChat,quick:v=>sendChat(v),
- ttab:v=>{ui.ttab=v;ui.fid=null;go(renderTeacher)},tgrp:v=>{ui.tgrp=v;renderTeacher()},
+ ttab:v=>{ui.ttab=v;ui.fid=null;ui.rep=false;go(renderTeacher)},report:()=>{ui.rep=true;go(renderTeacher)},repBack:()=>{ui.rep=false;go(renderTeacher)},print:()=>window.print(),
+ delProb:v=>{S.custom=S.custom.filter(c=>c.id!==v);API.save();toast('Problema esborrat.');renderProbs()},tgrp:v=>{ui.tgrp=v;renderTeacher()},
  fitxa:v=>{ui.fid=v;go(renderTeacher)},tback:()=>{ui.fid=null;go(renderTeacher)},
- tlogout:()=>{ui.tid=null;ui.fid=null;go(renderTLogin)},
+ tlogout:()=>{ui.tid=null;ui.fid=null;ui.rep=false;go(renderCover)},
  obsSave:()=>{const s=S.students.find(x=>x.id===ui.fid);const it={};OBS.forEach((_,i)=>{const r=document.querySelector(`input[name=o${i}]:checked`);if(r)it[i]=r.value});
   s.obs={it,com:$('#ocom').value,date:dstr(today),by:teacher().name};
   ['lec','mat','pon'].forEach(m=>{s.man[m]=+$('#lv-'+m).value;if(s.man[m])s.lv[m]=s.man[m]});s.manip=$('#manip').checked;API.saveTeacher();renderFitxa();toast('Desat. Ho veurà qualsevol docent dels seus grups.')},
- reset:()=>{API.reset();ui.sid=null;act=null;toast('Dades de demostració restablertes.');renderTeacher()},
+ reset:()=>{const tid=ui.tid;API.reset();ui.tid=tid;ui.sid=null;act=null;toast('Dades de demostració restablertes.');renderTeacher()},
  copyEmb:()=>{const t=$('#emb').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Codi copiat.'),()=>toast('Selecciona el codi i copia\'l a mà.'))}catch(e){toast('Selecciona el codi i copia\'l a mà.')}}
 };
 function closeChatSilently(){ui.chatOpen=false;$('#chat').hidden=true}
@@ -855,14 +1227,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{if(e.target.matches('[id^=lv-],#manip'))live('Recorda prémer Desa.')});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(ui.chatOpen)closeChat()}
- if(ui.view!=='stu'||!act||act.kind!=='buy'||act.step!=='prob'||!act.p||act.p.phase!=='solve'||act.p.am!=='kb'||act.p.done)return;
- if(e.target.matches('input,textarea'))return;
+ if(e.target.matches('input,textarea,select'))return;
+ if(ui.view==='stu'&&act&&act.kind==='gen'&&act.step==='q'){const q=ACT(act.id).qs[act.i];if(q.n===undefined||(act.fb&&act.fb.done))return;
+  if(/^[0-9]$/.test(e.key)){A.key(e.key);e.preventDefault()}else if(e.key===','||e.key==='.'){A.key(',');e.preventDefault()}else if(e.key==='Backspace'){A.key('⌫');e.preventDefault()}else if(e.key==='Enter'&&!e.target.closest('button')){A.genNum();e.preventDefault()}return}
+ if(ui.view!=='stu'||!act||act.kind!=='buy'||act.step!=='prob'||!act.p||act.p.phase!=='solve'||(act.p.am!=='kb'&&(P(act.p.id).unit||'€')==='€')||act.p.done)return;
  if(/^[0-9]$/.test(e.key)){A.key(e.key);e.preventDefault()}else if(e.key===','||e.key==='.'){A.key(',');e.preventDefault()}else if(e.key==='Backspace'){A.key('⌫');e.preventDefault()}else if(e.key==='Enter'&&!e.target.closest('button')){answer();e.preventDefault()}
 });
 
 /* ═════════ INICI ═════════ */
 applySet(false);
-renderLogin();
+renderCover();
 let seen=false;try{seen=localStorage.getItem(KEY+'-priv')==='1'}catch(e){}
 if(!seen)privacy();
 API.save();
