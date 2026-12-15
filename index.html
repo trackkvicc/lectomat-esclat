@@ -798,8 +798,8 @@ function parseSeg(str){
  while((m=re.exec(str))){push(str.slice(last,m.index));push(m[2],m[1]);last=re.lastIndex}
  push(str.slice(last));return out;
 }
-const pool=()=>{const s=stu();return [...PR,...S.custom.filter(c=>!s||c.groups.includes(s.group))]};
-const P=id=>PR.find(p=>p.id===id)||S.custom.find(p=>p.id===id);
+const pool=()=>PR;
+const P=id=>PR.find(p=>p.id===id);
 function newAct(mod,list){return{mod,kind:'buy',step:list?'prob':'config',diag:{i:0,ok:0,ans:null},lv:1,used:[],list:list||null,idx:0,res:[],t0:Date.now(),chat:0,saved:false,repeat:!!list,lvMsg:''}}
 function startBuy(){act=newAct('pon');act.med0=earned(stu());go(renderAct)}
 function steps(n){const t=[L('Part 1 · Prepara\'t','Parte 1 · Prepárate'),L('Part 2 · Resol','Parte 2 · Resuelve'),L('Part 3 · Revisa','Parte 3 · Revisa')];return `<ol class="steps" aria-label="${L('Parts de l\'activitat','Partes de la actividad')}">${t.map((x,i)=>`<li class="${i+1===n?'on':i+1<n?'done':''}" ${i+1===n?'aria-current="step"':''}>${i+1<n?'✓ ':''}${x}</li>`).join('')}</ol>`}
@@ -1047,49 +1047,8 @@ function renderTLogin(){
    if(!t){ui.fails=(ui.fails||0)+1;if(ui.fails>=5){ui.lockUntil=Date.now()+30000;ui.fails=0}$('#perr').textContent='Codi incorrecte.';$('#pin').value='';return}
    ui.fails=0;ui.tid=t.id;ui.tgrp='all';ui.ttab='grup';ui.fid=null;ui.rep=false;go(renderTeacher)})});
 }
-function tTabs(){return `<div class="row noprint" style="margin-bottom:12px"><div class="tabs" role="tablist" style="margin:0;max-width:640px;flex:1">${[['grup','Panell de grup'],['probs','Els meus problemes'],['guia','Guia d\'ús']].map(([k,t])=>`<button role="tab" data-a="ttab" data-v="${k}" aria-selected="${ui.ttab===k&&!ui.fid}">${t}</button>`).join('')}</div></div>`}
+function tTabs(){return `<div class="row noprint" style="margin-bottom:12px"><div class="tabs" role="tablist" style="margin:0;max-width:640px;flex:1">${[['grup','Panell de grup'],['guia','Guia d\'ús']].map(([k,t])=>`<button role="tab" data-a="ttab" data-v="${k}" aria-selected="${ui.ttab===k&&!ui.fid}">${t}</button>`).join('')}</div></div>`}
 function codesCard(t){return `<div class="card" style="margin-top:16px"><h2>Codis d'accés dels teus grups</h2><p class="small mut">L'alumnat entra escrivint el seu nom i aquest codi. Si el nom no hi és, l'app el dona d'alta al grup la primera vegada.</p><div class="row">${t.groups.map(g=>`<span class="chip" style="font-size:1rem">${esc(S.groups[g])}: <b style="font-family:Lexend,sans-serif;letter-spacing:.08em">${esc(S.codes[g])}</b></span>`).join('')}</div></div>`}
-
-/* Problemes creats pel professorat: entren a «I tu, com compres?» (carpeta Pont) dels seus grups */
-const UNITS=['€','cm','m','g','kg','ml','min','h','unitats'];
-function buildCustom(f){
- const text=f.text.trim().replace(/\s+/g,' ');const err=[];
- const datas=f.dades.split('\n').map(x=>x.trim()).filter(Boolean),extra=f.extra.split('\n').map(x=>x.trim()).filter(Boolean),qq=f.preg.trim();
- if(!text)err.push('Escriu l\'enunciat.');if(!datas.length)err.push('Indica almenys una dada.');if(!qq)err.push('Indica la pregunta.');
- [...datas,...extra,qq].filter(Boolean).forEach(fr=>{if(!text.includes(fr))err.push(`«${fr}» no apareix exactament a l'enunciat.`)});
- const ans=parseFloat(String(f.ans).replace(',','.'));if(isNaN(ans))err.push('La resposta ha de ser un número.');
- if(err.length)return {err};
- let mk=text;const put=(fr,k)=>{const i=mk.indexOf(fr);if(i>=0)mk=mk.slice(0,i)+`[${k}:${fr}]`+mk.slice(i+fr.length)};
- put(qq,'q');datas.forEach(d=>put(d,'d'));extra.forEach(d=>put(d,'x'));
- const hints=[f.h1,f.h2].map(x=>x.trim()).filter(Boolean).map(x=>[x,x]);if(!hints.length)hints.push(['Busca les dades i pensa quina operació cal.','Busca los datos y piensa qué operación hace falta.']);
- return {p:{id:'c'+Date.now(),custom:1,by:ui.tid,groups:f.groups,lv:+f.lv,tags:['propi'],ca:mk,es:'',unit:f.unit,ans,ico:f.pic?[[f.pic,Math.max(1,Math.min(6,+f.cnt||1)),f.lab||'']]:[],picDesc:f.desc.trim(),hints,errs:{},sol:[f.sol.trim()||`${num(ans)} ${f.unit}`,f.sol.trim()||`${num(ans)} ${f.unit}`]}}}
-function renderProbs(){
- const t=teacher();const mine=S.custom.filter(c=>c.by===t.id);const keys=Object.keys(PW).sort();
- show(`${tTabs()}<h1>Els meus problemes</h1><p>Crea problemes propis per a l'activitat <b>«I tu, com compres?»</b> (carpeta <b>Pont</b>). L'alumnat dels grups que triïs els trobarà barrejats amb els altres, al seu nivell, i haurà de marcar les dades i la pregunta abans de calcular.</p>
- <div class="side"><div class="card"><h2>Nou problema</h2><form id="pf">
- <div class="fld"><label for="p-text">Enunciat (en català)</label><textarea id="p-text" placeholder="Compres 4 llibretes a 1,50 € cada una. Quant pagues?"></textarea></div>
- <div class="fld"><label for="p-d">Dades que cal fer servir (una per línia, copiades exactament de l'enunciat)</label><textarea id="p-d" style="min-height:70px" placeholder="4 llibretes&#10;1,50 €"></textarea></div>
- <div class="fld"><label for="p-q">La pregunta (copiada exactament)</label><input type="text" id="p-q" placeholder="Quant pagues?"></div>
- <div class="fld"><label for="p-x">Dades que sobren, per despistar (opcional, una per línia)</label><textarea id="p-x" style="min-height:50px"></textarea></div>
- <div class="grid g2"><div class="fld"><label for="p-a">Resposta correcta</label><input type="text" id="p-a" inputmode="decimal" placeholder="6"></div><div class="fld"><label for="p-u">Unitat</label><select id="p-u">${UNITS.map(u=>`<option>${u}</option>`).join('')}</select></div></div>
- <div class="grid g2"><div class="fld"><label for="p-l">Nivell</label><select id="p-l"><option value="1">Bàsic</option><option value="2">Mitjà</option><option value="3">Avançat</option></select></div>
- <div class="fld"><span style="font-weight:700">Grups</span><div class="row">${t.groups.map(g=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="pg" value="${g}" checked style="width:22px;height:22px"> ${esc(S.groups[g])}</label>`).join('')}</div></div></div>
- <div class="fld"><label for="p-h1">Pista 1 (opcional)</label><input type="text" id="p-h1"></div><div class="fld"><label for="p-h2">Pista 2 (opcional)</label><input type="text" id="p-h2"></div>
- <div class="fld"><label for="p-s">Solució pas a pas</label><input type="text" id="p-s" placeholder="4 × 1,50 € = 6 €"></div>
- <div class="grid g2"><div class="fld"><label for="p-p">Pictograma (ARASAAC)</label><select id="p-p"><option value="">— Cap —</option>${keys.map(k=>`<option value="${k}">${esc(PW[k][0])}</option>`).join('')}</select></div><div class="fld"><label for="p-c">Quantes vegades es repeteix</label><input type="text" id="p-c" inputmode="numeric" value="1"></div></div>
- <div class="fld"><label for="p-lab">Etiqueta sota el pictograma (opcional)</label><input type="text" id="p-lab" placeholder="1,50 €"></div>
- <div class="fld"><label for="p-desc">Descripció de la imatge (per a persones cegues; es llegeix en veu alta)</label><textarea id="p-desc" style="min-height:60px" placeholder="Quatre llibretes; cada una costa 1,50 €."></textarea></div>
- <p id="pfe" class="err" role="alert"></p><button class="big pri" type="submit">Desa el problema</button></form></div>
- <div class="card"><h2>Problemes desats (${mine.length})</h2>${mine.length?mine.map(c=>`<div style="border-bottom:1.5px solid var(--line);padding:10px 0"><p style="margin:0 0 4px"><b>${esc(c.ca.replace(/\[(?:d|q|x):([^\]]+)\]/g,'$1'))}</b></p><p class="small mut" style="margin:0">Resposta: ${esc(fmtU(c.ans,c.unit))} · Nivell ${['','bàsic','mitjà','avançat'][c.lv]} · ${c.groups.map(g=>esc(S.groups[g])).join(', ')}</p><button class="link" data-a="delProb" data-v="${c.id}">Esborra</button></div>`).join(''):'<p class="mut">Encara no n\'has creat cap.</p>'}
- <h3 style="margin-top:16px">Com funciona</h3><ol class="small"><li>Escriu l'enunciat com el llegirà l'alumne.</li><li>Copia les dades i la pregunta tal com surten: l'app les marcarà en groc i blau per corregir el pas 1.</li><li>Si la unitat és €, l'alumne també podrà respondre amb monedes i bitllets.</li><li>La descripció de la imatge apareix sota el pictograma i es pot escoltar.</li></ol></div></div>`,renderProbs,()=>{
-  $('#p-p').addEventListener('change',e=>{const d=$('#p-desc');if(!d.value&&e.target.value)d.value='Pictograma: '+PW[e.target.value][0]+'.'});
-  $('#pf').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value;
-   const groups=$$('input[name=pg]:checked').map(x=>x.value);
-   const r=buildCustom({text:v('p-text'),dades:v('p-d'),preg:v('p-q'),extra:v('p-x'),ans:v('p-a'),unit:v('p-u'),lv:v('p-l'),h1:v('p-h1'),h2:v('p-h2'),sol:v('p-s'),pic:v('p-p'),cnt:v('p-c'),lab:v('p-lab'),desc:v('p-desc'),groups});
-   if(!groups.length)r.err=[...(r.err||[]),'Tria almenys un grup.'];
-   if(r.err&&r.err.length){$('#pfe').innerHTML=r.err.map(esc).join('<br>');return}
-   S.custom.push(r.p);API.save();toast('Problema desat. Ja el poden trobar a «I tu, com compres?».');renderProbs()})});
-}
 
 /* Informe imprimible de l'alumne */
 function renderReport(){
@@ -1109,7 +1068,6 @@ function renderTeacher(){
  if(ui.fid&&ui.rep)return renderReport();
  if(ui.fid)return renderFitxa();
  if(ui.ttab==='guia')return renderGuide();
- if(ui.ttab==='probs')return renderProbs();
  const t=teacher();const gs=t.groups;const list=S.students.filter(s=>gs.includes(s.group)&&(ui.tgrp==='all'||s.group===ui.tgrp));
  const withA=list.filter(s=>alerts(s).length).length;
  const rec=list.flatMap(s=>s.hist.filter(h=>daysAgo(h.date)<=14));const avg=rec.length?rec.reduce((x,h)=>x+h.score,0)/rec.length:0;
@@ -1173,7 +1131,7 @@ function renderGuide(){
  <div class="shot" aria-hidden="true"><span>Lletra A A A</span><span>CA / ES</span><span>Veu alta</span><span>Alt contrast</span></div><p class="small mut">Els ajustos són sempre a la barra de dalt.</p></div>
  <div class="card"><h2>2. Llegir el panell de grup</h2><ol><li>A dalt, quants alumnes tenen alertes. La llista s'ordena per alertes.</li><li><span class="chip al">Moltes pistes utilitzades</span> més d'1,4 pistes per problema a les 3 últimes activitats.</li><li><span class="chip al">Molts errors seguits</span> 3 o més respostes fallades seguides.</li><li><span class="chip al">Inactiu</span> 7 dies o més sense entrar.</li><li>Toca un nom per obrir la fitxa.</li></ol></div>
  <div class="card"><h2>3. La fitxa de l'alumne</h2><ol><li>Gràfic d'evolució: cada punt és una activitat (color = mòdul).</li><li>Encerts, intents, pistes, xat i temps: és el <b>procés</b>, no només la nota.</li><li>Llacunes: temes on falla sovint.</li><li>Omple la <b>pauta d'observació</b> (Assolit / En procés / Pendent de reforçar) i desa.</li><li>«Informe imprimible»: un full net per imprimir o desar en PDF (reunions, famílies).</li></ol></div>
- <div class="card"><h2>4. Decidir tu</h2><ol><li>Pots fixar el nivell de cada mòdul. L'alumne ho veurà en començar.</li><li>Marca «material manipulatiu» si cal treballar amb monedes de veritat a l'aula.</li><li>A «Els meus problemes» pots crear problemes propis per als teus grups.</li><li>L'app proposa; la decisió pedagògica és teva.</li></ol></div>
+ <div class="card"><h2>4. Decidir tu</h2><ol><li>Pots fixar el nivell de cada mòdul. L'alumne ho veurà en començar.</li><li>Marca «material manipulatiu» si cal treballar amb monedes de veritat a l'aula.</li><li>L'app proposa; la decisió pedagògica és teva.</li></ol></div>
  </div>
  <div class="card" style="margin-top:16px"><h2>Seguretat i confidencialitat</h2><div class="grid g2"><div><h3>En aquest prototip</h3><ul><li>Només àlies o nom de pila. Cap dada sensible.</li><li>Tot es desa al navegador (localStorage). No s'envia res a cap servidor.</li><li>El xat funciona amb regles locals: no hi ha cap IA externa connectada.</li><li>Cada docent només veu els seus grups (Marta: A i B; Jordi: C i D).</li></ul><button data-a="reset">Restableix les dades de demostració</button></div>
  <div><h3>Què caldria en producció</h3><ul><li><b>RGPD i LOPDGDD</b>: consentiment informat de les famílies (menors de 14-16 anys), registre d'activitats de tractament i avaluació d'impacte (AIPD).</li><li><b>Allotjament a la UE</b> (servidor del Departament o proveïdor amb contracte d'encarregat de tractament).</li><li><b>Xifratge</b> HTTPS/TLS en trànsit i xifratge de la base de dades en repòs.</li><li><b>Rols al servidor</b>: alumne (només les seves dades), docent (els seus grups), coordinació. Inici de sessió amb el compte del centre (SSO).</li><li><b>IA</b>: proxy del centre amb el prompt de sistema segur, sense guardar converses senceres, filtre de continguts i avís al tutor si hi ha malestar.</li><li>Conservació limitada (curs escolar) i dret d'accés, rectificació i supressió.</li></ul></div></div></div>
@@ -1213,7 +1171,7 @@ const A={
  repeat:()=>{const ids=act.res.filter(r=>!r.ok||r.tries>1).map(r=>r.id);const m=act.mod;act=newAct(m,ids);act.step='prob';loadProb();go(renderAct)},
  chat:()=>ui.chatOpen?closeChat():openChat(),chatClose:closeChat,quick:v=>sendChat(v),
  ttab:v=>{ui.ttab=v;ui.fid=null;ui.rep=false;go(renderTeacher)},report:()=>{ui.rep=true;go(renderTeacher)},repBack:()=>{ui.rep=false;go(renderTeacher)},print:()=>window.print(),
- delProb:v=>{S.custom=S.custom.filter(c=>c.id!==v);API.save();toast('Problema esborrat.');renderProbs()},tgrp:v=>{ui.tgrp=v;renderTeacher()},
+ tgrp:v=>{ui.tgrp=v;renderTeacher()},
  fitxa:v=>{ui.fid=v;go(renderTeacher)},tback:()=>{ui.fid=null;go(renderTeacher)},
  tlogout:()=>{ui.tid=null;ui.fid=null;ui.rep=false;go(renderCover)},
  obsSave:()=>{const s=S.students.find(x=>x.id===ui.fid);const it={};OBS.forEach((_,i)=>{const r=document.querySelector(`input[name=o${i}]:checked`);if(r)it[i]=r.value});
